@@ -41,6 +41,29 @@ Scope: Studio marketing site, reusable client template, configurator, inquiry ha
 | `/contact/` | How do I start a conversation? | Approved channels, expected information, privacy warning not to send sensitive data | Open Messenger |
 | `/privacy/`, `/terms/` | What policies apply? | Owner/legal-approved text only | Contextual contact link |
 
+### Sample websites (decided 2026-12-12)
+
+Each design direction is shown as a complete standalone website for a fictional property, not a page of the Studio site. Each has its own brand, header, navigation and footer, plus the shared "Fictional sample by Staycation Studio · Back to showroom" bar. The homepage design cards link to each site's home page.
+
+| Design | Site | Route family | Status |
+|---|---|---|---|
+| Condo & Apartment | NOIR Residence | `/designs/condo-apartment/` | Built |
+| Resort & Villa | Tide House | `/designs/resort-villa/` | Not started (card shows "Coming soon") |
+| Staycation House | Weekend Home | `/designs/staycation-house/` | Not started (card shows "Coming soon") |
+
+Every sample site has six pages (labels adapt to the property type):
+
+| Page id | NOIR route | Purpose |
+|---|---|---|
+| `home` | `/designs/condo-apartment/` | Hero, overview, links into the site |
+| `property` | `/designs/condo-apartment/residence/` | The unit or villa: facts, spaces, photos |
+| `gallery` | `/designs/condo-apartment/gallery/` | All photos with lightbox and credits |
+| `amenities-rates` | `/designs/condo-apartment/amenities-rates/` | Amenities, sample rates, house rules, booking terms |
+| `location` | `/designs/condo-apartment/location/` | Generic area description and arrival steps |
+| `inquire` | `/designs/condo-apartment/inquire/` | FAQ, what to include, example channels, Studio CTA |
+
+`/designs/` itself has no index page yet. The page ids are typed in `src/data/demo/sample-site.ts`. The build process is `.claude/skills/new-sample-site/SKILL.md`.
+
 ### Studio primary navigation
 
 Desktop order: Home, Portfolio, Services, Customize, About, FAQs, **Contact**. “Customize” is the task-oriented primary path; “Contact” remains a distinct direct alternative. On constrained widths, About and FAQs may be grouped under “Learn,” provided each remains directly reachable and the grouping is consistent.

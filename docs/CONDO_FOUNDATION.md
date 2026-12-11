@@ -10,7 +10,7 @@ Implementation status: built at `/designs/condo-apartment/` (Home, The Residence
 NOIR Residence is the working fictional identity for the Condo & Apartment sample. It demonstrates how Staycation Studio could present an urban rental; it is not a real property, client project, address, or bookable offer.
 
 - Keep the future demo structurally and visually separate from the Studio homepage.
-- Proposed public route: `/designs/urban-modern/`, subject to the unresolved `/designs/` versus `/portfolio/` owner decision.
+- Route (decided 2026-12-12): `/designs/condo-apartment/`, a six-page site. See `docs/SITEMAP_AND_USER_FLOWS.md`, "Sample websites".
 - Future data belongs in a typed demo module with `siteKind: 'demo'` and a mandatory disclosure. Studio marketing content must not be imported into the property experience.
 - The initial build remains fully static Astro. Use `.astro` components and native HTML; add client JavaScript only for behavior that cannot be delivered accessibly with HTML/CSS.
 - An internal build must use `noindex`. Public promotion requires explicit conversion to `portfolio-fictional`, approved content, asset rights, and visible/metadata disclosure.
@@ -117,7 +117,7 @@ Every factual field should carry a source/status boundary. Missing, draft, rejec
 
 ## 6. Gate before implementation
 
-Owner approval is required for:
+Historical: this gate was passed on 2026-12-12 (name, `portfolio-fictional` status, `/designs/condo-apartment/` route, fact sheet; `SS-PH-001` retired, not reused). Typography is still the system font, pending the owner's NOIR lab. The original list:
 
 1. NOIR Residence name and `internal-draft` status.
 2. `/designs/urban-modern/` versus `/portfolio/…` route family.

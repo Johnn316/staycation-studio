@@ -489,4 +489,6 @@ This document should also receive a status update when the owner approves the re
 
 **Resolved 2026-12-12:** the Studio homepage art direction and typography are decided. The owner chose Direction A (refined editorial: Newsreader + Hanken Grotesk, paper/pine/ink with a brass accent, self-hosted OFL fonts). See "Studio homepage design system" in `docs/DESIGN_SYSTEM.md`. Logo/wordmark, imagery sourcing beyond the registered Unsplash photos, and contact details remain open.
 
+**Resolved 2026-12-12 (item 2 and the sample names):** the route family is **Designs**. Each sample is a complete standalone website for a fictional property, with its own brand and six pages: Condo & Apartment is NOIR Residence at `/designs/condo-apartment/` (built), Resort & Villa is Tide House at `/designs/resort-villa/`, and Staycation House is Weekend Home at `/designs/staycation-house/` (both not started; their homepage cards show "Coming soon"). The process for building one is the project skill `.claude/skills/new-sample-site/SKILL.md`.
+
 Pricing, commercial terms, Messenger destination, production domain, legal text, hosting ownership, and client publication policy remain unresolved owner decisions and must not be invented.
