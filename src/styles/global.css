@@ -5,15 +5,52 @@
   --color-amihan-sand: #d8c6a5;
   --color-amihan-sage: #6c806c;
   --color-amihan-charcoal: #292f2a;
-  --color-studio-neutral-50: #f4f5f2;
-  --color-studio-neutral-100: #eaede9;
-  --color-studio-neutral-300: #cfd4ce;
-  --color-studio-neutral-700: #4d5650;
-  --color-studio-neutral-950: #1d2420;
-  --color-studio-green-700: #526b5b;
-  --color-studio-green-800: #3e5547;
   --font-sans: "Segoe UI Variable Text", "Segoe UI", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
   --font-display: Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /*
+   * Studio primitives: Direction A "refined editorial" (adopted 2026-12-12).
+   * Components never use these directly; they use the semantic --studio-* layer below.
+   * Contrast on paper #fbfaf7: ink 16.0:1, muted 7.7:1, pine 11.8:1, brass 5.9:1 (5.4:1 on tint).
+   * On pine: linen 10.7:1, mist 8.9:1, brass-light 6.6:1.
+   */
+  --color-studio-paper: #fbfaf7;
+  --color-studio-tint: #f1efe9;
+  --color-studio-white: #ffffff;
+  --color-studio-ink: #1a1f1c;
+  --color-studio-muted: #4a524d;
+  --color-studio-rule: #d9d5cc;
+  --color-studio-rule-strong: #b9b3a7;
+  --color-studio-pine: #1f3a33;
+  --color-studio-pine-deep: #172c27;
+  --color-studio-brass: #845820;
+  --color-studio-brass-light: #d9b98a;
+  --color-studio-linen: #f3efe7;
+  --color-studio-mist: #d6ddd8;
+
+  /* Studio typefaces (self-hosted via @fontsource-variable, imported in StudioLayout only). */
+  --font-studio-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-studio-sans: "Hanken Grotesk Variable", "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Studio type scale. Each size carries its line height (Tailwind: text-studio-*). */
+  --text-studio-display: clamp(3rem, 6.4vw, 5.75rem);
+  --text-studio-display--line-height: 0.98;
+  --text-studio-feature: clamp(4rem, 10vw, 8.5rem);
+  --text-studio-feature--line-height: 0.9;
+  --text-studio-heading: clamp(2.125rem, 3.6vw, 3.25rem);
+  --text-studio-heading--line-height: 1.06;
+  --text-studio-numeral: 3rem;
+  --text-studio-numeral--line-height: 1;
+  --text-studio-title: 1.75rem;
+  --text-studio-title--line-height: 1.2;
+  --text-studio-subtitle: 1.3125rem;
+  --text-studio-subtitle--line-height: 1.35;
+  --text-studio-lead: clamp(1.25rem, 1.6vw, 1.4rem);
+  --text-studio-lead--line-height: 1.5;
+  --text-studio-body: 1.0625rem;
+  --text-studio-body--line-height: 1.65;
+  --text-studio-small: 0.9375rem;
+  --text-studio-small--line-height: 1.55;
 }
 
 :root {
@@ -28,30 +65,52 @@
   --color-border-strong: #737a70;
 }
 
+/* Studio semantic layer: maps primitives to roles. Scoped so NOIR and the prototype are unaffected. */
 .studio-document {
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sans);
-  --color-page: var(--color-studio-neutral-50);
-  --color-ink: var(--color-studio-neutral-950);
-  --color-ink-muted: var(--color-studio-neutral-700);
-  --color-on-ink: #ffffff;
-  --color-border: var(--color-studio-neutral-300);
-  --color-border-strong: #89968d;
-  --studio-background: var(--color-studio-neutral-50);
-  --studio-surface: #fbfbf8;
-  --studio-surface-muted: var(--color-studio-neutral-100);
-  --studio-preview-paper: #f0f1ed;
-  --studio-text: var(--color-studio-neutral-950);
-  --studio-text-muted: var(--color-studio-neutral-700);
-  --studio-border: var(--color-studio-neutral-300);
-  --studio-border-strong: #89938c;
-  --studio-accent: var(--color-studio-green-700);
-  --studio-accent-hover: var(--color-studio-green-800);
-  --studio-accent-soft: #dfe6e1;
-  --studio-on-accent: #ffffff;
-  --studio-section-space: clamp(4.25rem, 6.5vw, 6rem);
-  --studio-section-space-compact: clamp(3.5rem, 5.5vw, 5rem);
-  --studio-control-height: 3rem;
+  --font-sans: var(--font-studio-sans);
+  --font-display: var(--font-studio-serif);
+  --color-page: var(--color-studio-paper);
+  --color-ink: var(--color-studio-ink);
+  --color-ink-muted: var(--color-studio-muted);
+  --color-on-ink: var(--color-studio-white);
+  --color-border: var(--color-studio-rule);
+  --color-border-strong: var(--color-studio-rule-strong);
+  --color-sand: var(--color-studio-brass-light);
+
+  --studio-background: var(--color-studio-paper);
+  --studio-surface: var(--color-studio-white);
+  --studio-surface-tint: var(--color-studio-tint);
+  --studio-preview-paper: var(--color-studio-tint);
+  --studio-text: var(--color-studio-ink);
+  --studio-text-muted: var(--color-studio-muted);
+  --studio-border: var(--color-studio-rule);
+  --studio-border-strong: var(--color-studio-rule-strong);
+  --studio-accent: var(--color-studio-pine);
+  --studio-accent-hover: var(--color-studio-pine-deep);
+  --studio-on-accent: var(--color-studio-white);
+  --studio-highlight: var(--color-studio-brass);
+  --studio-band: var(--color-studio-pine);
+  --studio-band-deep: var(--color-studio-pine-deep);
+  --studio-on-band: var(--color-studio-linen);
+  --studio-on-band-strong: var(--color-studio-white);
+  --studio-on-band-muted: var(--color-studio-mist);
+  --studio-on-band-highlight: var(--color-studio-brass-light);
+
+  --studio-radius: 2px;
+  --studio-control-height: 3.375rem;
+  --studio-section-space: 4.5rem;
+  --studio-motion: 160ms ease-out;
+}
+
+@media (min-width: 64rem) {
+  .studio-document {
+    --studio-section-space: 7rem;
+  }
+}
+
+.studio-document body {
+  font-size: var(--text-studio-body);
+  line-height: var(--text-studio-body--line-height);
 }
 
 @layer base {
@@ -163,8 +222,9 @@
     transform: translateY(0);
   }
 
+  /* Studio components (Direction A). Built only on semantic --studio-* tokens. */
   .studio-container {
-    width: min(100% - 2.5rem, 80rem);
+    width: min(100% - 2.5rem, 78rem);
     margin-inline: auto;
   }
 
@@ -173,91 +233,102 @@
     scroll-margin-top: 1rem;
   }
 
-  .studio-section-compact {
-    padding-block: var(--studio-section-space-compact);
-    scroll-margin-top: 1rem;
+  .studio-section--tint {
+    background: var(--studio-surface-tint);
   }
 
-  .studio-hero {
-    padding-block: clamp(3.25rem, 5.5vw, 5rem);
+  .studio-section--rule {
+    border-top: 1px solid var(--studio-border);
   }
 
-  .studio-hero-title {
-    max-width: 12ch;
-    font-size: clamp(2.6rem, 4.7vw, 4rem);
+  .studio-label {
+    margin: 0;
+    color: var(--studio-highlight);
+    font-size: var(--text-studio-small);
     font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.035;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+
+  .studio-display,
+  .studio-heading,
+  .studio-title,
+  .studio-feature {
+    font-family: var(--font-studio-serif);
+    font-optical-sizing: auto;
+    font-weight: 450;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
+  .studio-display {
+    font-size: var(--text-studio-display);
+    line-height: var(--text-studio-display--line-height);
+  }
+
+  .studio-heading {
+    max-width: 22ch;
+    font-size: var(--text-studio-heading);
+    line-height: var(--text-studio-heading--line-height);
+  }
+
+  .studio-title {
+    font-size: var(--text-studio-title);
+    line-height: var(--text-studio-title--line-height);
+  }
+
+  .studio-feature {
+    font-size: var(--text-studio-feature);
+    font-style: italic;
+    font-weight: 380;
+    line-height: var(--text-studio-feature--line-height);
+  }
+
   .studio-lead {
-    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
-    letter-spacing: -0.006em;
-    line-height: 1.62;
+    max-width: 34rem;
+    color: var(--studio-text-muted);
+    font-family: var(--font-studio-serif);
+    font-size: var(--text-studio-lead);
+    line-height: var(--text-studio-lead--line-height);
+  }
+
+  .studio-body {
+    max-width: 36rem;
+    color: var(--studio-text-muted);
+  }
+
+  .studio-note {
+    color: var(--studio-text-muted);
+    font-size: var(--text-studio-small);
+    line-height: var(--text-studio-small--line-height);
   }
 
   .studio-wordmark {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    gap: 0.7rem;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.018em;
-  }
-
-  .developer-signature {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--studio-text-muted);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.5;
-  }
-
-  .developer-signature::before {
-    width: 1.5rem;
-    height: 1px;
-    flex: 0 0 auto;
-    background: var(--studio-accent);
-    content: "";
-  }
-
-  .studio-label {
-    color: var(--studio-accent-hover);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.11em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-
-  .studio-heading {
-    max-width: 23ch;
-    font-size: clamp(1.875rem, 3.25vw, 3rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.09;
-    text-wrap: balance;
+    gap: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-decoration: none;
   }
 
   .studio-nav-link {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    color: var(--studio-text-muted);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.005em;
+    color: var(--studio-text);
+    font-size: 1rem;
+    font-weight: 500;
     text-decoration: underline;
     text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.35em;
   }
 
   .studio-nav-link:hover {
-    color: var(--studio-text);
+    color: var(--studio-highlight);
     text-decoration-color: currentColor;
   }
 
@@ -265,8 +336,8 @@
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    color: var(--studio-accent-hover);
-    font-weight: 700;
+    color: var(--studio-accent);
+    font-weight: 600;
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
@@ -278,15 +349,17 @@
 
   .studio-menu-trigger {
     display: inline-flex;
-    min-width: 4.5rem;
     min-height: 2.75rem;
     cursor: pointer;
     list-style: none;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.65rem;
-    font-size: 0.875rem;
-    font-weight: 700;
+    gap: 0.625rem;
+    border: 1px solid var(--studio-accent);
+    border-radius: var(--studio-radius);
+    padding-inline: 1rem;
+    color: var(--studio-accent);
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   .studio-menu-trigger svg {
@@ -300,8 +373,8 @@
     top: 100%;
     z-index: 30;
     border-block: 1px solid var(--studio-border);
-    background: var(--studio-surface);
-    padding: 0.75rem 1.25rem;
+    background: var(--studio-background);
+    padding: 0.5rem 1.25rem;
   }
 
   .studio-button-primary,
@@ -310,74 +383,40 @@
     min-height: var(--studio-control-height);
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--studio-border-strong);
-    border-radius: 0.125rem;
-    padding: 0.8rem 1.35rem;
-    font-size: 0.875rem;
+    border: 1px solid var(--studio-accent);
+    border-radius: var(--studio-radius);
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.005em;
     line-height: 1.4;
     text-align: center;
     text-decoration: none;
   }
 
   .studio-button-primary {
-    border-color: var(--studio-accent);
     background: var(--studio-accent);
     color: var(--studio-on-accent);
   }
 
-  .studio-button-secondary {
-    background: transparent;
-    color: var(--studio-text);
+  .studio-button-primary:hover {
+    border-color: var(--studio-accent-hover);
+    background: var(--studio-accent-hover);
   }
 
-  .studio-button-primary:hover {
-    background: var(--studio-accent-hover);
-    border-color: var(--studio-accent-hover);
+  .studio-button-secondary {
+    background: transparent;
+    color: var(--studio-accent);
   }
 
   .studio-button-secondary:hover {
-    border-color: var(--studio-accent);
-    background: var(--studio-surface-muted);
-  }
-
-  .studio-pricing {
-    background: #202722;
+    background: var(--studio-accent);
     color: var(--studio-on-accent);
-  }
-
-  .studio-button-inverse {
-    display: inline-flex;
-    min-height: var(--studio-control-height);
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--studio-surface);
-    background: var(--studio-surface);
-    color: var(--studio-text);
-    padding: 0.8rem 1.35rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.4;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .studio-button-inverse:hover {
-    border-color: var(--studio-accent-soft);
-    background: var(--studio-accent-soft);
   }
 }
 
 @media (min-width: 48rem) {
   .studio-container {
-    width: min(100% - 4rem, 80rem);
-  }
-}
-
-@media (min-width: 64rem) {
-  .studio-container {
-    width: min(100% - 6rem, 80rem);
+    width: min(100% - 4rem, 78rem);
   }
 }
 
@@ -388,7 +427,7 @@
   .link-quiet,
   .studio-button-primary,
   .studio-button-secondary,
-  .studio-button-inverse,
+  .studio-menu-trigger,
   .studio-nav-link,
   .studio-text-link {
     transition-duration: 160ms;
