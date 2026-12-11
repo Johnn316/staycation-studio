@@ -177,7 +177,7 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 
 | Asset ID | Category | Intended placement | Required crops/aspect ratios | Source / license | Status |
 |---|---|---|---|---|---|
-| `SS-PH-001` | Modern apartment interior | Condo & Apartment primary image and detail crop | Responsive landscape and compact crop | [The Prototype on Unsplash](https://unsplash.com/photos/a-modern-minimalist-apartment-with-dark-interior-raMejfP1E4o); Unsplash License; attribution optional | `internal-use-approved` |
+| `SS-PH-001` | Modern apartment interior | Retired 2026-12-12: the Condo & Apartment card now previews NOIR Residence using `NOIR-PH-004`; file deleted | n/a | [The Prototype on Unsplash](https://unsplash.com/photos/a-modern-minimalist-apartment-with-dark-interior-raMejfP1E4o); Unsplash License; attribution optional | `retired` |
 | `SS-PH-002` | Tropical private villa | Resort & Villa image-led primary image and detail crop | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional | `internal-use-approved` |
 | `SS-PH-003` | Cozy residential detail | Staycation House primary image and detail crop | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
 | `SS-CSS-001` | Miniature preview compositions | Studio carousel and sample-design cards | Responsive HTML/CSS compositions | Project-authored; no third-party asset | `not-required` |
@@ -186,7 +186,7 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 
 | Asset ID | Creator | Local filename | Acquired | Intended use | Attribution requirement |
 |---|---|---|---|---|---|
-| `SS-PH-001` | The Prototype (`@theprototype`) | `src/assets/studio/previews/condo-apartment-the-prototype-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Urban Stay sample; does not represent a client property | Not required; source retained in this register |
+| `SS-PH-001` | The Prototype (`@theprototype`) | Deleted 2026-12-12 (was `src/assets/studio/previews/condo-apartment-the-prototype-unsplash.jpg`) | 2026-11-11 | Retired; previously the fictional Urban Stay preview | Not required; source retained in this register |
 | `SS-PH-002` | Marc Wieland (`@mawiswiss`) | `src/assets/studio/previews/resort-villa-marc-wieland-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Tide House sample; does not represent a client property | Not required; source retained in this register |
 | `SS-PH-003` | Taylor Friehl (`@taylor_friehl`) | `src/assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Weekend Home sample; does not represent a client property | Not required; source retained in this register |
 
@@ -194,7 +194,7 @@ Implementation uses Astro's local asset pipeline to create responsive WebP varia
 
 ### NOIR Residence photography
 
-Updated 2026-12-12: NOIR is now a public `portfolio-fictional` sample (still `noindex` before launch), so these photographs are shown publicly inside that disclosed fictional sample. Usage: hero slideshow (`-004`, `-001`, `-005`), Home page links (`-004`, `-002`, `-003`, `-001`), The Residence page (`-004`), Gallery page (all eight). Credits with source links are listed under "Photo credits" on the Gallery page.
+Updated 2026-12-12: NOIR is now a public `portfolio-fictional` sample (still `noindex` before launch), so these photographs are shown publicly inside that disclosed fictional sample. Usage: hero slideshow (`-004`, `-001`, `-005`), Home page links (`-004`, `-002`, `-003`, `-001`), The Residence page (`-004`), Gallery page (all eight). Credits with source links are listed under "Photo credits" on the Gallery page. `NOIR-PH-004` is also used in the Studio homepage's Condo & Apartment card, which previews the NOIR sample.
 
 The controlled NOIR Residence sample uses eight stock photographs: four selected in the owner-supplied `NOIR_Residence_Photography_Brief.zip` and four additional views approved through `NOIR_photo_shortlist_2026-11-12.md`. The official source pages and [Unsplash License](https://unsplash.com/license) were reviewed on 2026-11-12. The license permits commercial and non-commercial use, copying, modification, and distribution without required attribution; it prohibits selling images without significant modification and compiling them to reproduce a competing image service. The files were obtained through image-delivery URLs exposed by Unsplash's official **Download free** controls. No scraping, access-control bypass, or substitute imagery was used.
 

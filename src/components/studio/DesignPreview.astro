@@ -7,13 +7,15 @@ interface Props {
 }
 
 const { design } = Astro.props;
+const { availability } = design;
+const isLive = availability.status === 'live';
 ---
 
-<article class="design-entry grid min-w-0 gap-6 border-t border-[var(--studio-border-strong)] pt-6">
+<article class="design-entry grid min-w-0 gap-6 border-t border-[var(--studio-border-strong)] pt-6" data-status={availability.status}>
   <div
     class="design-composition"
     role="img"
-    aria-label={`${design.category} sample website concept preview`}
+    aria-label={`${design.category} sample website preview`}
   >
     <div class="preview-browser-bar" aria-hidden="true">
       <span></span>
@@ -27,17 +29,98 @@ const { design } = Astro.props;
   </div>
 
   <div class="min-w-0">
-    <h3 class="studio-title">{design.category}</h3>
+    <h3 class="studio-title">
+      {
+        availability.status === 'live' ? (
+          <a class="design-link" href={availability.href}>
+            {design.category}
+            <span class="sr-only">: view the {availability.siteName} sample website</span>
+          </a>
+        ) : (
+          design.category
+        )
+      }
+    </h3>
     <p class="studio-body mt-3 max-w-[30rem]">{design.title}</p>
+    {
+      isLive ? (
+        <p class="design-cue" aria-hidden="true">View sample <span>&rarr;</span></p>
+      ) : (
+        <p class="design-cue design-cue--soon">Coming soon</p>
+      )
+    }
   </div>
 </article>
 
 <style>
+  .design-entry {
+    position: relative;
+  }
+
   .design-composition {
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border: 1px solid var(--studio-border-strong);
     background: var(--studio-surface);
+  }
+
+  /* The title link covers the whole card, so the card is one tap target with one accessible name. */
+  .design-link {
+    text-decoration: none;
+  }
+
+  .design-link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .design-link:focus-visible {
+    outline: none;
+  }
+
+  .design-link:focus-visible::after {
+    outline: 3px solid var(--studio-accent);
+    outline-offset: 4px;
+  }
+
+  .design-cue {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: var(--studio-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  .design-cue--soon {
+    color: var(--studio-text-muted);
+    font-weight: 500;
+  }
+
+  [data-status='live']:hover .design-composition {
+    border-color: var(--studio-accent);
+  }
+
+  [data-status='live']:hover .design-cue {
+    text-decoration-color: currentColor;
+  }
+
+  [data-status='coming-soon'] .preview-canvas {
+    filter: grayscale(0.5);
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .design-composition,
+    .design-cue {
+      transition: border-color var(--studio-motion), text-decoration-color var(--studio-motion);
+    }
   }
 
   .preview-browser-bar {
@@ -67,5 +150,4 @@ const { design } = Astro.props;
     height: calc(100% - 2rem);
     background: var(--studio-preview-paper);
   }
-
 </style>

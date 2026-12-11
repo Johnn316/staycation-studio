@@ -3,8 +3,14 @@ export interface StudioNavigationItem {
   href: `#${string}`;
 }
 
+/** A sample site is either live (linked) or coming soon (never linked). */
+export type StudioDesignAvailability =
+  | { status: 'live'; href: `/designs/${string}/`; siteName: string }
+  | { status: 'coming-soon' };
+
 export interface StudioDesignPreview {
   id: 'condo-apartment' | 'resort-villa' | 'staycation-house';
+  availability: StudioDesignAvailability;
   category: string;
   title: string;
   description: string;
@@ -73,6 +79,7 @@ export const studioHome = {
   designs: [
     {
       id: 'condo-apartment',
+      availability: { status: 'live', href: '/designs/condo-apartment/', siteName: 'NOIR Residence' },
       category: 'Condo & Apartment',
       title: 'Clear, structured, city-ready.',
       description:
@@ -80,17 +87,18 @@ export const studioHome = {
       fit: 'Best suited to condo units, serviced apartments, and urban rentals.',
       variant: 'structured',
       preview: {
-        brand: 'Urban Stay',
-        nav: ['Overview', 'Amenities', 'Inquire'],
-        eyebrow: 'Condo & apartment concept',
-        headline: 'A clearer city stay.',
-        supporting: 'Essential property information, organized for quick decisions.',
-        facts: ['The space', 'Amenities', 'Location'],
-        action: 'Send an inquiry',
+        brand: 'NOIR Residence',
+        nav: ['The Residence', 'Gallery', 'Inquire'],
+        eyebrow: 'One-bedroom city residence',
+        headline: 'A quiet residence above the city.',
+        supporting: 'A 42 sqm one-bedroom on a high floor, with city views and a work desk.',
+        facts: ['Up to 3 guests', '42 sqm', 'City view'],
+        action: 'View the residence',
       },
     },
     {
       id: 'resort-villa',
+      availability: { status: 'coming-soon' },
       category: 'Resort & Villa',
       title: 'Spacious and experience-led.',
       description:
@@ -109,6 +117,7 @@ export const studioHome = {
     },
     {
       id: 'staycation-house',
+      availability: { status: 'coming-soon' },
       category: 'Staycation House',
       title: 'Warm, useful, and easy to explore.',
       description:
