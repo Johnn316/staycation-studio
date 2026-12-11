@@ -3,11 +3,10 @@ import type { NoirNavigationItem } from '../../../data/demo/noir-residence';
 
 interface Props {
   name: string;
-  status: string;
   navigation: readonly NoirNavigationItem[];
 }
 
-const { name, status, navigation } = Astro.props;
+const { name, navigation } = Astro.props;
 ---
 
 <header class="noir-header">
@@ -33,7 +32,6 @@ const { name, status, navigation } = Astro.props;
       </nav>
     </details>
   </div>
-  <p class="noir-demo-bar">{status} · Illustrative stock imagery</p>
 </header>
 
 <script>

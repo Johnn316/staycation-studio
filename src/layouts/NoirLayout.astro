@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/noir.css';
+import SampleSiteBar from '../components/property/sample-site/SampleSiteBar.astro';
 
 interface Props {
   title: string;
@@ -23,6 +24,7 @@ const { title, description } = Astro.props;
   </head>
   <body id="top" class="noir-site">
     <a class="noir-skip-link" href="#main-content">Skip to main content</a>
+    <SampleSiteBar />
     <slot />
   </body>
 </html>

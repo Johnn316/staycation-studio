@@ -1,0 +1,68 @@
+---
+import { sampleSiteFrame } from '../../../data/demo/sample-site';
+---
+
+<aside class="sample-site-bar" aria-label="About this website">
+  <p>
+    <span>{sampleSiteFrame.notice}</span>
+    <span class="sample-site-bar__divider" aria-hidden="true">·</span>
+    <a href={sampleSiteFrame.showroomHref}>{sampleSiteFrame.showroomLabel}</a>
+  </p>
+</aside>
+
+<style>
+  /*
+   * Deliberately neutral: this bar is the Studio speaking, not the fictional property,
+   * so it does not take any sample's brand tokens. Not sticky, so it never covers content.
+   * Contrast: #f2f1ed on #121212 = 17.4:1.
+   */
+  .sample-site-bar {
+    background: #121212;
+    color: #f2f1ed;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .sample-site-bar p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.5rem;
+    margin: 0;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .sample-site-bar a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .sample-site-bar a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* On narrow screens the notice and link stack; a trailing divider would dangle. */
+  @media (max-width: 29.99rem) {
+    .sample-site-bar__divider {
+      display: none;
+    }
+
+    .sample-site-bar p {
+      flex-direction: column;
+      padding-top: 0.625rem;
+    }
+  }
+
+  .sample-site-bar a:focus-visible {
+    outline: 2px solid #f2f1ed;
+    outline-offset: 2px;
+  }
+</style>

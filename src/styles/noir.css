@@ -90,6 +90,7 @@
 
 .noir-wordmark > span {
   display: grid;
+  grid-auto-flow: column;
   width: 2.25rem;
   height: 2.25rem;
   place-items: center;
@@ -142,19 +143,6 @@
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 22%);
 }
 .noir-mobile-menu nav a { display: flex; min-height: 2.75rem; align-items: center; padding-inline: 0.5rem; }
-
-.noir-demo-bar {
-  margin: 0;
-  border-top: 1px solid #3b3e3c;
-  padding: 0.55rem 1.25rem;
-  color: #d7d4cd;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.45;
-  text-align: center;
-  text-transform: uppercase;
-}
 
 .noir-hero {
   background: var(--noir-ink);
