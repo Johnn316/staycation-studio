@@ -104,6 +104,8 @@ The homepage must sell the Studio before it presents any fictional property. The
 
 ### Recommended content order
 
+> **Implemented order (2026-12-12, owner decision):** hero → sample designs → "Meet the developer" → how it works → pricing → FAQ → contact. The developer section sits directly after the designs at the owner's request, earlier than the credibility position this plan recommends; the plan below is kept for reference.
+
 1. **Studio value proposition**
    - State the business category, target customer, and deliverable in the first viewport.
    - Use one primary action toward the design-selection/customization journey and one subordinate action toward the sample designs or services.

@@ -46,6 +46,20 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
       </figure>
     </section>
 
+    <section id="designs" class="studio-section studio-section--rule">
+      <div class="studio-container">
+        <div class="home-centered">
+          <p class="studio-label">{content.designsIntro.label}</p>
+          <h2 class="studio-heading mt-3">{content.designsIntro.headline}</h2>
+          <p class="studio-body mt-5">{content.designsIntro.body}</p>
+        </div>
+
+        <div class="home-designs mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 xl:mt-18 xl:grid-cols-3" role="region" aria-label="Sample designs">
+          {content.designs.map((design) => <DesignPreview design={design} />)}
+        </div>
+      </div>
+    </section>
+
     <section id="developer" class="home-developer">
       <div class="studio-container home-developer__grid">
         <div>
@@ -58,20 +72,6 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
           <div class="mt-5">
             <StudioSocialLinks profiles={content.developer.socialProfiles} />
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="designs" class="studio-section">
-      <div class="studio-container">
-        <div class="home-centered">
-          <p class="studio-label">{content.designsIntro.label}</p>
-          <h2 class="studio-heading mt-3">{content.designsIntro.headline}</h2>
-          <p class="studio-body mt-5">{content.designsIntro.body}</p>
-        </div>
-
-        <div class="home-designs mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 xl:mt-18 xl:grid-cols-3" role="region" aria-label="Sample designs">
-          {content.designs.map((design) => <DesignPreview design={design} />)}
         </div>
       </div>
     </section>
