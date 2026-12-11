@@ -10,24 +10,39 @@ import { noirResidence as content } from '../../../data/demo/noir-residence';
 
   <section id="faq" class="noir-section">
     <div class="noir-container">
-      <NoirSectionHeading eyebrow="Frequently asked questions" title="About this sample concept." />
+      <NoirSectionHeading eyebrow="Frequently asked questions" title="Before you book." />
       <div class="noir-faq">
         {content.faq.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}
       </div>
     </div>
   </section>
 
-  <section id="inquiry" class="noir-section noir-inquiry">
+  <section id="inquiry" class="noir-section noir-section--warm">
     <div class="noir-container noir-inquiry__grid">
-      <NoirSectionHeading
-        eyebrow="Plan your website"
-        title="Use this direction for a real condo or apartment."
-        copy="Staycation Studio can adapt this visual system around owner-approved branding, photography, property facts, policies, and inquiry channels."
-      />
-      <div class="noir-inquiry__note">
-        <p>This action contacts Staycation Studio. It does not contact a fictional property operator or start a reservation.</p>
-        <a class="noir-button noir-button--dark" href="/#contact">Discuss a website like this</a>
+      <div>
+        <NoirSectionHeading eyebrow={content.inquiry.eyebrow} title={content.inquiry.title} />
+        <h3 class="noir-subheading">Include in your message</h3>
+        <ul class="noir-checklist">
+          {content.inquiry.checklist.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
+      <div class="noir-channels">
+        <p class="noir-channels__label">Example channels</p>
+        <ul>
+          {content.inquiry.channels.map((channel) => <li>{channel}</li>)}
+        </ul>
+        <p>{content.inquiry.channelNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="noir-section noir-section--dark noir-section--compact">
+    <div class="noir-container noir-studio-cta">
+      <div>
+        <h2>{content.studioCta.title}</h2>
+        <p>{content.studioCta.copy}</p>
+      </div>
+      <a class="noir-button noir-button--light" href={content.studioCta.action.href}>{content.studioCta.action.label}</a>
     </div>
   </section>
 </NoirLayout>

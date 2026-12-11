@@ -1,0 +1,13 @@
+---
+import type { NoirFact } from '../../../data/demo/noir-residence';
+
+interface Props {
+  facts: readonly NoirFact[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="noir-fact-list">
+  {facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+</dl>

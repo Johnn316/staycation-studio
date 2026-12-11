@@ -30,6 +30,15 @@ const { photos } = Astro.props;
 
   <p class="noir-gallery__note">Illustrative photography. Select a photo to view it full screen.</p>
 
+  <details class="noir-credits">
+    <summary>Photo credits</summary>
+    <ul>
+      {photos.map((photo) => (
+        <li>{photo.caption}: <a href={photo.sourceUrl} rel="noreferrer" target="_blank">{photo.credit}<span class="sr-only"> (opens in a new tab)</span></a></li>
+      ))}
+    </ul>
+  </details>
+
   <dialog class="noir-lightbox" data-noir-lightbox aria-labelledby="noir-lightbox-title">
     <div class="noir-lightbox__shell">
       <header class="noir-lightbox__header">
@@ -74,7 +83,7 @@ const { photos } = Astro.props;
       </div>
 
       <footer class="noir-lightbox__footer">
-        <p>Illustrative photography · Fictional, non-bookable sample.</p>
+        <p>Illustrative photography · Fictional sample by Staycation Studio</p>
       </footer>
     </div>
   </dialog>

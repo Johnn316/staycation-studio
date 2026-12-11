@@ -1,9 +1,9 @@
 # NOIR Residence — Condo Demo Foundation
 
-Status: planning baseline  
-Content class: `internal-draft`  
+Status: built as a six-page fictional sample (2026-12-12)  
+Content class: `portfolio-fictional` (fact sheet approved 2026-12-12; see `CONDO_CONTENT_CHECKLIST.md`)  
 Design direction: Quiet Luxury Minimalism  
-Implementation status: no route or UI authorized
+Implementation status: built at `/designs/condo-apartment/` (Home, The Residence, Gallery, Amenities & Rates, Location, Inquire). The notes below on routes and status are the original plan and are superseded where they conflict.
 
 ## 1. Purpose and boundaries
 

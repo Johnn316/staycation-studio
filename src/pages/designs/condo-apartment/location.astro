@@ -1,4 +1,5 @@
 ---
+import NoirListGroup from '../../../components/property/noir/NoirListGroup.astro';
 import NoirPageHeader from '../../../components/property/noir/NoirPageHeader.astro';
 import NoirSectionHeading from '../../../components/property/noir/NoirSectionHeading.astro';
 import NoirLayout from '../../../layouts/NoirLayout.astro';
@@ -8,16 +9,10 @@ import { noirResidence as content } from '../../../data/demo/noir-residence';
 <NoirLayout page="location">
   <NoirPageHeader {...content.pageHeaders.location} />
 
-  <section class="noir-section noir-section--dark">
+  <section class="noir-section">
     <div class="noir-container noir-location__grid">
-      <NoirSectionHeading
-        eyebrow="Location"
-        title="A useful location guide, once the facts are known."
-        copy="NOIR Residence has no real address. Directions, landmarks, transport notes, parking instructions, and maps require owner-approved information."
-      />
-      <div class="noir-location-placeholder" role="img" aria-label="Location map placeholder; no real address is assigned">
-        <div><span>No map published</span><strong>Fictional sample with no property address</strong></div>
-      </div>
+      <NoirSectionHeading eyebrow={content.location.eyebrow} title={content.location.title} copy={content.location.copy} />
+      <NoirListGroup group={content.location.arrival} headingLevel="h2" />
     </div>
   </section>
 </NoirLayout>

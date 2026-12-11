@@ -1,14 +1,12 @@
 ---
-interface Props {
-  number: string;
-  title: string;
-  description: string;
-}
+import type { NoirFeature } from '../../../data/demo/noir-residence';
+
+type Props = NoirFeature;
 
 const { number, title, description } = Astro.props;
 ---
 
-<article class="noir-draft-panel">
+<article class="noir-feature-panel">
   <span aria-hidden="true">{number}</span>
   <div>
     <h3>{title}</h3>

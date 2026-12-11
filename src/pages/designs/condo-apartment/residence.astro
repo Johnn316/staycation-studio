@@ -1,18 +1,39 @@
 ---
-import NoirDraftPanel from '../../../components/property/noir/NoirDraftPanel.astro';
+import { Image } from 'astro:assets';
+import NoirFactList from '../../../components/property/noir/NoirFactList.astro';
+import NoirFeaturePanel from '../../../components/property/noir/NoirFeaturePanel.astro';
 import NoirPageHeader from '../../../components/property/noir/NoirPageHeader.astro';
+import NoirSectionHeading from '../../../components/property/noir/NoirSectionHeading.astro';
 import NoirLayout from '../../../layouts/NoirLayout.astro';
-import { noirResidence as content } from '../../../data/demo/noir-residence';
+import { noirPhotoCollections, noirResidence as content } from '../../../data/demo/noir-residence';
+
+const bedroom = noirPhotoCollections.gallery.find((photo) => photo.id === 'NOIR-PH-004');
 ---
 
 <NoirLayout page="property">
   <NoirPageHeader {...content.pageHeaders.property} />
 
   <section class="noir-section">
-    <div class="noir-container">
-      <div class="noir-accommodation-grid">
-        {content.accommodation.map((item) => <NoirDraftPanel {...item} />)}
+    <div class="noir-container noir-residence__grid">
+      {bedroom && (
+        <figure class="noir-residence__media" style={`--noir-image-position: ${bedroom.focalPoint};`}>
+          <Image src={bedroom.src} alt={bedroom.alt} widths={[480, 720, 960, 1280]} sizes="(min-width: 768px) 50vw, 100vw" format="webp" quality={80} loading="eager" />
+        </figure>
+      )}
+      <div>
+        <h2 class="noir-subheading">At a glance</h2>
+        <NoirFactList facts={content.residence.facts} />
       </div>
+    </div>
+  </section>
+
+  <section class="noir-section noir-section--warm">
+    <div class="noir-container">
+      <NoirSectionHeading eyebrow="The spaces" title="Room to sleep, work and unwind." />
+      <div class="noir-feature-grid">
+        {content.residence.features.map((item) => <NoirFeaturePanel {...item} />)}
+      </div>
+      <a class="noir-button noir-button--dark noir-next-link" href={content.residence.next.href}>{content.residence.next.label}</a>
     </div>
   </section>
 </NoirLayout>
