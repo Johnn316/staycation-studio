@@ -1,0 +1,196 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "sectionHeight": 1059,
+    "heading": "Explore the space.",
+    "mosaicCount": 4,
+    "lightboxCount": 8,
+    "disclosureVisible": true,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 835,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-living-room.WbWY9vQ2_1HgsMp.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 489,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-hallway.DI-PD0gW_AedyM.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 489,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bedroom-detail.B9OVB7O4_Z4mVOv.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 489,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bathroom-vanity.BZhNOt5I_EGaos.webp"
+      }
+    ],
+    "overflow": false
+  },
+  "mobile": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "sectionHeight": 780,
+    "heading": "Explore the space.",
+    "mosaicCount": 4,
+    "lightboxCount": 8,
+    "disclosureVisible": true,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 375,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-living-room.WbWY9vQ2_ZC5lOa.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 123,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-hallway.DI-PD0gW_UyG6m.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 123,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bedroom-detail.B9OVB7O4_Z1Pp118.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 123,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bathroom-vanity.BZhNOt5I_EIe5I.webp"
+      }
+    ],
+    "overflow": false
+  },
+  "tablet768": {
+    "viewport": {
+      "width": 768,
+      "height": 900
+    },
+    "scrollWidth": 753,
+    "clientWidth": 753,
+    "sectionHeight": 817,
+    "heading": "Explore the space.",
+    "mosaicCount": 4,
+    "lightboxCount": 8,
+    "disclosureVisible": true,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 445,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-living-room.WbWY9vQ2_ZC5lOa.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 261,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-hallway.DI-PD0gW_UyG6m.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 261,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bedroom-detail.B9OVB7O4_Z1Pp118.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 261,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bathroom-vanity.BZhNOt5I_EIe5I.webp"
+      }
+    ],
+    "overflow": false
+  },
+  "tablet1024": {
+    "viewport": {
+      "width": 1024,
+      "height": 900
+    },
+    "scrollWidth": 1009,
+    "clientWidth": 1009,
+    "sectionHeight": 861,
+    "heading": "Explore the space.",
+    "mosaicCount": 4,
+    "lightboxCount": 8,
+    "disclosureVisible": true,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 593,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-living-room.WbWY9vQ2_gaICH.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 348,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-hallway.DI-PD0gW_ndx6P.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 348,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bedroom-detail.B9OVB7O4_1YVIov.webp"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 348,
+        "currentSrc": "http://127.0.0.1:4322/_astro/noir-bathroom-vanity.BZhNOt5I_Lqvxs.webp"
+      }
+    ],
+    "overflow": false
+  },
+  "interaction": {
+    "keyboardOpened": true,
+    "opened": {
+      "open": true,
+      "activeLabel": "Close photo gallery",
+      "scrollLocked": true,
+      "counter": "1 / 8",
+      "visibleAlt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+      "currentImageWidth": 1267
+    },
+    "shiftTabWrapLabel": "Show next photograph",
+    "tabWrapLabel": "Close photo gallery",
+    "afterArrowRight": {
+      "counter": "2 / 8",
+      "visibleAlt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+    },
+    "afterArrowLeftCounter": "1 / 8",
+    "closed": {
+      "open": false,
+      "focusRestored": true,
+      "scrollLocked": false
+    },
+    "mobileLightbox": {
+      "open": true,
+      "previousSize": 48,
+      "nextSize": 48,
+      "closeSize": 48
+    },
+    "reducedMotion": {
+      "dialogAnimation": "none",
+      "imageAnimation": "none"
+    }
+  },
+  "landscapeMobile": {
+    "viewport": {
+      "width": 812,
+      "height": 375
+    },
+    "open": true,
+    "dialog": {
+      "width": 812,
+      "height": 375
+    },
+    "imageLoaded": true,
+    "imageContained": true,
+    "captionHiddenForShortLandscape": true,
+    "controlsVisible": true,
+    "controlSize": 48,
+    "overflow": false
+  }
+}

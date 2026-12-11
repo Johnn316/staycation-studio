@@ -1,0 +1,64 @@
+{
+  "layoutChecks": [
+    {
+      "width": 375,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "activeSlide": 0
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "scrollWidth": 753,
+      "overflow": false,
+      "activeSlide": 0
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "activeSlide": 0
+    },
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "activeSlide": 0
+    }
+  ],
+  "keyboardSlide": 1,
+  "focusPausedSlide": 1,
+  "reducedMotionSlide": 0,
+  "autoplaySlide": 1,
+  "manualPausePressed": "true",
+  "audit": {
+    "identity": {
+      "hasApprovedName": true,
+      "hasJ316": false,
+      "hasJohn316": false
+    },
+    "sampleLabels": [
+      "Sample Design",
+      "Sample Design",
+      "Sample Design",
+      "Sample Design",
+      "Sample Design",
+      "Sample Design"
+    ],
+    "previewVariants": [
+      "structured",
+      "open",
+      "layered",
+      "structured",
+      "open",
+      "layered"
+    ],
+    "visibleSlideCount": 1,
+    "focusVisible": true,
+    "remoteResources": [],
+    "images": []
+  }
+}

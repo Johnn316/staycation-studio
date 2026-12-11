@@ -1,0 +1,245 @@
+# Casa Amihan — Asset Register
+
+Status: Gate A working register
+Content class: `internal-draft`
+Register date: 2026-11-11
+
+## 1. Register rules
+
+- Casa Amihan is fictional and is not a real or bookable property.
+- No asset is approved merely because it appears in this register.
+- No property photograph has been downloaded, generated, fabricated, or selected for this task.
+- Every photographic entry is `pending-source` until a candidate and its provenance exist.
+- An asset may be used internally only after source, license, restrictions, and required releases are reviewed.
+- Public portfolio use requires a separate `portfolio-use-approved` decision; internal approval is not enough.
+- Airbnb, Facebook, booking-platform, competitor, and search-result images are prohibited without explicit documented rights.
+- Photorealistic AI-generated property imagery is not approved for this Gate A prototype.
+- Missing source or license evidence means the asset remains pending and must not enter the implementation.
+
+## 2. Approval statuses
+
+| Status | Meaning | Permitted use |
+|---|---|---|
+| `pending-source` | No candidate file/source has been selected | CSS/text placeholder only |
+| `pending-license-review` | Candidate identified; rights evidence incomplete or unreviewed | No implementation use |
+| `pending-owner-approval` | Project-authored text/token choice exists but the owner has not approved it | Internal review only; not a public claim/asset |
+| `internal-use-approved` | Provenance and terms reviewed for controlled local prototype use | Internal visual prototype only |
+| `portfolio-use-approved` | Public web/portfolio use, attribution, releases, crop, and context approved | Approved fictional portfolio build |
+| `rejected` | Rights, quality, context, or brand requirements failed | No use; retain record of rejection |
+| `not-required` | Requirement intentionally fulfilled without an external file | Use the documented CSS/text/system alternative |
+
+Status promotion requires a named reviewer, date, and evidence link/path. Do not overwrite the history of a prior decision.
+
+## 3. Required asset inventory
+
+### 3.1 Photography and raster media
+
+All entries in this section are pending. Descriptions define the visual job, not an existing property fact.
+
+| Asset ID | Category | Intended placement | Required crops/aspect ratios | Recommended source master | Status | Can layout proceed while pending? |
+|---|---|---|---|---|---|---|
+| `CA-PH-001` | Hero architectural/context image | Hero media; likely LCP image | Mobile `4:5`; desktop `3:2` or `16:9`; dedicated focal point per crop | Coherent rights-cleared master, ≥3000 px long edge; alternate crop/source allowed when one image cannot serve both | `pending-source` | Yes — labeled Ivory/Sand CSS field |
+| `CA-PH-002` | Primary editorial interior/architectural view | First large editorial image after concept copy | `3:2` landscape | ≥2400×1600 px | `pending-source` | Yes — aspect-ratio block |
+| `CA-PH-003` | Secondary vertical architectural/detail view | Offset editorial composition | `4:5` portrait | ≥1600×2000 px | `pending-source` | Yes — aspect-ratio block |
+| `CA-PH-004` | Material/detail image | Transitional detail between information sections | `4:3` or `1:1`, chosen after candidate review | ≥1800 px long edge | `pending-source` | Yes — CSS surface/divider can substitute internally |
+| `CA-PH-005` | Gallery supporting image A | Gallery grid | `3:2` | ≥2400×1600 px | `pending-source` | Yes — labeled gallery placeholder |
+| `CA-PH-006` | Gallery supporting image B | Gallery grid | `4:3` | ≥2000×1500 px | `pending-source` | Yes — labeled gallery placeholder |
+| `CA-PH-007` | Gallery supporting image C | Gallery grid | `4:5` | ≥1600×2000 px | `pending-source` | Yes — labeled gallery placeholder |
+| `CA-PH-008` | Social preview crop | Future Open Graph/social preview | `1.91:1`; final output 1200×630 px | Derived from a `portfolio-use-approved` image or separately licensed artwork | `pending-source` | No public metadata image; use no unapproved preview |
+
+### 3.2 Brand, typography, and interface assets
+
+| Asset ID | Category | Intended placement | Format/aspect | Source | License | Status | Notes |
+|---|---|---|---|---|---|---|---|
+| `CA-BR-001` | Casa Amihan text wordmark | Header, hero, footer | Live HTML text; no raster aspect | Project-authored name rendered with system CSS | No third-party asset | `pending-owner-approval` | Owner must approve name/public context; no logo file is needed for prototype |
+| `CA-BR-002` | Fictional-demo disclosure copy | Notice bar, hero eyebrow, footer, metadata | Live HTML text | Project-authored copy | No third-party asset | `pending-owner-approval` | Exact wording requires owner approval |
+| `CA-DS-001` | Coastal Luxury palette | Global prototype tokens | Ivory `#F5F0E8`; Sand `#D8C6A5`; Sage `#6C806C`; Charcoal `#292F2A` | Owner-proposed palette | No third-party asset | `pending-owner-approval` | Role-constrained contrast documented in flagship brief |
+| `CA-TY-001` | Display typography | Wordmark, H1, section headings | System serif stack | User agent/system fonts | Subject to operating-system font licenses | `not-required` | No font download; visual metrics vary by OS |
+| `CA-TY-002` | Body typography | Body, navigation, labels, controls | System sans stack | User agent/system fonts | Subject to operating-system font licenses | `not-required` | No font download |
+| `CA-IC-001` | Interface icon set, if required | Menu/arrow/external-link controls | Project-local SVG, consistent 1.5–2 px stroke | Not selected | Pending source/license evidence | `pending-source` | Prefer visible text and native disclosure markers; do not add a package for prototype |
+| `CA-FV-001` | Prototype favicon/mark | Browser tab only | SVG/ICO as approved | Not designed | Pending | `pending-source` | Existing project favicon may remain during internal review; must not imply a final Casa Amihan logo |
+
+### 3.3 Explicitly excluded assets
+
+| Category | Status | Reason |
+|---|---|---|
+| Review portraits, review cards, star-rating graphics | `rejected` | No real guests or reviews exist |
+| Address, map screenshot, map pin, or directions graphic | `rejected` | Casa Amihan has no real location/address |
+| Price cards, rate badges, availability calendar | `rejected` | No approved rates or availability exist |
+| Booking-platform badges or “Book now” graphics | `rejected` | The demonstration is not bookable |
+| Real-client logo or partner logo | `rejected` | Casa Amihan is not a client or partner |
+| Property contact/social account graphics | `rejected` | No real property contact channels exist |
+| Photorealistic AI property renders | `rejected` for Gate A | The task prohibits fabricated property photographs |
+
+## 4. Photography sourcing requirements
+
+### Acceptable candidate routes
+
+- Owner-supplied or commissioned photography with written commercial-web and fictional-demo permission.
+- A cohesive stock-photo collection whose license explicitly permits commercial web/portfolio use and the intended fictional concept context.
+- Editorial architectural/detail imagery used as mood imagery only, when captions and layout do not imply all images depict one real Casa Amihan property.
+
+### Candidate review questions
+
+1. Does the license permit commercial portfolio use, derivative crops, responsive resizing, and indefinite web display?
+2. Does it permit use in a fictional property concept without implying endorsement by the photographer, owner, architect, or depicted property?
+3. Are property, artwork, trademark, and model releases required and available?
+4. Does attribution have to appear near the image or in a credits section?
+5. Can one coherent collection serve the page without assembling unrelated properties into a deceptive whole?
+6. Are the resolution, crop flexibility, and color grade suitable for both 375 px and 1440 px compositions?
+7. Does the image avoid inventing or implying an unapproved amenity, location, view, capacity, or accommodation type?
+
+If any answer is unknown, status remains `pending-license-review`.
+
+## 5. Required metadata fields per acquired asset
+
+Every candidate asset must add a record using all applicable fields below.
+
+```text
+Asset ID:
+Descriptive name:
+Category:
+Local file path:
+Original source URL or owner-supplied provenance:
+Creator/photographer:
+Rights owner:
+License name/version:
+License evidence URL or stored document path:
+Commercial web use permitted: yes/no/unknown
+Portfolio use permitted: yes/no/unknown
+Derivative crops/resizing permitted: yes/no/unknown
+Fictional-concept context permitted: yes/no/unknown
+Property release required/status:
+Model release required/status:
+Trademark/artwork restrictions:
+Attribution text and placement:
+Acquisition/download date:
+Original pixel dimensions:
+File format and size:
+Approved placements:
+Approved focal point/crops:
+Alt-text intent:
+Restrictions/expiry:
+Approval status:
+Reviewed by:
+Reviewed on:
+Notes/version:
+```
+
+Blank rights fields are not treated as “no restriction.” They mean approval is incomplete.
+
+## 6. Placement and crop requirements
+
+### Hero
+
+- Prefer separate reviewed mobile and desktop crops when one crop weakens the subject or leaves poor text balance.
+- Reserve intrinsic dimensions/aspect ratio before the image loads.
+- The hero image is not lazy-loaded when it is the LCP candidate.
+- Do not place essential disclosure text inside the image.
+- If text overlays a future image, measure the composed contrast over the actual crop; a generic overlay assumption is insufficient.
+
+### Editorial and gallery media
+
+- Below-fold images may use lazy loading.
+- Use Astro’s imported-asset pipeline where implementation later permits.
+- Preserve focal points at all required widths; do not stretch.
+- Prefer AVIF/WebP output with an appropriate fallback when generated by the project pipeline.
+- A static grid/sequence is the default; no carousel asset set is required.
+
+### Social preview
+
+- Derive only from a `portfolio-use-approved` asset.
+- Include a visible “Fictional Demo” treatment in the composed preview if owner approves public sharing.
+- Do not add address, rating, price, booking language, or platform badge.
+
+## 7. CSS/text substitutions while photography is pending
+
+The first internal layout can use the following without creating false media:
+
+| Missing asset | Temporary implementation | Accessibility treatment |
+|---|---|---|
+| Hero photo | Ivory/Sand CSS field with thin Sage/Charcoal geometry and visible “Licensed hero photograph pending” label | Treat geometry as decorative; keep label as normal text |
+| Editorial photo | Fixed aspect-ratio Sand block with asset ID label | No empty/fake `<img>`; text identifies internal state |
+| Gallery images | CSS grid of labeled ratio blocks (`CA-PH-005`–`007`) | Reading order matches visual order; blocks are not interactive |
+| Social preview | Omit custom preview image during internal prototype | No false metadata image |
+| Final logo | Live text wordmark “Casa Amihan” | Real text, no image alt required |
+| Icons | Visible text labels and native HTML markers | Avoid icon-only controls |
+
+These substitutions support review of spacing, grid, hierarchy, responsive behavior, contrast, and focus. They do not satisfy final photography, alt-text, focal-point, social-preview, or image-performance acceptance.
+
+## 8. Studio homepage preview assets
+
+### Batch B.1 miniature-preview photography
+
+The Studio homepage's Condo & Apartment, Resort & Villa, and Staycation House miniature previews use three locally stored photographs from individual Unsplash photo pages. Each source page identified the contributor and explicitly marked the file free to use under the Unsplash License when reviewed on 2026-11-11.
+
+The [Unsplash License](https://unsplash.com/license) permits downloading, copying, modifying, distributing, and commercial use without permission or required attribution. It prohibits selling an image without significant modification and compiling images to reproduce a competing image service. Attribution is appreciated but not required. The license does not independently clear recognizable people, trademarks/logos, or copyrighted artwork; the selected pixels were reviewed and contain no recognizable people or visible brand marks. These records document licensing review, not a claim that the depicted locations are Staycation Studio clients or a single real property.
+
+| Asset ID | Category | Intended placement | Required crops/aspect ratios | Source / license | Status |
+|---|---|---|---|---|---|
+| `SS-PH-001` | Modern apartment interior | Condo & Apartment primary image and detail crop | Responsive landscape and compact crop | [The Prototype on Unsplash](https://unsplash.com/photos/a-modern-minimalist-apartment-with-dark-interior-raMejfP1E4o); Unsplash License; attribution optional | `internal-use-approved` |
+| `SS-PH-002` | Tropical private villa | Resort & Villa image-led primary image and detail crop | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional | `internal-use-approved` |
+| `SS-PH-003` | Cozy residential detail | Staycation House primary image and detail crop | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
+| `SS-CSS-001` | Miniature preview compositions | Studio carousel and sample-design cards | Responsive HTML/CSS compositions | Project-authored; no third-party asset | `not-required` |
+
+#### File and usage records
+
+| Asset ID | Creator | Local filename | Acquired | Intended use | Attribution requirement |
+|---|---|---|---|---|---|
+| `SS-PH-001` | The Prototype (`@theprototype`) | `src/assets/studio/previews/condo-apartment-the-prototype-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Urban Stay sample; does not represent a client property | Not required; source retained in this register |
+| `SS-PH-002` | Marc Wieland (`@mawiswiss`) | `src/assets/studio/previews/resort-villa-marc-wieland-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Tide House sample; does not represent a client property | Not required; source retained in this register |
+| `SS-PH-003` | Taylor Friehl (`@taylor_friehl`) | `src/assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Weekend Home sample; does not represent a client property | Not required; source retained in this register |
+
+Implementation uses Astro's local asset pipeline to create responsive WebP variants with intrinsic dimensions. The `SAMPLE DESIGN` disclosure remains visible. Promotion beyond controlled Studio portfolio presentation still requires owner visual approval.
+
+### NOIR Residence photography
+
+The controlled NOIR Residence sample uses eight stock photographs: four selected in the owner-supplied `NOIR_Residence_Photography_Brief.zip` and four additional views approved through `NOIR_photo_shortlist_2026-11-12.md`. The official source pages and [Unsplash License](https://unsplash.com/license) were reviewed on 2026-11-12. The license permits commercial and non-commercial use, copying, modification, and distribution without required attribution; it prohibits selling images without significant modification and compiling them to reproduce a competing image service. The files were obtained through image-delivery URLs exposed by Unsplash's official **Download free** controls. No scraping, access-control bypass, or substitute imagery was used.
+
+The photographs must remain identified as illustrative stock imagery, not as one verified property. Shared photographer/designer credits do not establish that every image depicts the same apartment. The selected files contain no recognizable people and form a cohesive visual set through repeated charcoal cabinetry, white marble, grey upholstery, glass partitions, and controlled daylight. Incidental artwork, product design, appliance branding, toiletries, and other depicted objects remain subject to third-party rights and should not be emphasized in crops. Use does not assert ownership of, access to, endorsement by, or a client relationship with the depicted interiors, products, photographer, or designer.
+
+| Asset ID | Category | Intended placement | Required crops/aspect ratios | Source / license | Status |
+|---|---|---|---|---|---|
+| `NOIR-PH-001` | Modern open-plan living room | Hero slide 2 and gallery | Responsive desktop landscape and mobile focal crop | [Marina Nazina on Unsplash](https://unsplash.com/photos/modern-living-room-with-sleek-kitchen-and-glass-partition-vKf3kLspUVI); interior design credited to Alisa Katunina; Unsplash License; attribution optional | `internal-use-approved` |
+| `NOIR-PH-002` | Architectural hallway and glass partitions | Gallery | Responsive 4:3 presentation with focal crop | [Marina Nazina on Unsplash](https://unsplash.com/photos/modern-interior-with-glass-walls-and-marble-floor-bJu7kQ7z-xw); interior design credited to Alisa Katunina; Unsplash License; attribution optional | `internal-use-approved` |
+| `NOIR-PH-003` | Alternate dark kitchen | Gallery | Responsive 4:3 presentation with focal crop | [Marina Nazina on Unsplash](https://unsplash.com/photos/modern-dark-kitchen-with-marble-floor-and-countertops-bhV15497Nr8); interior design credited to Alisa Katunina; Unsplash License; attribution optional | `internal-use-approved` |
+| `NOIR-PH-004` | Modern bedroom | Hero slide 1 and gallery | Responsive desktop landscape and mobile focal crop | [Marina Nazina on Unsplash](https://unsplash.com/photos/modern-bedroom-with-a-large-bed-and-dark-wood-floor-pk7kmIPcJ1E); interior design credited to Alisa Katunina; Unsplash License; attribution optional | `internal-use-approved` |
+| `NOIR-PH-005` | Modern kitchen interior | Hero slide 3 and gallery | Responsive desktop landscape and mobile focal crop | [Irena Oze on Unsplash](https://unsplash.com/photos/modern-kitchen-with-dark-cabinets-stone-countertops-and-breakfast-bar-Tf5QDU9xxMU); Unsplash License; attribution optional | `internal-use-approved` |
+| `NOIR-PH-006` | Bathroom vanity detail | Gallery | Responsive 4:3 presentation with focal crop | [Marina Nazina on Unsplash](https://unsplash.com/photos/modern-bathroom-with-marble-and-black-vanity-BiEp9l59r2U); interior design credited to Alisa Katunina; Unsplash License; attribution optional | `internal-use-approved` |
+| `NOIR-PH-007` | Modern bathroom | Gallery | Responsive 4:3 presentation with mobile focal crop | [Marina Nazina on Unsplash](https://unsplash.com/photos/modern-bathroom-with-marble-and-dark-stone-shower-9p1KnNWleZU); interior design credited to Alisa Katunina; Unsplash License; attribution optional | `internal-use-approved` |
+| `NOIR-PH-008` | Bedroom bedside detail | Gallery | Responsive 4:3 presentation with focal crop | [Marina Nazina on Unsplash](https://unsplash.com/photos/modern-nightstand-with-glass-and-speaker--NwG8OTw0t4); interior design credited to Alisa Katunina; Unsplash License; attribution optional | `internal-use-approved` |
+
+| Asset ID | Creator | Local filename | Acquired | Intended use | Attribution requirement |
+|---|---|---|---|---|---|
+| `NOIR-PH-001` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-living-room.jpg` | 2026-11-12 | Hero slide 2 and gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+| `NOIR-PH-002` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-hallway.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+| `NOIR-PH-003` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-kitchen-dark.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+| `NOIR-PH-004` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bedroom.jpg` | 2026-11-12 | Hero slide 1 and gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+| `NOIR-PH-005` | Irena Oze (`@iistyle`) | `src/assets/demo/noir/noir-kitchen-irena-oze-unsplash.jpg` | 2026-11-12 | Hero slide 3 and gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+| `NOIR-PH-006` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bathroom-vanity.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+| `NOIR-PH-007` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bathroom.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+| `NOIR-PH-008` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bedroom-detail.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
+
+## 9. Current approval ledger
+
+No Casa Amihan photographic asset is currently approved. The separate Studio miniature-preview assets in section 8 are internally cleared for the documented use.
+
+| Review item | Reviewer | Date | Status | Notes |
+|---|---|---|---|---|
+| Casa Amihan name/concept | — | — | Pending owner review | Fictional premium private-villa concept |
+| `internal-draft` classification | — | — | Pending owner review | Required before implementation |
+| Coastal Luxury direction | — | — | Pending owner review | Proposed first representative rendering |
+| Palette values and role restrictions | — | — | Pending owner review | Sage is not approved for normal text |
+| System typography | — | — | Pending owner review | No downloaded font |
+| Hero/supporting/disclosure copy | — | — | Pending owner review | See flagship brief |
+| Photography source set | — | — | `pending-source` | No files selected/downloaded |
+| Public portfolio promotion | — | — | Not requested/not approved | Requires Gate C after visual review |
+
+## 10. Gate A asset decision
+
+The owner must choose one path:
+
+1. **Wait for internally cleared photography:** Batch 1.2 begins after at least the hero and representative supporting images reach `internal-use-approved`.
+2. **Authorize a text/CSS-only first rendering:** Layout, tokens, typography, disclosure, and component geometry may proceed using the documented substitutions; photography-dependent visual acceptance remains explicitly open and must be repeated after assets are approved.
+
+Neither path authorizes public deployment or promotion to approved fictional portfolio content.

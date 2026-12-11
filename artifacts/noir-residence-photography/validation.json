@@ -1,0 +1,194 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "scrollWidth": 1425,
+      "clientWidth": 1425
+    },
+    "heroSlideCount": 3,
+    "galleryPhotoCount": 4,
+    "activeAlt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+    "disclosure": "Illustrative stock image · not a verified NOIR property",
+    "images": [
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 820
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 820
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 820
+      },
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": false,
+        "naturalWidth": 0
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": false,
+        "naturalWidth": 0
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": false,
+        "naturalWidth": 0
+      },
+      {
+        "alt": "Modern bathroom with a black marble shower, white marble walls, and a freestanding bath",
+        "complete": false,
+        "naturalWidth": 0
+      }
+    ],
+    "transition": "0.65s",
+    "overflow": false,
+    "imagesAfterGalleryScroll": [
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 820
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 820
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 820
+      },
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern bathroom with a black marble shower, white marble walls, and a freestanding bath",
+        "complete": true,
+        "naturalWidth": 720
+      }
+    ],
+    "autoAdvancedAlt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+    "manualNextAlt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+    "keyboardPreviousAlt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+  },
+  "mobile": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "document": {
+      "scrollWidth": 375,
+      "clientWidth": 375
+    },
+    "heroSlideCount": 3,
+    "galleryPhotoCount": 4,
+    "activeAlt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+    "disclosure": "Illustrative stock image · not a verified NOIR property",
+    "images": [
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bathroom with a black marble shower, white marble walls, and a freestanding bath",
+        "complete": true,
+        "naturalWidth": 375
+      }
+    ],
+    "transition": "0.65s",
+    "overflow": false,
+    "imagesAfterGalleryScroll": [
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bathroom with a black marble shower, white marble walls, and a freestanding bath",
+        "complete": true,
+        "naturalWidth": 375
+      }
+    ],
+    "autoAdvancedAlt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+    "manualNextAlt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+    "keyboardPreviousAlt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+  },
+  "reducedMotion": {
+    "initialAlt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+    "finalAlt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+    "transition": "0s",
+    "autoAdvanceStopped": true
+  }
+}

@@ -1,0 +1,376 @@
+# Staycation Studio — Design System
+
+Status: Proposed baseline; brand assets and commercial claims require owner approval
+System model: primitive → semantic → component tokens
+Target: WCAG 2.2 AA, mobile-first, light themes
+
+## 1. Design principles
+
+1. **Hospitality before technology.** Property imagery and useful guest information lead; interface chrome recedes.
+2. **Warm confidence.** The Studio sounds experienced and transparent without unapproved claims, urgency theater, or exaggerated outcomes.
+3. **Editorial restraint.** Strong type, proportion, whitespace, and image crops create premium character. Avoid decorative glass, arbitrary gradients, noisy shadows, and excessive rounding.
+4. **Curated choice.** The configurator offers professionally constrained directions and accessible color pairs instead of transferring design risk to the customer.
+5. **Static clarity.** Important content is present in HTML and understandable without motion or client JavaScript.
+6. **Local relevance without cliché.** Philippine context appears in language, pricing format, inquiry habits, and hospitality details—not token tropical decoration.
+
+## 2. Brand and voice
+
+### Positioning
+
+Staycation Studio is a specialist web-design service for Philippine leisure-property operators who need a polished, accurate, inquiry-ready website without commissioning a booking platform.
+
+### Voice traits
+
+| Trait | Meaning | Use | Avoid |
+|---|---|---|---|
+| Assured | Clear recommendations and boundaries | “Choose a direction, then we refine it around your approved content.” | “Guaranteed to increase bookings.” |
+| Warm | Helpful, human, locally aware | “Let’s organize what your guests need to know.” | Overfamiliar slang or forced cheerfulness |
+| Precise | Scope and status are explicit | “Proposed introductory price; final quotation follows scope review.” | “Everything included.” |
+| Respectful | Owners retain authority over facts and approval | “We publish rates after your confirmation.” | Inventing or polishing facts into claims |
+| Calm | One clear action at a time | “Create your project brief.” | Countdown timers or pressure tactics |
+
+### Message hierarchy
+
+- **Primary:** Premium property websites designed for Philippine staycation businesses.
+- **Support 1:** Present the information guests look for—clearly, beautifully, and on mobile.
+- **Support 2:** Start from a curated design direction while keeping the final site specific to the client’s approved brand and content.
+- **Support 3:** Hand inquiries to the channels the business already uses; Staycation Studio does not pretend to be a booking engine.
+- **Proof permitted at launch:** transparent process, live fictional demonstration, explicit deliverables, accessible implementation, and client-supplied factual content. Do not substitute fabricated social proof.
+
+### CTA language
+
+- Primary Studio: **Create your project brief**
+- Secondary Studio: **View the flagship demo** / **Compare services**
+- Configurator completion: **Copy project brief** then **Open Messenger**
+- Property template: **Ask about this property**, **Message on Messenger**, **Message on WhatsApp**, or **View map**
+- Never use “Book now” unless the link truly opens an approved booking destination and its behavior is clear.
+
+## 3. Visual direction
+
+### Studio identity
+
+The Studio uses a quiet editorial foundation: warm ivory, deep botanical ink, clay accent, hairline borders, rectangular image crops, and moderate radii. Layouts may be asymmetrical at large widths but retain simple source order and a single-column mobile reading path.
+
+No logo is invented in this document. Until an owner-approved mark exists, use a typographic wordmark with the business name. Logo rules, clear space, and minimum size become binding only after the final asset is approved.
+
+### Client directions
+
+The three directions alter typography, layout rhythm, palette, image treatment, and surface character—not the information architecture or accessibility contract. A theme is not complete if it only swaps colors.
+
+| Direction | Typography | Layout rhythm | Surface character | Image treatment |
+|---|---|---|---|---|
+| Coastal Luxury | Editorial serif display (`ui-serif`, Georgia fallback), quiet sans body, lighter 500–600 heading weight | Most spacious rhythm; wide hero, long section intervals, fine dividers, occasional asymmetry | Light sand/white planes, hairline borders, minimal shadow, 4–10 px radii | Bright natural light, open water/sky context, low-clutter wide crops, restrained color grade |
+| Urban Modern | Sans display and body (`ui-sans-serif`, system stack), 650–700 headings, tighter tracking and shorter line lengths | Most structured rhythm; 12-column alignment, compact fact bands, offset editorial blocks, sharper section transitions | Stone/white planes, stronger borders, near-square 2–8 px radii, no decorative softness | Architectural lines, tighter crops, controlled contrast, neutral/cool grade |
+| Cozy Escape | Humanist sans display (`Trebuchet MS`, `ui-sans-serif` fallback), system-sans body, softer 600 headings | Moderate, layered rhythm; intimate text measures, alternating image/text sections, grouped details | Cream/tinted panels, visible material warmth, subtle borders/shadow, 8–14 px radii | Warm natural light, tactile details, closer human-scale crops, gentle warm grade |
+
+Each direction uses only its approved palette records in section 4.2. Typography, spacing, crop, and surface tokens are stored with the theme so the configurator preview and flagship template change as a coherent system.
+
+Excessive glassmorphism, neon, gradient mesh, floating dashboard cards, and scroll-dependent storytelling are excluded from all three.
+
+## 4. Color system
+
+### 4.1 Studio palette
+
+| Token | Value | Intended use |
+|---|---:|---|
+| `studio-ivory-50` | `#FBF8F1` | Page background |
+| `studio-sand-100` | `#F1EADF` | Alternate surface |
+| `studio-sand-300` | `#D7C9B7` | Borders and dividers |
+| `studio-ink-800` | `#1F2A24` | Headings, dark buttons |
+| `studio-ink-650` | `#415149` | Body/subdued text after contrast validation |
+| `studio-clay-700` | `#A14D2B` | Primary accent/CTA |
+| `studio-clay-800` | `#833C22` | Hover/active accent |
+| `white` | `#FFFFFF` | On-dark text, clean cards |
+
+Verified planning pairs: ink `#1F2A24` on ivory `#FBF8F1` = 13.99:1; white on clay `#A14D2B` = 5.81:1. Every additional foreground/background assignment must be checked before implementation.
+
+### 4.2 Configurator palette presets
+
+Only tokenized, pretested accent choices are selectable in release 1.
+
+| Direction | Background | Foreground | Default accent | Alternate accent | On-accent |
+|---|---|---|---|---|---|
+| Coastal Luxury | `#F4EBDD` | `#153B4A` | `#2F6F73` | `#1F5D62` | `#FFFFFF` |
+| Urban Modern | `#F4F2EE` | `#202326` | `#8A5A32` | `#6F3D24` | `#FFFFFF` |
+| Cozy Escape | `#FFF8EA` | `#2F4A3A` | `#A64B2A` | `#6F3D24` | `#FFFFFF` |
+
+Planning contrast results against white: `#2F6F73` 5.77:1, `#1F5D62` 7.50:1, `#8A5A32` 5.85:1, `#6F3D24` 8.86:1, `#A64B2A` 5.74:1. These values cover normal text on solid accents; focus rings and boundaries need separate contextual checks.
+
+### 4.3 Semantic roles
+
+- `background`, `surface`, `surface-raised`
+- `text`, `text-muted`, `text-on-accent`
+- `border`, `border-strong`
+- `brand`, `accent`, `accent-hover`, `accent-active`
+- `focus`, `success`, `warning`, `danger`, `info`
+
+Semantic colors never rely on hue alone. Error and success states include text and an accessible icon or status phrase. Raw palette values are not used directly in component markup.
+
+### 4.4 Accent validation contract
+
+- A palette record stores `accent`, `onAccent`, `focus`, and tested surface assignments together.
+- The configurator selects a palette ID, never an unchecked hex string.
+- A future free-form color feature must test relative luminance, normal-text 4.5:1, large/non-text 3:1, focus visibility, and hover/active pairs before enabling “Next.”
+- Unsafe input must explain why and offer the nearest approved choices; it must not silently change the user’s value.
+
+## 5. Typography
+
+### Font strategy
+
+Release baseline uses no remote font request:
+
+- **Display/editorial:** `ui-serif, Georgia, Cambria, "Times New Roman", serif`
+- **Body/interface:** `ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`
+
+An owner-approved, properly licensed, self-hosted font pair may replace these stacks later. Keep metrics-compatible fallbacks and `font-display: swap` or `optional`. Do not preload more than the critical face(s).
+
+Theme typography aliases:
+
+- Coastal Luxury: `--font-display: ui-serif, Georgia, Cambria, serif`; `--font-body: ui-sans-serif, system-ui, sans-serif`.
+- Urban Modern: `--font-display` and `--font-body` both use the system sans stack, differentiated through weight, tracking, line height, and measure.
+- Cozy Escape: `--font-display: "Trebuchet MS", ui-sans-serif, system-ui, sans-serif`; body uses the standard system sans stack.
+
+These are dependency-free release defaults, not final licensed brand-font claims.
+
+### Fluid type roles
+
+| Role | Mobile → large | Weight | Line height | Measure |
+|---|---|---:|---:|---:|
+| Display | `clamp(2.5rem, 7vw, 5.5rem)` | 600 | 0.98–1.05 | 12–18ch |
+| H1 | `clamp(2.25rem, 5vw, 4.5rem)` | 600 | 1.0–1.08 | 18ch |
+| H2 | `clamp(1.75rem, 3.5vw, 3rem)` | 600 | 1.08–1.15 | 24ch |
+| H3 | `clamp(1.375rem, 2vw, 1.75rem)` | 600 | 1.2 | 30ch |
+| Lead | `clamp(1.125rem, 1.5vw, 1.375rem)` | 400 | 1.55 | 55ch |
+| Body | `1rem` | 400 | 1.65 | 68ch |
+| Small | `0.875rem` | 400/500 | 1.5 | 68ch |
+| Eyebrow/label | `0.8125rem` | 600 | 1.3 | n/a |
+
+Short headings may use `text-wrap: balance` as progressive enhancement. Natural wrapping must remain readable; do not hardcode line breaks or blanket nonbreaking spaces. Prices use tabular figures. Body copy is never below 16 px; 14 px is reserved for supplemental text.
+
+## 6. Spacing, sizing, and layout
+
+### Primitive spacing scale
+
+`0, 0.25rem, 0.5rem, 0.75rem, 1rem, 1.5rem, 2rem, 3rem, 4rem, 6rem, 8rem`
+
+Name as `space-0, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32`. Semantic aliases:
+
+- `space-control-gap`: 0.75rem
+- `space-card`: 1.25rem mobile / 1.5rem desktop
+- `space-section-sm`: clamp(3rem, 6vw, 5rem)
+- `space-section`: clamp(4.5rem, 9vw, 8rem)
+- `space-section-lg`: clamp(6rem, 12vw, 10rem)
+
+### Breakpoints and verification widths
+
+Tailwind’s existing mobile-first breakpoints are used unless implementation proves a content-driven exception. Required manual verification widths are 375, 768, 1024, and 1440 CSS px, plus landscape for dense configurator and navigation states.
+
+### Containers and grids
+
+| Context | Maximum width | Gutters | Grid |
+|---|---:|---|---|
+| Reading copy | 68ch | 20 px mobile, 32 px tablet | 1 column |
+| Standard page | 80rem | 20 / 32 / 48 px | 4 mobile, 8 tablet, 12 desktop conceptual columns |
+| Wide media | 90rem | 20 / 32 / 48 px | 12 desktop columns |
+| Configurator | 80rem | 16 / 24 / 40 px | 1 column <1024; 7/5 form-preview split ≥1024 |
+
+No fixed-width page structure. Grid/flex children containing prose use `min-width: 0`; long URLs use `overflow-wrap: anywhere`. Meaningful text wraps instead of truncating.
+
+### Aspect ratios
+
+- Homepage/property hero: `4:5` mobile, `16:9` or `3:2` desktop using `<picture>`/Astro image crops.
+- Property card: `4:3`.
+- Room/accommodation card: `3:2`.
+- Gallery landscape: `3:2`; portrait detail: `4:5`.
+- Logo: intrinsic ratio, never cropped.
+- Social preview: `1.91:1` with a dedicated approved crop.
+
+Images use focal-position metadata when one asset must serve multiple crops. Never stretch an image to satisfy the ratio.
+
+## 7. Shape, border, shadow, icon, and layer tokens
+
+### Radius
+
+- `radius-xs`: 2 px — fine tags/dividers
+- `radius-sm`: 6 px — controls in Urban Modern
+- `radius-md`: 10 px — standard controls/cards
+- `radius-lg`: 16 px — selected Cozy Escape media/surfaces
+- `radius-pill`: 999 px — status chips only, not general cards/buttons
+
+### Borders and shadows
+
+- Standard border: 1 px semantic border.
+- Strong/selected border: 2 px without changing outer layout size.
+- Shadows: none for most cards; `shadow-sm` for raised navigation or floating preview only; `shadow-md` reserved for modal/sheet.
+- Never use glow or multiple decorative shadows.
+
+### Icons
+
+Use one approved SVG outline family or project-local SVG set with consistent 1.5–2 px stroke. Do not add an icon package without approval. Decorative icons beside text use `aria-hidden="true"`; icon-only controls receive an accessible name and state. Primary control hit areas are at least 44×44 CSS px.
+
+### Z-index
+
+- `base`: 0
+- `raised`: 10
+- `sticky`: 20
+- `navigation`: 30
+- `overlay`: 40
+- `modal`: 50
+- `toast/status`: 60
+
+Sticky elements reserve space and never cover focused content.
+
+## 8. Component language
+
+### Buttons and links
+
+Variants: `primary`, `secondary`, `outline`, `text`, `danger`. Sizes: `default` (minimum 44 px high), `large` (48 px), and `icon` (44×44 px). Only one primary action appears in a local decision region.
+
+Every variant defines default, hover, active, focus-visible, disabled, and loading/busy behavior. Hover never carries unique information. Pressed feedback changes color/border/shadow without moving surrounding layout.
+
+### Cards
+
+Use cards only when content is a distinct object or choice. Variants:
+
+- `property`: image, demo/live label, name, summary, text link.
+- `service`: package name, fit, inclusions, exclusions, provisional price, CTA.
+- `choice`: native radio/checkbox input with a large label target and explicit selected text/icon/border.
+- `fact`: compact definition list item; avoid wrapping every fact in a raised surface.
+
+Within one grid, cards use consistent image ratios and aligned content zones; text may wrap and cards may grow rather than truncate.
+
+### Forms
+
+- Persistent visible label, optional marker, helper text, and associated error.
+- Input minimum height 48 px on mobile; textarea minimum 8 visible lines for manual brief fallback.
+- Default, hover, focus, filled, disabled, read-only, error, and success states are visually and semantically distinct.
+- Use native radio, checkbox, select, button, and details/summary when they meet the need.
+- Validate on blur/step transition. Do not show an error before a user has had a reasonable chance to answer.
+
+### Navigation
+
+- Studio desktop: wordmark, Home, Portfolio, Services, Customize, About, FAQs, and one inquiry CTA. If width becomes crowded, move lower-priority About/FAQs into a predictable secondary menu rather than shrinking targets.
+- Client template desktop: Overview, Stay/Properties, Amenities, Rates, Location, Rules, Contact, based only on enabled sections.
+- Mobile: labeled menu button; full-width panel in DOM order; visible current page; Escape and close button; focus restoration.
+
+### Status and badges
+
+Use sentence-case labels: “Fictional demonstration,” “Proposed price,” “Selected,” “Optional,” and “External link.” Do not communicate status by color alone.
+
+### Gallery
+
+Prefer an accessible grid with a native-link full-size view. If a dialog/lightbox is implemented later, it must trap focus, close with Escape and a labeled button, restore focus, announce position, and provide previous/next controls. Swipe is supplemental, never required.
+
+### Accordion
+
+Use native `details/summary` for FAQs and rules when styling and browser behavior are sufficient. Keep question text visible, expose expanded state natively, and avoid collapsing content needed for basic comprehension merely for visual neatness.
+
+### Configurator stepper and preview
+
+- Text says “Step 2 of 5 — Brand”; visual progress supplements it.
+- Completed/current/upcoming states include text or icon plus color.
+- Back remains available after the first step; Next names the destination where useful.
+- Preview includes a persistent “Illustrative preview” label and representative placeholder copy, never fabricated property data.
+- At ≥1024 px the preview may be sticky only if it never obscures focus and its height fits; otherwise it remains in flow.
+
+### Feedback
+
+Clipboard feedback appears next to the copy control and in one `role="status"`/polite live region. Errors use clear recovery language. No transient toast is the only record of a failure.
+
+## 9. Motion
+
+Motion communicates a state change; it does not decorate page entry.
+
+- `duration-instant`: 0 ms for immediate semantic state.
+- `duration-fast`: 120 ms for color/press feedback.
+- `duration-base`: 180 ms for hover/focus-adjacent transitions.
+- `duration-slow`: 240 ms for menu/accordion disclosure when animation is used.
+- `ease-out`: decelerating arrival; `ease-in`: faster departure.
+
+Animate `opacity` and `transform` only, never height/width when it causes layout thrash. Avoid parallax, scroll scrubbing, auto-rotation, and staggered reveal systems in release 1. Under `prefers-reduced-motion: reduce`, remove nonessential transitions and present final content immediately. Correctness never depends on `transitionend`/`animationend`.
+
+## 10. Accessibility contract
+
+- Normal text ≥4.5:1; large text and meaningful non-text UI ≥3:1.
+- Focus ring at least 2 px with offset and ≥3:1 against adjacent colors.
+- Semantic HTML precedes ARIA. No positive `tabindex`.
+- Skip link, landmarks, logical source/heading order, unique page title, and one primary `h1`.
+- Controls work with keyboard, touch, and a single pointer; no hover/swipe/drag-only behavior.
+- Focus is not obscured by sticky UI. Route/step changes move focus only when needed for orientation or error recovery.
+- Images have useful alt text based on purpose; captions do not duplicate alt text unnecessarily.
+- Forms retain inline errors; multi-error transitions focus a linked summary.
+- Browser zoom is never disabled; layouts reflow at 200% zoom and enlarged text.
+- External platform marks use official approved assets and accessible labels.
+
+## 11. Tailwind CSS 4 token example
+
+Use CSS-first configuration in `src/styles/global.css`; do not add a legacy `tailwind.config` solely for tokens.
+
+```css
+@import "tailwindcss";
+
+/* Primitive values exposed as Tailwind theme utilities where useful. */
+@theme {
+  --color-studio-ivory-50: #fbf8f1;
+  --color-studio-sand-100: #f1eadf;
+  --color-studio-sand-300: #d7c9b7;
+  --color-studio-ink-800: #1f2a24;
+  --color-studio-clay-700: #a14d2b;
+  --color-studio-clay-800: #833c22;
+  --font-display: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+:root {
+  /* Semantic */
+  --color-background: var(--color-studio-ivory-50);
+  --color-surface: #ffffff;
+  --color-text: var(--color-studio-ink-800);
+  --color-border: var(--color-studio-sand-300);
+  --color-accent: var(--color-studio-clay-700);
+  --color-accent-hover: var(--color-studio-clay-800);
+  --color-on-accent: #ffffff;
+  --color-focus: var(--color-studio-ink-800);
+  --space-section: clamp(4.5rem, 9vw, 8rem);
+
+  /* Component */
+  --button-primary-bg: var(--color-accent);
+  --button-primary-bg-hover: var(--color-accent-hover);
+  --button-primary-text: var(--color-on-accent);
+  --control-radius: 0.625rem;
+  --card-border: var(--color-border);
+}
+```
+
+Theme records for client directions should set semantic custom properties on a site root (for example `data-theme="coastal-luxury"`). Component markup consumes semantic/component variables; it must not branch on raw brand colors or dynamically construct Tailwind class names.
+
+## 12. Imagery and asset governance
+
+- Prioritize owner-supplied property photography with written publication approval.
+- Record source, creator, license, download date, restrictions, attribution, client approval, and approved crops in an asset register.
+- No scraping from Airbnb, Facebook, booking platforms, competitors, or search results.
+- Photography should be truthful: natural color, straight architecture, no compositing that invents amenities or views.
+- Show exterior/context, primary accommodation, sleeping configuration, bathroom, shared spaces, signature amenity, and access/location cues as available and approved.
+- Demo imagery must be licensed for commercial web use and cannot imply a real bookable property.
+
+## 13. Design review checklist
+
+### Flagship visual gate
+
+Before building a page family, implement one representative single-property flagship page using real component boundaries and approved fictional content. Capture at minimum a 375 px mobile screenshot and a 1440 px desktop screenshot, plus focused crops for navigation and critical controls. Review the rendered result—not only tokens or mockups—for spacing, typography, image crops, alignment, hierarchy, responsive behavior, keyboard focus, and measured contrast. Record changes and owner approval before expanding the design to the remaining template or Studio pages.
+
+- Direction and palette use approved token assignments.
+- Each direction visibly changes typography, rhythm, crop treatment, and surfaces in addition to color.
+- Visual hierarchy still works in grayscale and without imagery.
+- One primary action per page/decision region.
+- Card grids share ratio and rhythm without truncating meaningful copy.
+- 375/768/1024/1440 widths and landscape have no overflow or sticky overlap.
+- Keyboard order follows visual/source order; focus is visible and unobscured.
+- Contrast pairs are measured, not inferred.
+- Reduced-motion mode retains all content and state.
+- Demo/provisional/external statuses are explicit in visible text.
+- No unapproved logo, font, photo, claim, rate, review, or platform mark is used.

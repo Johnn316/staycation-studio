@@ -1,0 +1,71 @@
+---
+import type { StudioDesignPreview } from '../../data/studio/home';
+import MiniSitePreview from './MiniSitePreview.astro';
+
+interface Props {
+  design: StudioDesignPreview;
+}
+
+const { design } = Astro.props;
+---
+
+<article class="design-entry grid min-w-0 gap-6 border-t border-[var(--studio-border-strong)] pt-6">
+  <div
+    class="design-composition"
+    role="img"
+    aria-label={`${design.category} sample website concept preview`}
+  >
+    <div class="preview-browser-bar" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <i></i>
+    </div>
+    <div class="preview-canvas">
+      <MiniSitePreview design={design} density="card" />
+    </div>
+  </div>
+
+  <div class="min-w-0">
+    <h3 class="text-2xl leading-tight font-medium tracking-[-0.025em]">{design.category}</h3>
+    <p class="mt-3 max-w-[30rem] text-base leading-7 text-[var(--studio-text-muted)]">{design.title}</p>
+  </div>
+</article>
+
+<style>
+  .design-composition {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--studio-border-strong);
+    background: var(--studio-surface);
+  }
+
+  .preview-browser-bar {
+    display: flex;
+    height: 2rem;
+    align-items: center;
+    gap: 0.3rem;
+    border-bottom: 1px solid var(--studio-border);
+    padding-inline: 0.75rem;
+  }
+
+  .preview-browser-bar span {
+    width: 0.35rem;
+    height: 0.35rem;
+    background: var(--studio-border-strong);
+  }
+
+  .preview-browser-bar i {
+    width: 28%;
+    height: 0.35rem;
+    margin-left: auto;
+    background: var(--studio-border);
+  }
+
+  .preview-canvas {
+    position: relative;
+    height: calc(100% - 2rem);
+    background: var(--studio-preview-paper);
+  }
+
+</style>

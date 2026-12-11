@@ -1,0 +1,311 @@
+---
+import type { StudioDesignPreview } from '../../data/studio/home';
+import MiniSitePreview from './MiniSitePreview.astro';
+
+interface Props {
+  designs: readonly StudioDesignPreview[];
+}
+
+const { designs } = Astro.props;
+---
+
+<section class="hero-showcase" aria-label="Sample website design showcase" data-showcase>
+  <div class="showcase-browser">
+    <div class="showcase-browser-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <i>staycationstudio.local / sample-design</i>
+    </div>
+
+    <div class="showcase-viewport">
+      <div class="showcase-track" data-showcase-track>
+        {
+          designs.map((design, index) => (
+            <article
+              class="showcase-slide"
+              data-showcase-slide
+              data-variant={design.variant}
+              aria-hidden={index === 0 ? 'false' : 'true'}
+              aria-label={`${design.category} sample design`}
+            >
+              <MiniSitePreview design={design} density="hero" priority={index === 0} />
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase-controls">
+    <div class="showcase-actions">
+      <button type="button" data-showcase-previous aria-label="Show previous sample design">
+        <span aria-hidden="true">&larr;</span>
+      </button>
+      <button type="button" data-showcase-next aria-label="Show next sample design">
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+      <button class="showcase-pause" type="button" data-showcase-pause aria-pressed="false">
+        Pause
+      </button>
+    </div>
+    <div class="showcase-indicators" aria-label="Choose a sample design">
+      {
+        designs.map((design, index) => (
+          <button
+            type="button"
+            data-showcase-indicator
+            data-index={index}
+            aria-label={`Show ${design.category}`}
+            aria-current={index === 0 ? 'true' : undefined}
+          >
+            <span aria-hidden="true"></span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-showcase-status></p>
+</section>
+
+<script>
+  const AUTOPLAY_DELAY = 5500;
+
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((showcase) => {
+    const track = showcase.querySelector<HTMLElement>('[data-showcase-track]');
+    const slides = Array.from(showcase.querySelectorAll<HTMLElement>('[data-showcase-slide]'));
+    const indicators = Array.from(showcase.querySelectorAll<HTMLButtonElement>('[data-showcase-indicator]'));
+    const previous = showcase.querySelector<HTMLButtonElement>('[data-showcase-previous]');
+    const next = showcase.querySelector<HTMLButtonElement>('[data-showcase-next]');
+    const pause = showcase.querySelector<HTMLButtonElement>('[data-showcase-pause]');
+    const status = showcase.querySelector<HTMLElement>('[data-showcase-status]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!track || slides.length === 0 || !previous || !next || !pause || !status) return;
+
+    let activeIndex = 0;
+    let timer: number | undefined;
+    let isHovered = false;
+    let isFocusWithin = false;
+    let isManuallyPaused = false;
+
+    const canAutoplay = () =>
+      !reducedMotion.matches && !document.hidden && !isHovered && !isFocusWithin && !isManuallyPaused;
+
+    const stopAutoplay = () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+    };
+
+    const scheduleAutoplay = () => {
+      stopAutoplay();
+      if (!canAutoplay()) return;
+      timer = window.setTimeout(() => {
+        showSlide(activeIndex + 1, false);
+      }, AUTOPLAY_DELAY);
+    };
+
+    const showSlide = (requestedIndex: number, announce: boolean) => {
+      activeIndex = (requestedIndex + slides.length) % slides.length;
+      track.style.transform = `translateX(-${activeIndex * 100}%)`;
+
+      slides.forEach((slide, index) => {
+        slide.setAttribute('aria-hidden', String(index !== activeIndex));
+      });
+      indicators.forEach((indicator, index) => {
+        if (index === activeIndex) indicator.setAttribute('aria-current', 'true');
+        else indicator.removeAttribute('aria-current');
+      });
+
+      if (announce) status.textContent = `${slides[activeIndex]?.getAttribute('aria-label') ?? 'Sample design'} shown.`;
+      scheduleAutoplay();
+    };
+
+    previous.addEventListener('click', () => showSlide(activeIndex - 1, true));
+    next.addEventListener('click', () => showSlide(activeIndex + 1, true));
+    indicators.forEach((indicator) => {
+      indicator.addEventListener('click', () => showSlide(Number(indicator.dataset.index), true));
+    });
+
+    pause.addEventListener('click', () => {
+      isManuallyPaused = !isManuallyPaused;
+      pause.setAttribute('aria-pressed', String(isManuallyPaused));
+      pause.textContent = isManuallyPaused ? 'Play' : 'Pause';
+      status.textContent = isManuallyPaused ? 'Automatic slide rotation paused.' : 'Automatic slide rotation resumed.';
+      scheduleAutoplay();
+    });
+
+    showcase.addEventListener('pointerenter', () => {
+      isHovered = true;
+      stopAutoplay();
+    });
+    showcase.addEventListener('pointerleave', () => {
+      isHovered = false;
+      scheduleAutoplay();
+    });
+    showcase.addEventListener('focusin', () => {
+      isFocusWithin = true;
+      stopAutoplay();
+    });
+    showcase.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        isFocusWithin = showcase.contains(document.activeElement);
+        scheduleAutoplay();
+      });
+    });
+    showcase.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showSlide(activeIndex - 1, true);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showSlide(activeIndex + 1, true);
+      }
+    });
+    document.addEventListener('visibilitychange', scheduleAutoplay);
+    reducedMotion.addEventListener('change', scheduleAutoplay);
+
+    scheduleAutoplay();
+  });
+</script>
+
+<style>
+  .hero-showcase {
+    min-width: 0;
+  }
+
+  .showcase-browser {
+    overflow: hidden;
+    border: 1px solid var(--studio-border-strong);
+    border-radius: 0.25rem;
+    background: var(--studio-surface);
+    box-shadow: 0 1rem 2.5rem rgb(29 36 32 / 9%);
+  }
+
+  .showcase-browser-bar {
+    display: flex;
+    height: 2.25rem;
+    align-items: center;
+    gap: 0.3rem;
+    border-bottom: 1px solid var(--studio-border);
+    padding-inline: 0.75rem;
+  }
+
+  .showcase-browser-bar span {
+    width: 0.38rem;
+    height: 0.38rem;
+    border-radius: 50%;
+    background: var(--studio-border-strong);
+  }
+
+  .showcase-browser-bar i {
+    min-width: 0;
+    margin-left: auto;
+    overflow: hidden;
+    color: var(--studio-text-muted);
+    font-size: 0.56rem;
+    font-style: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .showcase-viewport {
+    overflow: hidden;
+  }
+
+  .showcase-track {
+    display: flex;
+  }
+
+  .showcase-slide {
+    position: relative;
+    flex: 0 0 100%;
+    aspect-ratio: 5 / 4;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .showcase-controls,
+  .showcase-actions,
+  .showcase-indicators {
+    display: flex;
+    align-items: center;
+  }
+
+  .showcase-controls {
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .showcase-actions {
+    gap: 0.5rem;
+  }
+
+  .showcase-actions button,
+  .showcase-indicators button {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--studio-border-strong);
+    background: var(--studio-background);
+    color: var(--studio-text);
+  }
+
+  .showcase-actions button:hover,
+  .showcase-indicators button:hover {
+    background: var(--studio-accent-soft);
+  }
+
+  .showcase-actions .showcase-pause {
+    min-width: 4.5rem;
+    padding-inline: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .showcase-indicators {
+    gap: 0.15rem;
+  }
+
+  .showcase-indicators button {
+    border-color: transparent;
+  }
+
+  .showcase-indicators span {
+    width: 1.2rem;
+    height: 0.16rem;
+    background: var(--studio-border-strong);
+  }
+
+  .showcase-indicators [aria-current='true'] span {
+    background: var(--studio-accent-hover);
+  }
+
+  @media (max-width: 27rem) {
+    .showcase-slide {
+      aspect-ratio: 1 / 1.04;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-track {
+      will-change: transform;
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .showcase-actions button,
+    .showcase-indicators button {
+      transition: background-color 160ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-track {
+      will-change: auto;
+    }
+  }
+</style>

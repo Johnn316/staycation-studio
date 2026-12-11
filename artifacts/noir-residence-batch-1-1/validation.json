@@ -1,0 +1,87 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "width": 820,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      },
+      {
+        "complete": true,
+        "width": 1024,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      }
+    ],
+    "heroSlideCount": 1,
+    "slideshowEnabled": false,
+    "slideshowControls": 0,
+    "galleryPhotoCount": 1,
+    "galleryPlaceholderCount": 0,
+    "galleryHeadingRevealed": true,
+    "mobileMenu": null,
+    "faq": {
+      "openByKeyboard": true,
+      "focusedElement": true,
+      "outlineWidth": "3px"
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "document": {
+      "scrollWidth": 375,
+      "clientWidth": 375
+    },
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "width": 375,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      },
+      {
+        "complete": true,
+        "width": 375,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      }
+    ],
+    "heroSlideCount": 1,
+    "slideshowEnabled": false,
+    "slideshowControls": 0,
+    "galleryPhotoCount": 1,
+    "galleryPlaceholderCount": 0,
+    "galleryHeadingRevealed": true,
+    "mobileMenu": {
+      "openByKeyboard": true,
+      "focusedElement": true,
+      "outlineWidth": "3px"
+    },
+    "faq": {
+      "openByKeyboard": true,
+      "focusedElement": true,
+      "outlineWidth": "3px"
+    }
+  },
+  "reducedMotion": {
+    "heroAnimation": "none",
+    "heroTransition": "0s",
+    "sectionRevealClassApplied": false,
+    "scrollBehavior": "auto"
+  },
+  "withoutJavaScript": {
+    "heroOpacity": "1",
+    "sectionHeadingOpacity": "1",
+    "mainTextPresent": true
+  }
+}

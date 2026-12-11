@@ -1,0 +1,53 @@
+{
+  "layoutChecks": [
+    {
+      "width": 375,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "scrollWidth": 753,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false
+    }
+  ],
+  "keyboardSlide": 1,
+  "reducedMotionSlide": 0,
+  "paletteAudit": [
+    {
+      "variant": "structured",
+      "background": "rgb(238, 242, 243)",
+      "ink": "rgb(23, 36, 43)",
+      "accent": "#315c6d",
+      "band": "#dce6e9"
+    },
+    {
+      "variant": "open",
+      "background": "rgb(252, 250, 242)",
+      "ink": "rgb(38, 53, 30)",
+      "accent": "#4c642f",
+      "band": "#e9eddf"
+    },
+    {
+      "variant": "layered",
+      "background": "rgb(246, 234, 223)",
+      "ink": "rgb(74, 48, 40)",
+      "accent": "#9a4d32",
+      "band": "#ebd7c4"
+    }
+  ]
+}

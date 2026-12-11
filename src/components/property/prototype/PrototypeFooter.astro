@@ -1,0 +1,23 @@
+---
+interface Props {
+  name: string;
+  disclosure: string;
+}
+
+const { name, disclosure } = Astro.props;
+---
+
+<footer class="border-t border-[var(--color-border)] bg-[var(--color-page)]">
+  <div
+    class="mx-auto grid max-w-[90rem] gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] md:items-end lg:px-12 lg:py-16"
+  >
+    <div>
+      <p class="font-display text-3xl leading-none font-medium tracking-[-0.02em]">{name}</p>
+      <p class="mt-4 max-w-xl text-sm leading-6 text-[var(--color-ink-muted)]">{disclosure}</p>
+    </div>
+    <div class="md:text-right">
+      <p class="text-sm font-semibold tracking-[0.02em]">Staycation Studio</p>
+      <p class="mt-1 text-sm text-[var(--color-ink-muted)]">Internal visual review · 2026</p>
+    </div>
+  </div>
+</footer>

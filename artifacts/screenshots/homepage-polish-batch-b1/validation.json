@@ -1,0 +1,130 @@
+{
+  "layouts": [
+    {
+      "width": 375,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "scrollWidth": 753,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false
+    }
+  ],
+  "keyboardSlide": 1,
+  "reducedMotionSlide": 0,
+  "autoplaySlide": 1,
+  "imageAudit": {
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 489,
+        "currentSrc": "http://127.0.0.1:4322/_astro/condo-apartment-the-prototype-unsplash.CFprzlob_Z1WKQqm.webp",
+        "loading": "eager",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 201,
+        "currentSrc": "http://127.0.0.1:4322/_astro/condo-apartment-the-prototype-unsplash.CFprzlob_htEU4.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 489,
+        "currentSrc": "http://127.0.0.1:4322/_astro/resort-villa-marc-wieland-unsplash.CMhGezmc_1cKr8b.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 201,
+        "currentSrc": "http://127.0.0.1:4322/_astro/resort-villa-marc-wieland-unsplash.CMhGezmc_ZdbLpb.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 489,
+        "currentSrc": "http://127.0.0.1:4322/_astro/staycation-house-taylor-friehl-unsplash.Cpv9FHqT_Z1t4Id1.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 201,
+        "currentSrc": "http://127.0.0.1:4322/_astro/staycation-house-taylor-friehl-unsplash.Cpv9FHqT_VcOav.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 345,
+        "currentSrc": "http://127.0.0.1:4322/_astro/condo-apartment-the-prototype-unsplash.CFprzlob_Z1WKQqm.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 172,
+        "currentSrc": "http://127.0.0.1:4322/_astro/condo-apartment-the-prototype-unsplash.CFprzlob_htEU4.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 345,
+        "currentSrc": "http://127.0.0.1:4322/_astro/resort-villa-marc-wieland-unsplash.CMhGezmc_1cKr8b.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 172,
+        "currentSrc": "http://127.0.0.1:4322/_astro/resort-villa-marc-wieland-unsplash.CMhGezmc_ZdbLpb.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 345,
+        "currentSrc": "http://127.0.0.1:4322/_astro/staycation-house-taylor-friehl-unsplash.Cpv9FHqT_Z1t4Id1.webp",
+        "loading": "lazy",
+        "alt": ""
+      },
+      {
+        "complete": true,
+        "naturalWidth": 172,
+        "currentSrc": "http://127.0.0.1:4322/_astro/staycation-house-taylor-friehl-unsplash.Cpv9FHqT_VcOav.webp",
+        "loading": "lazy",
+        "alt": ""
+      }
+    ],
+    "remoteResources": [],
+    "sampleLabels": [
+      "Sample Design",
+      "Sample Design",
+      "Sample Design",
+      "Sample Design",
+      "Sample Design",
+      "Sample Design"
+    ],
+    "crossedPlaceholders": "none",
+    "visibleSlides": 1
+  }
+}

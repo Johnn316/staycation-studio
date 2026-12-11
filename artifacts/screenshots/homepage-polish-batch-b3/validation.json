@@ -1,0 +1,36 @@
+{
+  "layoutChecks": [
+    {
+      "width": 375,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "imagesComplete": true
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "scrollWidth": 753,
+      "overflow": false,
+      "imagesComplete": true
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "imagesComplete": true
+    },
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "imagesComplete": true
+    }
+  ],
+  "keyboardSlide": 1,
+  "autoplaySlide": 1,
+  "focusPausedSlide": 0,
+  "reducedMotionSlide": 0
+}

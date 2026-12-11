@@ -1,0 +1,135 @@
+{
+  "viewports": {
+    "375": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "documentWidth": 375,
+      "overflow": false,
+      "brokenImages": [],
+      "john316Correct": true
+    },
+    "768": {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "documentWidth": 753,
+      "overflow": false,
+      "brokenImages": [],
+      "john316Correct": true
+    },
+    "1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentWidth": 1009,
+      "overflow": false,
+      "brokenImages": [],
+      "john316Correct": true
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1425,
+      "overflow": false,
+      "brokenImages": [],
+      "john316Correct": true
+    },
+    "landscape": {
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "documentWidth": 797,
+      "overflow": false
+    },
+    "zoom200Approximation": {
+      "note": "A 1440px display at 200% browser zoom is approximated by a 720 CSS-pixel viewport.",
+      "viewport": {
+        "width": 720,
+        "height": 500
+      },
+      "documentWidth": 720,
+      "overflow": false
+    }
+  },
+  "interactions": {
+    "carouselNext": true,
+    "carouselKeyboard": true,
+    "pause": true,
+    "faq": true,
+    "mobileMenu": {
+      "opened": true,
+      "escapeClosed": true,
+      "linkClosed": true
+    }
+  },
+  "accessibility": {
+    "anchorTargets": true,
+    "headingOutline": [
+      {
+        "level": 1,
+        "text": "Your property deserves its own website."
+      },
+      {
+        "level": 2,
+        "text": "Direct collaboration, from design through build."
+      },
+      {
+        "level": 2,
+        "text": "Choose a clear starting point for your property."
+      },
+      {
+        "level": 3,
+        "text": "Condo & Apartment"
+      },
+      {
+        "level": 3,
+        "text": "Resort & Villa"
+      },
+      {
+        "level": 3,
+        "text": "Staycation House"
+      },
+      {
+        "level": 2,
+        "text": "A simple process, with the design work handled personally."
+      },
+      {
+        "level": 3,
+        "text": "Choose a sample design"
+      },
+      {
+        "level": 3,
+        "text": "Tell me about your business"
+      },
+      {
+        "level": 3,
+        "text": "I design and build your website"
+      },
+      {
+        "level": 2,
+        "text": "A quotation shaped around the website you need."
+      },
+      {
+        "level": 2,
+        "text": "Useful answers before you start."
+      },
+      {
+        "level": 2,
+        "text": "Let's discuss a website for your property."
+      }
+    ],
+    "reducedMotion": {
+      "matches": true,
+      "trackTransition": "0s",
+      "scrollBehavior": "auto"
+    }
+  },
+  "consoleErrors": []
+}

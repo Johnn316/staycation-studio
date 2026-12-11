@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import type { NoirPhotoAsset } from '../../../data/demo/noir-residence';
+
+interface Props {
+  photos: readonly NoirPhotoAsset[];
+}
+
+const { photos } = Astro.props;
+const hasSlideshow = photos.length > 1;
+---
+
+<div
+  class:list={['noir-hero__media', { 'noir-hero-slideshow': hasSlideshow }]}
+  data-noir-slideshow={hasSlideshow ? '' : undefined}
+  tabindex={hasSlideshow ? '0' : undefined}
+  role={hasSlideshow ? 'region' : undefined}
+  aria-roledescription={hasSlideshow ? 'carousel' : undefined}
+  aria-label={hasSlideshow ? 'NOIR Residence illustrative photography' : undefined}
+>
+  <div class="noir-hero-slides">
+    {photos.map((photo, index) => (
+      <figure
+        class:list={['noir-hero-slide', { 'is-active': index === 0 }]}
+        data-noir-slide
+        aria-hidden={index === 0 ? 'false' : 'true'}
+        style={`--noir-image-position: ${photo.focalPoint};`}
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 768px) 57vw, 100vw"
+          format="webp"
+          quality={82}
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+        />
+      </figure>
+    ))}
+  </div>
+
+  <p class="noir-photo-note">Illustrative stock image · not a verified NOIR property</p>
+
+  {hasSlideshow && (
+    <div class="noir-slideshow-controls" aria-label="Slideshow controls">
+      <button type="button" data-noir-previous aria-label="Show previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" /></svg>
+      </button>
+      <div class="noir-slide-indicators" aria-label="Choose an image">
+        {photos.map((photo, index) => (
+          <button
+            type="button"
+            data-noir-indicator
+            data-index={index}
+            aria-label={`Show image ${index + 1}: ${photo.alt}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+          ><span>{index + 1}</span></button>
+        ))}
+      </div>
+      <button type="button" data-noir-pause aria-label="Pause slideshow" aria-pressed="false">
+        <svg class="noir-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+        <svg class="noir-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" /></svg>
+      </button>
+      <button type="button" data-noir-next aria-label="Show next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
+      </button>
+      <p class="sr-only" data-noir-slide-status aria-live="polite" aria-atomic="true"></p>
+    </div>
+  )}
+</div>
+
+{hasSlideshow && (
+  <script>
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll<HTMLElement>('[data-noir-slideshow]').forEach((slideshow) => {
+      const slides = [...slideshow.querySelectorAll<HTMLElement>('[data-noir-slide]')];
+      const indicators = [...slideshow.querySelectorAll<HTMLButtonElement>('[data-noir-indicator]')];
+      const previous = slideshow.querySelector<HTMLButtonElement>('[data-noir-previous]');
+      const next = slideshow.querySelector<HTMLButtonElement>('[data-noir-next]');
+      const pause = slideshow.querySelector<HTMLButtonElement>('[data-noir-pause]');
+      const status = slideshow.querySelector<HTMLElement>('[data-noir-slide-status]');
+      let activeIndex = 0;
+      let timer: number | undefined;
+      let manuallyPaused = false;
+      let interactionPaused = false;
+
+      const stopTimer = () => {
+        if (timer !== undefined) window.clearTimeout(timer);
+        timer = undefined;
+      };
+
+      const schedule = () => {
+        stopTimer();
+        if (slides.length < 2 || manuallyPaused || interactionPaused || document.hidden || reducedMotionQuery.matches) return;
+        timer = window.setTimeout(() => showSlide(activeIndex + 1, false), 6000);
+      };
+
+      const showSlide = (requestedIndex: number, announce: boolean) => {
+        activeIndex = (requestedIndex + slides.length) % slides.length;
+        slides.forEach((slide, index) => {
+          const active = index === activeIndex;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+        indicators.forEach((indicator, index) => indicator.setAttribute('aria-current', String(index === activeIndex)));
+        if (announce && status) status.textContent = `Image ${activeIndex + 1} of ${slides.length} shown.`;
+        schedule();
+      };
+
+      const updatePauseControl = () => {
+        if (!pause) return;
+        pause.setAttribute('aria-pressed', String(manuallyPaused));
+        pause.setAttribute('aria-label', manuallyPaused ? 'Play slideshow' : 'Pause slideshow');
+        slideshow.classList.toggle('is-manually-paused', manuallyPaused);
+      };
+
+      previous?.addEventListener('click', () => showSlide(activeIndex - 1, true));
+      next?.addEventListener('click', () => showSlide(activeIndex + 1, true));
+      indicators.forEach((indicator) => indicator.addEventListener('click', () => showSlide(Number(indicator.dataset.index), true)));
+      pause?.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        updatePauseControl();
+        schedule();
+      });
+
+      slideshow.addEventListener('mouseenter', () => { interactionPaused = true; stopTimer(); });
+      slideshow.addEventListener('mouseleave', () => { interactionPaused = false; schedule(); });
+      slideshow.addEventListener('focusin', () => { interactionPaused = true; stopTimer(); });
+      slideshow.addEventListener('focusout', (event) => {
+        if (event.relatedTarget instanceof Node && slideshow.contains(event.relatedTarget)) return;
+        interactionPaused = false;
+        schedule();
+      });
+      slideshow.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(activeIndex - 1, true); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); showSlide(activeIndex + 1, true); }
+      });
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotionQuery.addEventListener('change', schedule);
+
+      updatePauseControl();
+      schedule();
+    });
+  </script>
+)}

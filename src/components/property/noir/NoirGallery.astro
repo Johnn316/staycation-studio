@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import type { NoirPhotoAsset } from '../../../data/demo/noir-residence';
+
+interface Props {
+  photos: readonly NoirPhotoAsset[];
+}
+
+const { photos } = Astro.props;
+const mosaicIds = ['NOIR-PH-001', 'NOIR-PH-002', 'NOIR-PH-008', 'NOIR-PH-006'];
+const mosaicPhotos = mosaicIds
+  .map((id) => photos.find((photo) => photo.id === id))
+  .filter((photo): photo is NoirPhotoAsset => photo !== undefined);
+---
+
+<div class="noir-gallery" data-noir-gallery>
+  <header class="noir-gallery__heading" data-noir-section-heading>
+    <p class="noir-eyebrow">Photo gallery</p>
+    <h2 id="noir-gallery-heading">Explore the space.</h2>
+  </header>
+
+  <div class="noir-gallery-mosaic" aria-label="Selected illustrative photographs">
+    {mosaicPhotos.map((photo, index) => (
+      <figure
+        class:list={['noir-gallery-mosaic__item', `noir-gallery-mosaic__item--${index + 1}`]}
+        style={`--noir-image-position: ${photo.focalPoint};`}
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[320, 480, 720, 960, 1280]}
+          sizes={index === 0 ? '(min-width: 768px) 58vw, 100vw' : '(min-width: 768px) 34vw, 33vw'}
+          format="webp"
+          quality={80}
+          loading="lazy"
+        />
+      </figure>
+    ))}
+  </div>
+
+  <div class="noir-gallery__footer">
+    <p>Fictional design sample · Licensed illustrative photography from separate locations.</p>
+    <button class="noir-gallery__open" type="button" data-noir-gallery-open>
+      View all {photos.length} photos
+    </button>
+  </div>
+
+  <dialog class="noir-lightbox" data-noir-lightbox aria-labelledby="noir-lightbox-title">
+    <div class="noir-lightbox__shell">
+      <header class="noir-lightbox__header">
+        <h2 id="noir-lightbox-title" class="sr-only">NOIR Residence illustrative photo gallery</h2>
+        <p aria-hidden="true">NOIR Residence <span>· Photo gallery</span></p>
+        <p class="noir-lightbox__counter" data-noir-lightbox-counter aria-live="polite" aria-atomic="true"></p>
+        <button type="button" class="noir-lightbox__close" data-noir-lightbox-close aria-label="Close photo gallery">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+
+      <div class="noir-lightbox__stage">
+        {photos.map((photo, index) => (
+          <figure
+            class="noir-lightbox__slide"
+            data-noir-lightbox-slide
+            data-index={index}
+            style={`--noir-image-position: ${photo.focalPoint};`}
+            hidden={index !== 0}
+          >
+            <div class="noir-lightbox__media">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[640, 960, 1440, 1920]}
+                sizes="(min-width: 768px) 88vw, 100vw"
+                format="webp"
+                quality={82}
+                loading="lazy"
+              />
+            </div>
+            <figcaption>{photo.alt}</figcaption>
+          </figure>
+        ))}
+
+        <button type="button" class="noir-lightbox__previous" data-noir-lightbox-previous aria-label="Show previous photograph">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="noir-lightbox__next" data-noir-lightbox-next aria-label="Show next photograph">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
+        </button>
+      </div>
+
+      <footer class="noir-lightbox__footer">
+        <p>Illustrative photography · Fictional, non-bookable sample.</p>
+      </footer>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-noir-gallery]').forEach((gallery) => {
+    const openButton = gallery.querySelector<HTMLButtonElement>('[data-noir-gallery-open]');
+    const dialog = gallery.querySelector<HTMLDialogElement>('[data-noir-lightbox]');
+    if (!openButton || !dialog) return;
+
+    const closeButton = dialog.querySelector<HTMLButtonElement>('[data-noir-lightbox-close]');
+    const previousButton = dialog.querySelector<HTMLButtonElement>('[data-noir-lightbox-previous]');
+    const nextButton = dialog.querySelector<HTMLButtonElement>('[data-noir-lightbox-next]');
+    const counter = dialog.querySelector<HTMLElement>('[data-noir-lightbox-counter]');
+    const slides = [...dialog.querySelectorAll<HTMLElement>('[data-noir-lightbox-slide]')];
+    let activeIndex = 0;
+    let returnFocus: HTMLElement | null = null;
+
+    const getFocusableElements = () => [...dialog.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')]
+      .filter((element) => !element.hasAttribute('hidden'));
+
+    const showPhoto = (requestedIndex: number) => {
+      activeIndex = (requestedIndex + slides.length) % slides.length;
+      slides.forEach((slide, index) => { slide.hidden = index !== activeIndex; });
+      if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+    };
+
+    const closeLightbox = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    openButton.addEventListener('click', () => {
+      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : openButton;
+      showPhoto(0);
+      dialog.showModal();
+      document.documentElement.classList.add('noir-lightbox-open');
+      requestAnimationFrame(() => closeButton?.focus());
+    });
+
+    closeButton?.addEventListener('click', closeLightbox);
+    previousButton?.addEventListener('click', () => showPhoto(activeIndex - 1));
+    nextButton?.addEventListener('click', () => showPhoto(activeIndex + 1));
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeLightbox();
+    });
+
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeLightbox();
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('noir-lightbox-open');
+      returnFocus?.focus();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showPhoto(activeIndex - 1);
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showPhoto(activeIndex + 1);
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = getFocusableElements();
+      const first = focusableElements[0];
+      const last = focusableElements.at(-1);
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  });
+</script>

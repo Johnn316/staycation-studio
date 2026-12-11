@@ -1,0 +1,62 @@
+{
+  "desktop": {
+    "url": "/designs/condo-apartment/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "scrollHeight": 7072
+    },
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "width": 820,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      },
+      {
+        "complete": true,
+        "width": 1008,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      }
+    ],
+    "mobileMenuOpen": false,
+    "h1": "City stays, presented with quiet precision.",
+    "mainPresent": true
+  },
+  "mobile": {
+    "url": "/designs/condo-apartment/",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "document": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "scrollHeight": 8370
+    },
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "width": 375,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      },
+      {
+        "complete": true,
+        "width": 375,
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+      }
+    ],
+    "mobileMenuOpen": true,
+    "h1": "City stays, presented with quiet precision.",
+    "mainPresent": true
+  },
+  "reducedMotion": {
+    "animationName": "none",
+    "scrollBehavior": "auto"
+  }
+}

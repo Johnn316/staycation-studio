@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <a
+      class="skip-link fixed left-4 top-4 z-50 -translate-y-24 bg-[var(--color-ink)] px-5 py-3 text-[var(--color-on-ink)] focus:translate-y-0"
+      href="#main-content"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
+</html>

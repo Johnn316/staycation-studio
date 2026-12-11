@@ -1,0 +1,130 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "heroSlides": [
+      "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+      "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+      "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+    ],
+    "activeHeroAlt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+    "galleryCount": 8,
+    "disclosure": true,
+    "overflow": false,
+    "galleryImages": [
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Dark modern kitchen with charcoal cabinetry, black stone counters, and a white marble floor",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern hallway with blue-tinted glass partitions, dark wall panels, and a white marble floor",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Bedroom bedside detail with a dark nightstand, glass pendant, speaker, and grey upholstered bed",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern bathroom with a black marble shower, white marble walls, and a freestanding bath",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "alt": "Modern bathroom vanity with a white basin, black counter, marble walls, and folded towels",
+        "complete": true,
+        "naturalWidth": 720
+      }
+    ]
+  },
+  "mobile": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "heroSlides": [
+      "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+      "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+      "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar"
+    ],
+    "activeHeroAlt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+    "galleryCount": 8,
+    "disclosure": true,
+    "overflow": false,
+    "galleryImages": [
+      {
+        "alt": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern kitchen with walnut cabinetry, grey stone counters, and a breakfast bar",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Dark modern kitchen with charcoal cabinetry, black stone counters, and a white marble floor",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern hallway with blue-tinted glass partitions, dark wall panels, and a white marble floor",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Bedroom bedside detail with a dark nightstand, glass pendant, speaker, and grey upholstered bed",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bathroom with a black marble shower, white marble walls, and a freestanding bath",
+        "complete": true,
+        "naturalWidth": 375
+      },
+      {
+        "alt": "Modern bathroom vanity with a white basin, black counter, marble walls, and folded towels",
+        "complete": true,
+        "naturalWidth": 375
+      }
+    ]
+  },
+  "autoplay": {
+    "initial": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+    "afterSixSeconds": "Modern open-plan living room with a grey sectional, dark cabinetry, and a glass partition"
+  },
+  "reducedMotion": {
+    "initial": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+    "afterSixSeconds": "Modern bedroom with a grey upholstered bed, white bedding, and dark wood flooring",
+    "transition": "0s",
+    "stopped": true
+  }
+}

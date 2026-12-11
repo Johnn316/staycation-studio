@@ -1,0 +1,101 @@
+---
+import type { PrototypeNavigationItem } from '../../../data/demo/casa-amihan';
+
+interface Props {
+  name: string;
+  statusLabel: string;
+  disclosure: string;
+  navigation: readonly PrototypeNavigationItem[];
+}
+
+const { name, statusLabel, disclosure, navigation } = Astro.props;
+---
+
+<div class="bg-[var(--color-ink)] text-[var(--color-on-ink)]">
+  <div
+    class="mx-auto flex max-w-[90rem] flex-col gap-1 px-5 py-3 text-sm leading-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12"
+  >
+    <strong class="font-semibold tracking-[0.02em]">{statusLabel}</strong>
+    <span>{disclosure}</span>
+  </div>
+</div>
+
+<header class="border-b border-[var(--color-border)] bg-[var(--color-page)]">
+  <div class="relative mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
+    <div class="flex min-h-20 items-center justify-between gap-6 lg:min-h-24">
+      <a
+        class="font-display text-[1.7rem] leading-none font-medium tracking-[-0.025em] text-[var(--color-ink)] no-underline sm:text-[1.9rem]"
+        href="#top"
+        aria-label={`${name}, back to the top`}
+      >
+        {name}
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Prototype navigation">
+        {
+          navigation.map((item) => (
+            <a
+              class="link-quiet flex min-h-11 items-center text-sm font-semibold tracking-[0.02em]"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <details class="mobile-menu md:hidden">
+        <summary
+          class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-1 text-sm font-semibold tracking-[0.02em] marker:content-none"
+        >
+          Menu
+          <svg
+            aria-hidden="true"
+            class="size-4"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </summary>
+        <nav
+          class="absolute inset-x-0 top-full z-20 border-y border-[var(--color-border)] bg-[var(--color-page)] px-5 py-3 shadow-[0_14px_30px_rgb(41_47_42_/_0.08)]"
+          aria-label="Mobile prototype navigation"
+        >
+          <ul class="m-0 list-none p-0">
+            {
+              navigation.map((item) => (
+                <li class="border-b border-[var(--color-border)] last:border-b-0">
+                  <a
+                    class="link-quiet flex min-h-12 items-center justify-between py-2 font-semibold"
+                    href={item.href}
+                  >
+                    {item.label}
+                    <span aria-hidden="true">↘</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu[open] summary svg {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu summary svg {
+      transition: rotate 160ms ease-out;
+    }
+  }
+</style>

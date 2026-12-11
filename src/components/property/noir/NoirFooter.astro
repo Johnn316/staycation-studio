@@ -1,0 +1,23 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<footer class="noir-footer">
+  <div class="noir-container noir-footer__inner">
+    <div>
+      <a class="noir-wordmark noir-wordmark--footer" href="#top">
+        <span aria-hidden="true">N<span>°</span>R</span>
+        <strong>{name}</strong>
+      </a>
+      <p>Fictional, non-bookable website sample.</p>
+    </div>
+    <div class="noir-footer__meta">
+      <a href="/">Return to Staycation Studio</a>
+      <p>Sample designed &amp; developed by John 316.</p>
+    </div>
+  </div>
+</footer>

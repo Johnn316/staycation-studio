@@ -1,0 +1,41 @@
+---
+import type { StudioSocialProfile } from '../../data/studio/home';
+
+interface Props {
+  profiles: readonly StudioSocialProfile[];
+}
+
+const { profiles } = Astro.props;
+
+const expectedHosts: Record<StudioSocialProfile['platform'], readonly string[]> = {
+  GitHub: ['github.com', 'www.github.com'],
+  LinkedIn: ['linkedin.com', 'www.linkedin.com'],
+};
+
+const approvedProfiles = profiles.flatMap((profile) => {
+  if (!profile.url) return [];
+
+  try {
+    const url = new URL(profile.url);
+    const isApproved = url.protocol === 'https:' && expectedHosts[profile.platform].includes(url.hostname.toLowerCase());
+    return isApproved ? [{ ...profile, url: url.href }] : [];
+  } catch {
+    return [];
+  }
+});
+---
+
+{
+  approvedProfiles.length > 0 && (
+    <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0" aria-label="Developer profiles">
+      {approvedProfiles.map((profile) => (
+        <li>
+          <a class="studio-text-link" href={profile.url} rel="me noreferrer" target="_blank">
+            {profile.platform}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

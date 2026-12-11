@@ -1,0 +1,26 @@
+{
+  "mobile375": {
+    "viewportWidth": 375,
+    "documentWidth": 375,
+    "overflow": false,
+    "brokenImages": [],
+    "cardCount": 3,
+    "cardText": [
+      "SAMPLE DESIGN\n01\nURBAN\nSTAY\n01\nOverview\n02\nAmenities\n03\nInquire\nSEND AN INQUIRY →\n\nCITY STAYS, CLEARLY ORGANIZED\n\nA CLEARER CITY STAY.\n\n01\nThe space\n02\nAmenities\n03\nLocation\nCondo & Apartment\n\nClear, structured, city-ready.",
+      "SAMPLE DESIGN\nTIDE HOUSE\nMENU\n\nA PRIVATE RETREAT CONCEPT\n\n01 — ARRIVAL\n\nRESORT & VILLA CONCEPT\n\nA PRIVATE PLACE TO SLOW DOWN.\n\nThe property\nStay details\nResort & Villa\n\nSpacious and experience-led.",
+      "SAMPLE DESIGN\nWeekend Home\nMENU\nShared spaces\n\nSTAYCATION HOUSE CONCEPT\n\nROOM FOR THE WHOLE WEEKEND.\n\n01\nSpaces\n02\nHouse guide\n03\nInquiries\nStaycation House\n\nWarm, useful, and easy to explore."
+    ]
+  },
+  "desktop1440": {
+    "viewportWidth": 1440,
+    "documentWidth": 1425,
+    "overflow": false,
+    "brokenImages": [],
+    "cardCount": 3,
+    "cardText": [
+      "SAMPLE DESIGN\n01\nURBAN\nSTAY\n01\nOverview\n02\nAmenities\n03\nInquire\nCONDO & APARTMENT CONCEPT\nSEND AN INQUIRY →\n\nCITY STAYS, CLEARLY ORGANIZED\n\nA CLEARER CITY STAY.\n\nINTERIOR PREVIEW / 01\n01\nThe space\n02\nAmenities\n03\nLocation\nCondo & Apartment\n\nClear, structured, city-ready.",
+      "SAMPLE DESIGN\nRESORT EDITORIAL / 02\nTIDE HOUSE\nThe villa\nGallery\nInquire\n\nA PRIVATE RETREAT CONCEPT\n\n01 — ARRIVAL\n\nRESORT & VILLA CONCEPT\n\nA PRIVATE PLACE TO SLOW DOWN.\n\nThe property\nExperiences\nStay details\nResort & Villa\n\nSpacious and experience-led.",
+      "SAMPLE DESIGN\nWELCOMING HOME / 03\nWeekend Home\nOur home\nSpaces\nInquire\nShared spaces\n\nSTAYCATION HOUSE CONCEPT\n\nROOM FOR THE WHOLE WEEKEND.\n\n01\nSpaces\n02\nHouse guide\n03\nInquiries\nStaycation House\n\nWarm, useful, and easy to explore."
+    ]
+  }
+}

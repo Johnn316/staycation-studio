@@ -1,0 +1,79 @@
+---
+import type { StudioNavigationItem } from '../../data/studio/home';
+import StudioMark from './StudioMark.astro';
+
+interface Props {
+  name: string;
+  navigation: readonly StudioNavigationItem[];
+}
+
+const { name, navigation } = Astro.props;
+---
+
+<header class="border-b border-[var(--studio-border)] bg-[var(--studio-surface)]">
+  <div class="studio-container relative flex min-h-18 items-center justify-between gap-6 lg:min-h-20">
+    <a
+      class="studio-wordmark no-underline"
+      href="#top"
+      aria-label={`${name}, back to top`}
+    >
+      <StudioMark />
+      <span>{name}</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+      {
+        navigation.map((item) => (
+          <a class="studio-nav-link" href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+
+    <details class="studio-mobile-menu lg:hidden">
+      <summary class="studio-menu-trigger">
+        <span>Menu</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+          <path d="M4 7H16M4 13H16" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+      </summary>
+      <nav class="studio-mobile-panel" aria-label="Mobile navigation">
+        <ul class="m-0 list-none p-0">
+          {
+            navigation.map((item) => (
+              <li class="border-b border-[var(--studio-border)] last:border-b-0">
+                <a class="flex min-h-13 items-center justify-between py-2 font-semibold no-underline" href={item.href}>
+                  {item.label}
+                  <span aria-hidden="true">&darr;</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.studio-mobile-menu').forEach((menu) => {
+    const trigger = menu.querySelector<HTMLElement>('summary');
+
+    menu.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.open = false;
+      });
+    });
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      trigger?.focus();
+    });
+  });
+</script>

@@ -1,0 +1,43 @@
+---
+import type { NoirNavigationItem } from '../../../data/demo/noir-residence';
+
+interface Props {
+  name: string;
+  status: string;
+  navigation: readonly NoirNavigationItem[];
+}
+
+const { name, status, navigation } = Astro.props;
+---
+
+<header class="noir-header">
+  <div class="noir-container noir-header__inner">
+    <a class="noir-wordmark" href="#top" aria-label={`${name}, back to top`}>
+      <span aria-hidden="true">N<span>°</span>R</span>
+      <strong>{name}</strong>
+    </a>
+
+    <nav class="noir-desktop-nav" aria-label="NOIR Residence navigation">
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <details class="noir-mobile-menu">
+      <summary aria-label="Open navigation">
+        <span>Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8h16M4 16h16" />
+        </svg>
+      </summary>
+      <nav aria-label="Mobile NOIR Residence navigation">
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </details>
+  </div>
+  <p class="noir-demo-bar">{status} · Illustrative stock imagery</p>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.noir-mobile-menu').forEach((menu) => {
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.removeAttribute('open')));
+  });
+</script>

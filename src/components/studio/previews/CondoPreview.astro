@@ -1,0 +1,214 @@
+---
+import { Image } from 'astro:assets';
+import condoImage from '../../../assets/studio/previews/condo-apartment-the-prototype-unsplash.jpg';
+import type { StudioDesignPreview } from '../../../data/studio/home';
+
+interface Props {
+  design: StudioDesignPreview;
+  density: 'hero' | 'card';
+  priority: boolean;
+}
+
+const { design, density, priority } = Astro.props;
+const primarySizes = density === 'hero'
+  ? '(max-width: 1023px) 62vw, 27vw'
+  : '(max-width: 767px) 62vw, (max-width: 1279px) 29vw, 18vw';
+const secondarySizes = density === 'hero'
+  ? '(max-width: 1023px) 24vw, 10vw'
+  : '(max-width: 767px) 24vw, 9vw';
+---
+
+<div class="condo-preview" data-density={density} aria-hidden="true">
+  <aside class="directory-rail">
+    <div class="directory-disclosure"><span>Sample Design</span><i>01</i></div>
+    <strong class="directory-brand">Urban<br />Stay</strong>
+    <nav class="directory-nav">
+      {design.preview.nav.map((item, index) => (
+        <span class:list={{ active: index === 0 }}><i>{String(index + 1).padStart(2, '0')}</i>{item}</span>
+      ))}
+    </nav>
+    <span class="directory-note">Condo directory</span>
+  </aside>
+
+  <section class="directory-main">
+    <header class="directory-header">
+      <span>{design.preview.eyebrow}</span>
+      <span>{design.preview.action} <i>&rarr;</i></span>
+    </header>
+    <div class="directory-content">
+      <div class="directory-copy">
+        <p>City stays, clearly organized</p>
+        <p class="preview-headline">{design.preview.headline}</p>
+        <span>{design.preview.supporting}</span>
+      </div>
+      <div class="directory-image directory-image-main">
+        <Image src={condoImage} alt="" widths={[320, 640, 960]} sizes={primarySizes} format="webp" quality={78} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+        <span>Interior preview / 01</span>
+      </div>
+      <dl class="directory-facts">
+        {design.preview.facts.map((fact, index) => (
+          <div><dt>{String(index + 1).padStart(2, '0')}</dt><dd>{fact}</dd></div>
+        ))}
+      </dl>
+      <div class="directory-image directory-image-detail">
+        <Image src={condoImage} alt="" widths={[160, 320, 480]} sizes={secondarySizes} format="webp" quality={74} loading="lazy" />
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .condo-preview {
+    --directory-paper: #edf2f4;
+    --directory-ink: #17242b;
+    --directory-muted: #50616a;
+    --directory-accent: #315c6d;
+    --directory-line: #7d9199;
+    container-type: inline-size;
+    display: grid;
+    height: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(4.5rem, 24%) minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--directory-paper);
+    color: var(--directory-ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .directory-rail {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border-right: 1px solid var(--directory-line);
+    background: var(--directory-ink);
+    color: var(--directory-paper);
+    padding: clamp(0.6rem, 3cqw, 1.1rem);
+  }
+  .directory-disclosure, .directory-header, .directory-nav span, .directory-facts { display: flex; }
+  .directory-disclosure {
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(0.38rem, 1.25cqw, 0.53rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .directory-disclosure i, .directory-nav i, .directory-header i { font-style: normal; }
+  .directory-brand {
+    margin-top: clamp(1rem, 6cqw, 2.6rem);
+    font-size: clamp(0.78rem, 3.4cqw, 1.5rem);
+    font-weight: 760;
+    letter-spacing: -0.06em;
+    line-height: 0.86;
+    text-transform: uppercase;
+  }
+  .directory-nav {
+    display: grid;
+    gap: clamp(0.42rem, 2cqw, 0.75rem);
+    margin-top: clamp(1rem, 5cqw, 2.1rem);
+  }
+  .directory-nav span {
+    align-items: center;
+    gap: clamp(0.3rem, 1.6cqw, 0.65rem);
+    border-top: 1px solid rgb(237 242 244 / 0.28);
+    padding-top: clamp(0.35rem, 1.5cqw, 0.6rem);
+    font-size: clamp(0.38rem, 1.3cqw, 0.54rem);
+    font-weight: 650;
+  }
+  .directory-nav .active { color: #b9d8e3; }
+  .directory-nav i { color: #9cb1b9; font-size: 0.82em; }
+  .directory-note {
+    margin-top: auto;
+    color: #b6c4c9;
+    font-size: clamp(0.36rem, 1.2cqw, 0.5rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .directory-main { display: grid; min-width: 0; grid-template-rows: auto minmax(0, 1fr); }
+  .directory-header {
+    min-height: clamp(2rem, 9cqw, 3.1rem);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    border-bottom: 1px solid var(--directory-line);
+    padding-inline: clamp(0.6rem, 3cqw, 1.25rem);
+    color: var(--directory-muted);
+    font-size: clamp(0.38rem, 1.25cqw, 0.54rem);
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .directory-header span:last-child { color: var(--directory-ink); white-space: nowrap; }
+  .directory-content {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(0.5rem, 2.5cqw, 1rem);
+    padding: clamp(0.65rem, 3.5cqw, 1.45rem);
+  }
+  .directory-copy { align-self: start; min-width: 0; padding-top: clamp(0.1rem, 1cqw, 0.5rem); }
+  .directory-copy p {
+    margin: 0 0 clamp(0.45rem, 2cqw, 0.8rem);
+    color: var(--directory-accent);
+    font-size: clamp(0.38rem, 1.25cqw, 0.54rem);
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .directory-copy .preview-headline {
+    max-width: 8ch;
+    margin: 0;
+    font-size: clamp(0.9rem, 4.4cqw, 2rem);
+    font-weight: 780;
+    letter-spacing: -0.065em;
+    line-height: 0.94;
+  }
+  .directory-copy > span {
+    display: block;
+    max-width: 25em;
+    margin-top: clamp(0.45rem, 2cqw, 0.85rem);
+    color: var(--directory-muted);
+    font-size: clamp(0.4rem, 1.3cqw, 0.58rem);
+    line-height: 1.45;
+  }
+  .directory-image {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--directory-line);
+    background: #c5d0d4;
+  }
+  .directory-image :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7) contrast(1.08) brightness(0.94); }
+  .directory-image-main :global(img) { object-position: 70% center; }
+  .directory-image-main > span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: var(--directory-paper);
+    padding: clamp(0.2rem, 1cqw, 0.4rem);
+    color: var(--directory-muted);
+    font-size: clamp(0.32rem, 1cqw, 0.44rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .directory-facts { min-width: 0; grid-column: 1; align-self: end; border-top: 1px solid var(--directory-line); }
+  .directory-facts > div { min-width: 0; flex: 1; border-right: 1px solid var(--directory-line); padding: clamp(0.3rem, 1.5cqw, 0.6rem) clamp(0.2rem, 1cqw, 0.45rem) 0 0; }
+  .directory-facts > div:last-child { border-right: 0; padding-left: clamp(0.2rem, 1cqw, 0.45rem); }
+  .directory-facts dt { color: var(--directory-muted); font-size: clamp(0.3rem, 0.9cqw, 0.42rem); }
+  .directory-facts dd { margin: 0.16rem 0 0; font-size: clamp(0.34rem, 1.05cqw, 0.47rem); font-weight: 750; }
+  .directory-image-detail { width: 44%; min-height: clamp(1.8rem, 8cqw, 3.2rem); justify-self: end; }
+  .directory-image-detail :global(img) { object-position: 18% 65%; }
+  [data-density='card'] .directory-copy > span, [data-density='card'] .directory-note { display: none; }
+  @container (max-width: 23rem) {
+    .condo-preview { grid-template-columns: 23% minmax(0, 1fr); }
+    .directory-rail { padding-inline: 0.5rem; }
+    .directory-nav span { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+    .directory-header span:first-child, .directory-copy > span, .directory-image-main > span { display: none; }
+    .directory-header { justify-content: flex-end; }
+    .directory-content { grid-template-columns: 42% minmax(0, 1fr); gap: 0.45rem; padding: 0.55rem; }
+    .directory-copy .preview-headline { font-size: clamp(0.8rem, 5.6cqw, 1.15rem); }
+    .directory-facts dd { writing-mode: vertical-rl; transform: rotate(180deg); }
+  }
+</style>

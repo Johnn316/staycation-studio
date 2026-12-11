@@ -1,0 +1,35 @@
+---
+import type { StudioSocialProfile } from '../../data/studio/home';
+import StudioMark from './StudioMark.astro';
+import StudioSocialLinks from './StudioSocialLinks.astro';
+
+interface Props {
+  name: string;
+  developer: string;
+  socialProfiles: readonly StudioSocialProfile[];
+}
+
+const { name, developer, socialProfiles } = Astro.props;
+---
+
+<footer class="border-t border-[var(--studio-border)] bg-[var(--studio-background)]">
+  <div class="studio-container grid gap-8 py-10 sm:py-12 md:grid-cols-[1fr_auto] md:items-end">
+    <div>
+      <a class="studio-wordmark no-underline" href="#top">
+        <StudioMark />
+        <span>{name}</span>
+      </a>
+      <p class="mt-3 max-w-lg text-sm leading-6 text-[var(--studio-text-muted)]">
+        Personally designed and built static websites for Philippine staycation businesses.
+      </p>
+      <p class="mt-3 text-sm font-medium tracking-[-0.01em]">Designed &amp; developed by {developer}.</p>
+      <div class="mt-3 text-sm">
+        <StudioSocialLinks profiles={socialProfiles} />
+      </div>
+    </div>
+    <div class="text-sm leading-6 text-[var(--studio-text-muted)] md:text-right">
+      <p>Sample concepts, not completed client projects.</p>
+      <p>&copy; 2026 {name}</p>
+    </div>
+  </div>
+</footer>

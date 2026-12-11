@@ -1,0 +1,15 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  copy?: string;
+}
+
+const { eyebrow, title, copy } = Astro.props;
+---
+
+<header class="noir-section-heading" data-noir-section-heading>
+  <p class="noir-eyebrow">{eyebrow}</p>
+  <h2>{title}</h2>
+  {copy && <p class="noir-section-copy">{copy}</p>}
+</header>
