@@ -22,7 +22,7 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
         <h1 class="studio-display mt-5">{content.hero.headline}</h1>
         <p class="studio-lead mt-7">{content.hero.description}</p>
         <p class="mt-4 max-w-[34rem] font-semibold">{content.hero.supporting}</p>
-        <div class="mt-9 flex flex-wrap gap-3">
+        <div class="mt-9 grid gap-3 sm:w-fit sm:grid-cols-2 md:flex md:w-auto md:flex-wrap">
           <a class="studio-button-primary" href={content.hero.primaryAction.href}>
             {content.hero.primaryAction.label}
           </a>
@@ -72,7 +72,7 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
           </p>
         </div>
 
-        <div class="home-designs mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 xl:mt-18 xl:grid-cols-3">
+        <div class="home-designs mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 xl:mt-18 xl:grid-cols-3" role="region" aria-label="Sample designs">
           {content.designs.map((design) => <DesignPreview design={design} />)}
         </div>
       </div>
@@ -276,6 +276,30 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
     text-align: center;
   }
 
+  /* Below 768px: a horizontal snap row with the next card peeking in. */
+  @media (max-width: 47.99rem) {
+    .home-designs {
+      grid-auto-columns: 82%;
+      grid-auto-flow: column;
+      gap: 1rem;
+      margin-inline: -1.25rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 0 1.25rem 1rem;
+      scroll-padding-inline: 1.25rem;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+
+    .home-designs > :global(*) {
+      scroll-snap-align: start;
+    }
+
+    .home-designs:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
   /* Two-column range: centre an odd last card instead of leaving half the row empty. */
   @media (min-width: 48rem) and (max-width: 79.99rem) {
     .home-designs > :global(:last-child:nth-child(odd)) {
@@ -445,3 +469,17 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
     }
   }
 </style>
+
+<script>
+  // The swipe row has no focusable content, so make it a tab stop only while it scrolls,
+  // letting keyboard users scroll it with the arrow keys.
+  const row = document.querySelector<HTMLElement>('.home-designs');
+  const narrow = window.matchMedia('(max-width: 47.99rem)');
+  const syncFocusable = () => {
+    if (!row) return;
+    if (narrow.matches) row.tabIndex = 0;
+    else row.removeAttribute('tabindex');
+  };
+  syncFocusable();
+  narrow.addEventListener('change', syncFocusable);
+</script>
