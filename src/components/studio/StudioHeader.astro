@@ -10,8 +10,8 @@ interface Props {
 const { name, navigation } = Astro.props;
 ---
 
-<header class="border-b border-[var(--studio-border)] bg-[var(--studio-surface)]">
-  <div class="studio-container relative flex min-h-18 items-center justify-between gap-6 lg:min-h-20">
+<header class="border-b border-[var(--studio-border)] bg-[var(--studio-background)]">
+  <div class="studio-container relative flex min-h-21 items-center justify-between gap-8">
     <a
       class="studio-wordmark no-underline"
       href="#top"
@@ -21,7 +21,7 @@ const { name, navigation } = Astro.props;
       <span>{name}</span>
     </a>
 
-    <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+    <nav class="hidden items-center gap-9 lg:flex" aria-label="Primary navigation">
       {
         navigation.map((item) => (
           <a class="studio-nav-link" href={item.href}>{item.label}</a>
@@ -41,7 +41,7 @@ const { name, navigation } = Astro.props;
           {
             navigation.map((item) => (
               <li class="border-b border-[var(--studio-border)] last:border-b-0">
-                <a class="flex min-h-13 items-center justify-between py-2 font-semibold no-underline" href={item.href}>
+                <a class="flex min-h-13 items-center justify-between py-2 text-base font-medium no-underline" href={item.href}>
                   {item.label}
                   <span aria-hidden="true">&darr;</span>
                 </a>

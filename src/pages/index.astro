@@ -1,106 +1,102 @@
 ---
+import { Image } from 'astro:assets';
 import DesignPreview from '../components/studio/DesignPreview.astro';
-import HeroShowcase from '../components/studio/HeroShowcase.astro';
 import StudioFooter from '../components/studio/StudioFooter.astro';
 import StudioHeader from '../components/studio/StudioHeader.astro';
 import StudioSocialLinks from '../components/studio/StudioSocialLinks.astro';
 import { studioHome as content } from '../data/studio/home';
 import StudioLayout from '../layouts/StudioLayout.astro';
+import houseImage from '../assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg';
+import resortImage from '../assets/studio/previews/resort-villa-marc-wieland-unsplash.jpg';
+
+const houseDesign = content.designs.find((design) => design.id === 'staycation-house');
 ---
 
 <StudioLayout title={content.pageTitle} description={content.description}>
   <StudioHeader name={content.name} navigation={content.navigation} />
 
   <main id="main-content">
-    <section class="studio-hero studio-container">
-      <div class="grid items-center gap-11 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-        <div class="min-w-0 lg:col-span-5">
-          <p class="studio-label">{content.hero.eyebrow}</p>
-          <h1
-            class="studio-hero-title mt-5"
-          >
-            {content.hero.headline}
-          </h1>
-          <p class="studio-lead mt-6 max-w-[37rem] text-[var(--studio-text-muted)]">
-            {content.hero.description}
-          </p>
-          <p class="mt-4 max-w-[38rem] text-base leading-7 font-medium tracking-[-0.01em]">{content.hero.supporting}</p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a class="studio-button-primary" href={content.hero.primaryAction.href}>
-              {content.hero.primaryAction.label}
-            </a>
-            <a class="studio-button-secondary" href={content.hero.secondaryAction.href}>
-              {content.hero.secondaryAction.label}
-            </a>
-          </div>
-          <p class="developer-signature mt-5">
-            {content.hero.signature}
-          </p>
+    <section class="home-hero studio-container">
+      <div class="min-w-0">
+        <p class="studio-label">{content.hero.eyebrow}</p>
+        <h1 class="studio-display mt-5">{content.hero.headline}</h1>
+        <p class="studio-lead mt-7">{content.hero.description}</p>
+        <p class="mt-4 max-w-[34rem] font-semibold">{content.hero.supporting}</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="studio-button-primary" href={content.hero.primaryAction.href}>
+            {content.hero.primaryAction.label}
+          </a>
+          <a class="studio-button-secondary" href={content.hero.secondaryAction.href}>
+            {content.hero.secondaryAction.label}
+          </a>
         </div>
-
-        <div class="min-w-0 lg:col-span-7">
-          <HeroShowcase designs={content.designs} />
-        </div>
+        <p class="home-signature mt-7">{content.hero.signature}</p>
       </div>
+
+      <figure class="home-hero__media">
+        <Image
+          src={houseImage}
+          alt="Sofa with cushions and a knitted throw in a softly lit living room"
+          widths={[480, 720, 960, 1200]}
+          sizes="(min-width: 1024px) 44vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        {houseDesign && <figcaption>{houseDesign.category}</figcaption>}
+      </figure>
     </section>
 
-    <section id="developer" class="studio-section-compact border-t border-[var(--studio-border)] bg-[var(--studio-surface)]">
-      <div class="studio-container grid gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-4">
-          <p class="studio-label">{content.developer.eyebrow}</p>
-          <p class="developer-name mt-5">{content.developer.name}</p>
+    <section id="developer" class="home-developer">
+      <div class="studio-container home-developer__grid">
+        <div>
+          <p class="studio-label home-on-band-label">{content.developer.eyebrow}</p>
+          <p class="studio-feature mt-4">{content.developer.name}</p>
         </div>
-        <div class="lg:col-span-7 lg:col-start-6">
-          <h2 class="studio-heading">{content.developer.headline}</h2>
-          <p class="mt-6 max-w-2xl text-base leading-7 text-[var(--studio-text-muted)]">
-            {content.developer.description}
-          </p>
-          <div class="mt-6">
+        <div>
+          <h2 class="studio-heading home-on-band-heading">{content.developer.headline}</h2>
+          <p class="mt-5 max-w-[34rem]">{content.developer.description}</p>
+          <div class="mt-5">
             <StudioSocialLinks profiles={content.developer.socialProfiles} />
           </div>
         </div>
       </div>
     </section>
 
-    <section id="designs" class="studio-section border-t border-[var(--studio-border)] bg-[var(--studio-surface)]">
+    <section id="designs" class="studio-section">
       <div class="studio-container">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-7">
-            <p class="studio-label">Sample designs</p>
-            <h2 class="studio-heading mt-5">Choose a clear starting point for your property.</h2>
-          </div>
-          <div class="lg:col-span-5">
-            <p class="max-w-xl text-base leading-7 text-[var(--studio-text-muted)]">
-              These are sample concepts, not completed client projects or ready-made websites. Each one will be personally customized and built around an approved project scope.
-            </p>
-          </div>
+        <div class="home-centered">
+          <p class="studio-label">Sample designs</p>
+          <h2 class="studio-heading mt-3">Choose a clear starting point for your property.</h2>
+          <p class="studio-body mt-5">
+            These are sample concepts, not completed client projects or ready-made websites. Each one will be personally customized and built around an approved project scope.
+          </p>
         </div>
 
-        <div class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 xl:mt-14 xl:grid-cols-3">
+        <div class="home-designs mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 xl:mt-18 xl:grid-cols-3">
           {content.designs.map((design) => <DesignPreview design={design} />)}
         </div>
       </div>
     </section>
 
-    <section id="process" class="studio-section">
-      <div class="studio-container">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <div class="lg:col-span-5">
-            <p class="studio-label">How it works</p>
-            <h2 class="studio-heading mt-5">A simple process, with the design work handled personally.</h2>
-          </div>
-          <p class="max-w-xl text-base leading-7 text-[var(--studio-text-muted)] lg:col-span-5 lg:col-start-8 lg:pt-9">
+    <section id="process" class="studio-section studio-section--tint">
+      <div class="studio-container home-process">
+        <div class="home-process__intro">
+          <p class="studio-label">How it works</p>
+          <h2 class="studio-heading mt-3">A simple process, with the design work handled personally.</h2>
+          <p class="studio-body mt-5">
             You are not left to assemble a website in a page builder. The sample helps define the direction; I adapt and implement the actual site using your approved content.
           </p>
         </div>
 
-        <ol class="mt-12 m-0 grid list-none gap-0 border-t border-[var(--studio-border-strong)] p-0 lg:mt-14 lg:grid-cols-3">
+        <ol class="home-steps">
           {
             content.process.map((step) => (
-              <li class="border-b border-[var(--studio-border-strong)] py-8 lg:border-r lg:px-8 lg:last:border-r-0 lg:first:pl-0 lg:last:pr-0">
-                <span class="studio-label">{step.number}</span>
-                <h3 class="mt-6 text-xl leading-tight font-medium tracking-[-0.02em]">{step.title}</h3>
-                <p class="mt-4 text-base leading-7 text-[var(--studio-text-muted)]">{step.description}</p>
+              <li>
+                <span class="home-steps__number" aria-hidden="true">{step.number}</span>
+                <div>
+                  <h3 class="studio-title">{step.title}</h3>
+                  <p class="studio-body mt-2.5">{step.description}</p>
+                </div>
               </li>
             ))
           }
@@ -108,48 +104,49 @@ import StudioLayout from '../layouts/StudioLayout.astro';
       </div>
     </section>
 
-    <section id="pricing" class="studio-section studio-pricing">
-      <div class="studio-container grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-7">
-          <p class="studio-label text-[var(--studio-accent-soft)]">Pricing</p>
-          <h2 class="studio-heading mt-5">A quotation shaped around the website you need.</h2>
-          <p class="mt-6 max-w-2xl text-base leading-7 text-[#d9dfda]">
+    <section id="pricing" class="home-pricing">
+      <Image
+        class="home-pricing__image"
+        src={resortImage}
+        alt=""
+        widths={[720, 1200, 1800]}
+        sizes="100vw"
+      />
+      <div class="studio-container home-pricing__frame">
+        <div class="home-pricing__panel">
+          <p class="studio-label">Pricing</p>
+          <h2 class="studio-heading mt-3">A quotation shaped around the website you need.</h2>
+          <p class="studio-body mt-5">
             Every website is quoted after reviewing the property, available content, selected design direction, pages, and supported features. No standard package price is published yet.
           </p>
-        </div>
-        <div class="lg:col-span-4 lg:col-start-9">
-          <div class="border-t border-[#77857b] pt-6">
-            <p class="text-sm leading-6 text-[#d9dfda]">
-              A quote will follow a review of your property type, content, selected design direction, pages, and supported features.
-            </p>
-            <a class="studio-button-inverse mt-6" href="#contact">
-              Request a Quote
-            </a>
-          </div>
+          <p class="studio-note mt-4">
+            A quote will follow a review of your property type, content, selected design direction, pages, and supported features.
+          </p>
+          <a class="studio-button-primary mt-7" href="#contact">
+            Request a Quote
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="studio-section bg-[var(--studio-surface)]">
-      <div class="studio-container grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
+    <section id="faq" class="studio-section">
+      <div class="studio-container home-faq">
+        <div>
           <p class="studio-label">Frequently asked questions</p>
-          <h2 class="studio-heading mt-5">Useful answers before you start.</h2>
+          <h2 class="studio-heading mt-3">Useful answers before you start.</h2>
         </div>
-        <div class="lg:col-span-7 lg:col-start-6">
-          <div class="border-t border-[var(--studio-border-strong)]">
-            {
-              content.faqs.map((item) => (
-                <details class="faq-item border-b border-[var(--studio-border-strong)]">
-                  <summary class="flex min-h-18 cursor-pointer list-none items-center justify-between gap-6 py-5 font-medium marker:content-none">
-                    <span>{item.question}</span>
-                    <span class="faq-marker" aria-hidden="true">+</span>
-                  </summary>
-                  <p class="max-w-2xl pb-6 pr-8 text-base leading-7 text-[var(--studio-text-muted)]">{item.answer}</p>
-                </details>
-              ))
-            }
-          </div>
+        <div class="home-faq__list">
+          {
+            content.faqs.map((item) => (
+              <details class="faq-item">
+                <summary>
+                  <span>{item.question}</span>
+                  <span class="faq-marker" aria-hidden="true">+</span>
+                </summary>
+                <p class="studio-body pb-7 pr-8">{item.answer}</p>
+              </details>
+            ))
+          }
         </div>
       </div>
     </section>
@@ -177,22 +174,257 @@ import StudioLayout from '../layouts/StudioLayout.astro';
 </StudioLayout>
 
 <style>
-  .developer-name {
-    width: fit-content;
-    border-left: 2px solid var(--studio-accent);
-    color: var(--studio-text);
-    padding: 0.2rem 0 0.2rem 1rem;
-    font-size: clamp(1.375rem, 2.3vw, 1.75rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
+  /* Hero: copy left, photograph right from 1024px. */
+  .home-hero {
+    display: grid;
+    gap: 3rem;
+    padding-block: 3.5rem 4.5rem;
+  }
+
+  .home-signature {
+    color: var(--studio-text-muted);
+    font-family: var(--font-studio-serif);
+    font-size: var(--text-studio-body);
+    font-style: italic;
+  }
+
+  .home-hero__media {
+    margin: 0;
+  }
+
+  .home-hero__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--studio-radius);
+  }
+
+  .home-hero__media figcaption {
+    margin-top: 0.75rem;
+    color: var(--studio-text-muted);
+    font-family: var(--font-studio-serif);
+    font-size: var(--text-studio-small);
+    font-style: italic;
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .home-hero__media img {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 5rem;
+      padding-block: 5rem 6.5rem;
+    }
+
+    .home-hero__media img {
+      max-height: 44rem;
+      aspect-ratio: 4 / 5.2;
+    }
+  }
+
+  /* Developer: full-bleed pine band, name set as the feature. */
+  .home-developer {
+    background: var(--studio-band);
+    color: var(--studio-on-band-muted);
+    padding-block: 4.5rem;
+    scroll-margin-top: 1rem;
+    --studio-accent: var(--studio-on-band-strong);
+  }
+
+  .home-developer .studio-feature {
+    color: var(--studio-on-band);
+  }
+
+  .home-on-band-label {
+    color: var(--studio-on-band-highlight);
+  }
+
+  .home-on-band-heading {
+    color: var(--studio-on-band-strong);
+  }
+
+  .home-developer__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .home-developer {
+      padding-block: 6.5rem;
+    }
+
+    .home-developer__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 5rem;
+    }
+  }
+
+  /* Designs: centred introduction above the grid. */
+  .home-centered {
+    display: grid;
+    max-width: 46rem;
+    justify-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Two-column range: centre an odd last card instead of leaving half the row empty. */
+  @media (min-width: 48rem) and (max-width: 79.99rem) {
+    .home-designs > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 1.25rem);
+    }
+  }
+
+  /* Process: sticky introduction beside numbered steps. */
+  .home-process {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .home-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-steps li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--studio-border);
+    padding-block: 2rem;
+  }
+
+  .home-steps li:last-child {
+    border-bottom: 1px solid var(--studio-border);
+  }
+
+  .home-steps__number {
+    color: var(--studio-highlight);
+    font-family: var(--font-studio-serif);
+    font-size: var(--text-studio-heading);
+    font-weight: 450;
+    line-height: var(--text-studio-numeral--line-height);
+  }
+
+  @media (min-width: 48rem) {
+    .home-steps li {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .home-steps__number {
+      font-size: var(--text-studio-numeral);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .home-process {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 6rem;
+    }
+
+    .home-process__intro {
+      position: sticky;
+      top: 3rem;
+      align-self: start;
+    }
+  }
+
+  /* Pricing: paper panel over the pool photograph. */
+  .home-pricing {
+    position: relative;
+    display: grid;
+    scroll-margin-top: 1rem;
+  }
+
+  .home-pricing__image {
+    display: block;
+    width: 100%;
+    height: 22rem;
+    object-fit: cover;
+  }
+
+  .home-pricing__frame {
+    margin-top: -5rem;
+  }
+
+  .home-pricing__panel {
+    position: relative;
+    max-width: 38rem;
+    border-radius: var(--studio-radius);
+    background: var(--studio-background);
+    padding: 2.25rem 1.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .home-pricing {
+      min-height: 46rem;
+      align-items: center;
+    }
+
+    .home-pricing__image {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+
+    .home-pricing__frame {
+      margin-top: 0;
+      padding-block: 7rem;
+    }
+
+    .home-pricing__panel {
+      padding: 3.5rem;
+    }
+  }
+
+  /* FAQ */
+  .home-faq {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .home-faq__list {
+    border-top: 1px solid var(--studio-text);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--studio-border);
+  }
+
+  .faq-item summary {
+    display: flex;
+    min-height: 4.5rem;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    font-family: var(--font-studio-serif);
+    font-size: var(--text-studio-subtitle);
+    line-height: var(--text-studio-subtitle--line-height);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   .faq-marker {
     flex: 0 0 auto;
-    color: var(--studio-accent-hover);
-    font-size: 1.5rem;
-    font-weight: 400;
+    color: var(--studio-highlight);
+    font-size: 1.75rem;
     line-height: 1;
   }
 
@@ -200,13 +432,16 @@ import StudioLayout from '../layouts/StudioLayout.astro';
     rotate: 45deg;
   }
 
-  summary::-webkit-details-marker {
-    display: none;
+  @media (min-width: 64rem) {
+    .home-faq {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 6rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .faq-marker {
-      transition: rotate 160ms ease-out;
+      transition: rotate var(--studio-motion);
     }
   }
 </style>

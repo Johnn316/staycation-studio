@@ -12,24 +12,46 @@ interface Props {
 const { name, developer, socialProfiles } = Astro.props;
 ---
 
-<footer class="border-t border-[var(--studio-border)] bg-[var(--studio-background)]">
-  <div class="studio-container grid gap-8 py-10 sm:py-12 md:grid-cols-[1fr_auto] md:items-end">
+<footer class="studio-footer">
+  <div class="studio-container grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
     <div>
-      <a class="studio-wordmark no-underline" href="#top">
+      <a class="studio-wordmark studio-footer__wordmark" href="#top">
         <StudioMark />
         <span>{name}</span>
       </a>
-      <p class="mt-3 max-w-lg text-sm leading-6 text-[var(--studio-text-muted)]">
+      <p class="mt-3 max-w-lg">
         Personally designed and built static websites for Philippine staycation businesses.
       </p>
-      <p class="mt-3 text-sm font-medium tracking-[-0.01em]">Designed &amp; developed by {developer}.</p>
-      <div class="mt-3 text-sm">
+      <p class="studio-footer__strong mt-3">Designed &amp; developed by {developer}.</p>
+      <div class="mt-3">
         <StudioSocialLinks profiles={socialProfiles} />
       </div>
     </div>
-    <div class="text-sm leading-6 text-[var(--studio-text-muted)] md:text-right">
+    <div class="md:text-right">
       <p>Sample concepts, not completed client projects.</p>
       <p>&copy; 2026 {name}</p>
     </div>
   </div>
 </footer>
+
+<style>
+  .studio-footer {
+    background: var(--studio-band-deep);
+    color: var(--studio-on-band-muted);
+    padding-block: 3.5rem;
+    font-size: var(--text-studio-small);
+    line-height: var(--text-studio-small--line-height);
+    --studio-accent: var(--studio-on-band-strong);
+  }
+
+  .studio-footer__wordmark {
+    color: var(--studio-on-band-strong);
+    --studio-mark-fill: var(--studio-on-band-highlight);
+    --studio-mark-ink: var(--studio-band-deep);
+  }
+
+  .studio-footer__strong {
+    color: var(--studio-on-band-strong);
+    font-weight: 600;
+  }
+</style>

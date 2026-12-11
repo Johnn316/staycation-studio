@@ -113,6 +113,11 @@
   line-height: var(--text-studio-body--line-height);
 }
 
+/* Focus ring follows the accent token, not the text colour, so it stays visible beside filled buttons. */
+.studio-document :focus-visible {
+  outline-color: var(--studio-accent);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
