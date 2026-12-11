@@ -1,8 +1,108 @@
 # Staycation Studio — Design System
 
-Status: Proposed baseline; brand assets and commercial claims require owner approval
+Status: Proposed baseline; brand assets and commercial claims require owner approval. The Studio homepage design system (Direction A) was adopted 2026-12-12 and is recorded in "Studio homepage design system" below.
 System model: primitive → semantic → component tokens
 Target: WCAG 2.2 AA, mobile-first, light themes
+
+## Studio homepage design system: Direction A (adopted 2026-12-12)
+
+Applies to Studio marketing pages (`StudioLayout`, `.studio-document`). It supersedes the Studio parts of section 3 ("Studio identity"), section 4.1, and the Studio font stacks in section 5. The client directions, configurator presets, NOIR sample, and accessibility contract are unchanged.
+
+Source of truth in code: `src/styles/global.css` (`@theme` primitives, `.studio-document` semantic layer, `studio-*` component classes). Reference screenshots: `artifacts/homepage-a/`.
+
+### Character
+
+Refined editorial: a confident serif voice on warm paper, one deep green, one brass accent, real photography, and square-edged surfaces. One bold moment per section (the display headline, the oversized developer name, the pricing photograph); everything around it stays quiet.
+
+### Typefaces
+
+Self-hosted via `@fontsource-variable`, imported only in `StudioLayout` (asset IDs `SS-FT-001`, `SS-FT-002` in `ASSET_REGISTER.md`). Two families maximum.
+
+| Role | Family | Token | Notes |
+|---|---|---|---|
+| Display, headings, lead, titles, numerals, FAQ questions, captions | Newsreader (variable, optical size, roman + italic) | `--font-studio-serif` | Weight 450 (380 italic for the developer name); `font-optical-sizing: auto`; tracking -0.015em |
+| Body, labels, navigation, buttons, notes | Hanken Grotesk (variable) | `--font-studio-sans` | Body 400; labels/buttons 600; navigation 500 |
+
+Labels are sentence case, never all caps.
+
+### Palette
+
+| Primitive token | Value | Role (semantic token) |
+|---|---|---|
+| `studio-paper` | `#FBFAF7` | Page background (`--studio-background`) |
+| `studio-tint` | `#F1EFE9` | Alternate section, preview paper (`--studio-surface-tint`) |
+| `studio-white` | `#FFFFFF` | Cards, text on pine (`--studio-surface`, `--studio-on-accent`) |
+| `studio-ink` | `#1A1F1C` | Text (`--studio-text`) |
+| `studio-muted` | `#4A524D` | Secondary text (`--studio-text-muted`) |
+| `studio-rule` | `#D9D5CC` | Dividers (`--studio-border`) |
+| `studio-rule-strong` | `#B9B3A7` | Card frames, decorative only (`--studio-border-strong`) |
+| `studio-pine` | `#1F3A33` | Actions, mark, developer band (`--studio-accent`, `--studio-band`) |
+| `studio-pine-deep` | `#172C27` | Hover, footer (`--studio-accent-hover`, `--studio-band-deep`) |
+| `studio-brass` | `#845820` | The single accent: labels, step numerals, FAQ markers, nav hover (`--studio-highlight`) |
+| `studio-brass-light` | `#D9B98A` | Accent on dark (`--studio-on-band-highlight`), selection |
+| `studio-linen` | `#F3EFE7` | Feature text on pine (`--studio-on-band`) |
+| `studio-mist` | `#D6DDD8` | Body text on pine (`--studio-on-band-muted`) |
+
+Measured contrast: ink on paper 16.0:1, muted on paper 7.7:1 (7.0:1 on tint), pine on paper 11.8:1, brass on paper 5.9:1 (5.4:1 on tint), white on pine 12.3:1, linen on pine 10.7:1, mist on pine 8.9:1, brass-light on pine 6.6:1. Brass was darkened from `#9C6A2C` (4.05–4.46:1) to pass AA at label size. `rule-strong` (2.1:1 on white) is never the only boundary of a meaningful control.
+
+Components use only the semantic `--studio-*` tokens. Dark sections remap `--studio-accent` to white locally, so links, buttons and focus rings inside them stay visible without extra rules.
+
+### Type scale
+
+Tailwind utilities `text-studio-*` carry size and line height together.
+
+| Token | Size | Line height | Used for |
+|---|---|---:|---|
+| `display` | `clamp(3rem, 6.4vw, 5.75rem)` | 0.98 | Hero headline (h1) |
+| `feature` | `clamp(4rem, 10vw, 8.5rem)` | 0.9 | Developer name (italic) |
+| `heading` | `clamp(2.125rem, 3.6vw, 3.25rem)` | 1.06 | Section headings (h2), mobile step numerals |
+| `numeral` | `3rem` | 1 | Step numerals from 768 px |
+| `title` | `1.75rem` | 1.2 | Card and step titles (h3) |
+| `subtitle` | `1.3125rem` | 1.35 | FAQ questions |
+| `lead` | `clamp(1.25rem, 1.6vw, 1.4rem)` | 1.5 | Hero introduction (serif) |
+| `body` | `1.0625rem` (17 px) | 1.65 | Body copy |
+| `small` | `0.9375rem` (15 px) | 1.55 | Labels, notes, captions, footer |
+
+Nothing on the page renders below 14 px outside the miniature design previews.
+
+### Layout rules
+
+- Container `min(100% - 2.5rem, 78rem)`, widening to `min(100% - 4rem, 78rem)` from 768 px. Section padding 4.5rem, 7rem from 1024 px.
+- **Header:** 5.25rem bar on paper with a bottom rule. Desktop navigation from 1024 px; below that, the existing `<details>` menu (Escape closes it and returns focus).
+- **Hero:** single column on mobile; from 1024 px a `1.15fr / 0.85fr` split with copy left and the `SS-PH-003` photograph right (4:5.2, max 44rem). Between 768 and 1023 px the photo is cropped to 3:2 so it does not fill a whole screen. Photo is eager-loaded with `fetchpriority="high"`.
+- **Developer:** full-bleed pine band; the name is the feature type, set beside the heading and description (two columns from 1024 px, bottom-aligned).
+- **Designs:** centred intro (max 46rem) above a 1 / 2 / 3-column grid (3 from 1280 px). In the two-column range an odd last card is centred, never left with half a row empty.
+- **Process:** tint section; sticky intro beside a numbered list (numbers are a real sequence). Steps are separated by rules; the numeral column is 3.25rem on mobile, 4.5rem from 768 px.
+- **Pricing:** the `SS-PH-002` photograph (decorative, `alt=""`) fills the section from 1024 px with a paper panel (max 38rem) over it; on mobile the photo sits above and the panel overlaps it by 5rem.
+- **FAQ:** heading beside a list with an ink top rule; serif questions, brass `+` that rotates 45° when open (transition only without reduced motion).
+- **Contact:** structure unchanged from the pre-Direction-A homepage.
+- **Footer:** pine-deep band, light wordmark with brass-light mark.
+
+### Component rules
+
+- **Radius:** 2 px (`--studio-radius`) on buttons, the menu trigger, photos and panels. No pills on Studio pages; this project rule overrides the global rounded-button default.
+- **Buttons:** 54 px minimum height, 16 px / 600, padding 0.875rem 1.75rem, sized to content. Primary is filled pine (hover pine-deep); secondary is pine outline (hover fills). One primary action per view.
+- **Labels:** brass, 15 px / 600, sentence case, one per section above the heading.
+- **Focus:** 3 px outline offset 4 px, coloured from `--studio-accent` (not `currentColor`, which made it invisible beside filled buttons).
+- **Motion:** 160 ms ease-out (`--studio-motion`) on colour changes and the FAQ marker only; disabled under `prefers-reduced-motion`. No entrance animations. The former auto-advancing hero carousel was removed.
+
+### Design lab record (2026-12-12)
+
+Three directions were built at `/lab/a/`, `/lab/b/`, `/lab/c/` with identical content and links, then removed once a direction was chosen.
+
+| Direction | Typefaces | Palette | Radius | Character |
+|---|---|---|---|---|
+| **A. Refined editorial** (chosen) | Newsreader + Hanken Grotesk | Paper `#FBFAF7`, ink `#1A1F1C`, pine `#1F3A33`, brass accent `#845820` | 2 px | Split photo hero, green developer band, serif voice |
+| B. Warm boutique hotel | Bodoni Moda + Jost | Linen `#F5EEE3`, sand `#EADFCE`, mahogany `#3A2420`, saffron accent `#C9952B` | 0 | Dark mahogany hero, high-contrast didone display |
+| C. Bold modern minimal | Archivo (width axis) only | Off-white `#F7F6F2`, black `#000000`, grey `#4D4D4A`, mango accent `#F2B233` | 4 px | Oversized grotesque type, stark black/white blocks |
+
+The owner chose A. The rationale below was recorded at selection and is an assessment, not the owner's own words:
+
+- A continues the existing botanical-green "Quiet Modern" Studio identity instead of replacing it, and is the most readable at body size.
+- Its serif gives a premium hospitality voice while leaving room for property photography; it also stays clearly distinct from NOIR's ink-and-warm-white condo sample.
+- B read as a hotel brand in its own right, which competes with the client demos it is meant to frame. C's black-and-mango contrast leaned toward the generic startup look AGENTS.md asks the Studio to avoid.
+
+Lab fixes carried into A: brass darkened to `#845820` for AA contrast. The lab screenshots were not kept; this table is the record.
 
 ## 1. Design principles
 
@@ -49,6 +149,8 @@ Staycation Studio is a specialist web-design service for Philippine leisure-prop
 
 ### Studio identity
 
+> Superseded for Studio pages on 2026-12-12 by "Studio homepage design system: Direction A" above. Kept for history.
+
 The Studio uses a quiet editorial foundation: warm ivory, deep botanical ink, clay accent, hairline borders, rectangular image crops, and moderate radii. Layouts may be asymmetrical at large widths but retain simple source order and a single-column mobile reading path.
 
 No logo is invented in this document. Until an owner-approved mark exists, use a typographic wordmark with the business name. Logo rules, clear space, and minimum size become binding only after the final asset is approved.
@@ -70,6 +172,8 @@ Excessive glassmorphism, neon, gradient mesh, floating dashboard cards, and scro
 ## 4. Color system
 
 ### 4.1 Studio palette
+
+> Planning palette, superseded for Studio pages on 2026-12-12 by the Direction A palette above. Not implemented.
 
 | Token | Value | Intended use |
 |---|---:|---|
@@ -116,6 +220,8 @@ Semantic colors never rely on hue alone. Error and success states include text a
 ## 5. Typography
 
 ### Font strategy
+
+> Studio pages now use self-hosted Newsreader and Hanken Grotesk (Direction A, 2026-12-12). The system stacks below remain the baseline for client directions.
 
 Release baseline uses no remote font request:
 

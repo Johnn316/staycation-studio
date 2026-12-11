@@ -5,6 +5,8 @@ Scope: Typography, hero proportions, Studio mark, John 316 identity, and visual 
 
 ## Typography evaluation
 
+> **Superseded 2026-12-12.** Plus Jakarta Sans was not adopted. The homepage now uses Newsreader with Hanken Grotesk (Direction A). See "Studio homepage design system" in `docs/DESIGN_SYSTEM.md`. The evaluation below is kept for history.
+
 Plus Jakarta Sans is recommended for a future owner-approved self-hosted typography update. Its open counters, taller x-height, and geometric-but-human character fit Staycation Studio's Quiet Modern direction better than a neutral default UI sans while remaining readable for navigation and body copy.
 
 The upstream project identifies Plus Jakarta Sans as available under the SIL Open Font License 1.1:

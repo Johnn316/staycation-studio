@@ -485,4 +485,6 @@ This document should also receive a status update when the owner approves the re
 6. Approve the final navigation priority and whether Contact or Start a project is the global header action.
 7. Resolve Studio logo/wordmark, final typography licensing, imagery/artwork sourcing, and contact details only after the reference synthesis identifies what is needed.
 
+**Resolved 2026-12-12:** the Studio homepage art direction and typography are decided. The owner chose Direction A (refined editorial: Newsreader + Hanken Grotesk, paper/pine/ink with a brass accent, self-hosted OFL fonts). See "Studio homepage design system" in `docs/DESIGN_SYSTEM.md`. Logo/wordmark, imagery sourcing beyond the registered Unsplash photos, and contact details remain open.
+
 Pricing, commercial terms, Messenger destination, production domain, legal text, hosting ownership, and client publication policy remain unresolved owner decisions and must not be invented.
