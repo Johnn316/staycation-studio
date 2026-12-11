@@ -220,6 +220,28 @@ The photographs must remain identified as illustrative stock imagery, not as one
 | `NOIR-PH-007` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bathroom.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
 | `NOIR-PH-008` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bedroom-detail.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
 
+### Studio homepage typefaces
+
+Adopted 2026-12-12 with homepage Direction A (see `docs/DESIGN_SYSTEM.md`). Self-hosted through `@fontsource-variable` packages and bundled into the site build, so there is no font CDN or other external request. Imported only in `StudioLayout`; the NOIR sample does not load them. The other typefaces trialled in the design lab (Bodoni Moda, Jost, Archivo) were uninstalled the same day.
+
+| ID | Typeface | Package | Version | License | Used for | Status |
+|---|---|---|---|---|---|---|
+| `SS-FT-001` | Newsreader (Production Type) | `@fontsource-variable/newsreader` (`opsz.css`, `opsz-italic.css`) | 5.3.1 | SIL OFL 1.1 | Studio display, headings, lead, titles | `internal-use-approved` (Studio pages) |
+| `SS-FT-002` | Hanken Grotesk (Alfredo Marco Pradil) | `@fontsource-variable/hanken-grotesk` | 5.3.1 | SIL OFL 1.1 | Studio body, labels, navigation, buttons | `internal-use-approved` (Studio pages) |
+
+The SIL OFL 1.1 permits bundling and self-hosting in a commercial site; no attribution is required on the page. The license text ships inside each npm package.
+
+### Large homepage use of Studio preview photographs
+
+Since 2026-12-12 the homepage also shows two section 8 photographs at full size, not only inside the miniature previews:
+
+| ID | Homepage use | Alt text |
+|---|---|---|
+| `SS-PH-003` | Hero photograph, captioned with the "Staycation House" sample name | "Sofa with cushions and a knitted throw in a softly lit living room" |
+| `SS-PH-002` | Decorative background behind the pricing panel | Empty (`alt=""`); decorative |
+
+This remains Studio marketing use of Unsplash-licensed stock and does not depict a client property. No NOIR photography is used outside the NOIR sample.
+
 ## 9. Current approval ledger
 
 No Casa Amihan photographic asset is currently approved. The separate Studio miniature-preview assets in section 8 are internally cleared for the documented use.
