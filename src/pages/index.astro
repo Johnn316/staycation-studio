@@ -65,11 +65,9 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
     <section id="designs" class="studio-section">
       <div class="studio-container">
         <div class="home-centered">
-          <p class="studio-label">Sample designs</p>
-          <h2 class="studio-heading mt-3">Choose a clear starting point for your property.</h2>
-          <p class="studio-body mt-5">
-            These are sample concepts, not completed client projects or ready-made websites. Each one will be personally customized and built around an approved project scope.
-          </p>
+          <p class="studio-label">{content.designsIntro.label}</p>
+          <h2 class="studio-heading mt-3">{content.designsIntro.headline}</h2>
+          <p class="studio-body mt-5">{content.designsIntro.body}</p>
         </div>
 
         <div class="home-designs mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 xl:mt-18 xl:grid-cols-3" role="region" aria-label="Sample designs">
@@ -81,11 +79,9 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
     <section id="process" class="studio-section studio-section--tint">
       <div class="studio-container home-process">
         <div class="home-process__intro">
-          <p class="studio-label">How it works</p>
-          <h2 class="studio-heading mt-3">A simple process, with the design work handled personally.</h2>
-          <p class="studio-body mt-5">
-            You are not left to assemble a website in a page builder. The sample helps define the direction; I adapt and implement the actual site using your approved content.
-          </p>
+          <p class="studio-label">{content.processIntro.label}</p>
+          <h2 class="studio-heading mt-3">{content.processIntro.headline}</h2>
+          <p class="studio-body mt-5">{content.processIntro.body}</p>
         </div>
 
         <ol class="home-steps">
@@ -114,16 +110,12 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
       />
       <div class="studio-container home-pricing__frame">
         <div class="home-pricing__panel">
-          <p class="studio-label">Pricing</p>
-          <h2 class="studio-heading mt-3">A quotation shaped around the website you need.</h2>
-          <p class="studio-body mt-5">
-            Every website is quoted after reviewing the property, available content, selected design direction, pages, and supported features. No standard package price is published yet.
-          </p>
-          <p class="studio-note mt-4">
-            A quote will follow a review of your property type, content, selected design direction, pages, and supported features.
-          </p>
-          <a class="studio-button-primary mt-7" href="#contact">
-            Request a Quote
+          <p class="studio-label">{content.pricing.label}</p>
+          <h2 class="studio-heading mt-3">{content.pricing.headline}</h2>
+          <p class="studio-body mt-5">{content.pricing.body}</p>
+          <p class="studio-note mt-4">{content.pricing.note}</p>
+          <a class="studio-button-primary mt-7" href={content.pricing.action.href}>
+            {content.pricing.action.label}
           </a>
         </div>
       </div>
@@ -154,23 +146,23 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
     <section id="contact" class="studio-section border-t border-[var(--studio-border)]">
       <div class="studio-container grid gap-10 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
-          <p class="studio-label">Contact</p>
-          <h2 class="studio-heading mt-5">Let's discuss a website for your property.</h2>
+          <p class="studio-label">{content.contact.label}</p>
+          <h2 class="studio-heading mt-5">{content.contact.headline}</h2>
           <p class="mt-6 max-w-2xl text-base leading-7 text-[var(--studio-text-muted)]">
-            Prepare your property type, preferred sample direction, available photos, and the information guests should find. The Studio's official contact destination will be added here only after it is approved.
+            {content.contact.body}
           </p>
         </div>
         <div class="lg:col-span-4 lg:col-start-9">
           <a class="studio-button-secondary w-full sm:w-auto" href="#process">Review the process</a>
           <p class="mt-4 text-sm leading-6 text-[var(--studio-text-muted)]">
-            No message form or contact link is shown until a real destination is confirmed.
+            {content.contact.note}
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <StudioFooter name={content.name} developer={content.developer.name} socialProfiles={content.developer.socialProfiles} />
+  <StudioFooter name={content.name} developer={content.developer.name} note={content.footerNote} socialProfiles={content.developer.socialProfiles} />
 </StudioLayout>
 
 <style>

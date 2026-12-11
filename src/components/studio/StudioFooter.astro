@@ -6,10 +6,11 @@ import StudioSocialLinks from './StudioSocialLinks.astro';
 interface Props {
   name: string;
   developer: string;
+  note: string;
   socialProfiles: readonly StudioSocialProfile[];
 }
 
-const { name, developer, socialProfiles } = Astro.props;
+const { name, developer, note, socialProfiles } = Astro.props;
 ---
 
 <footer class="studio-footer">
@@ -28,7 +29,7 @@ const { name, developer, socialProfiles } = Astro.props;
       </div>
     </div>
     <div class="md:text-right">
-      <p>Sample concepts, not completed client projects.</p>
+      <p>{note}</p>
       <p>&copy; 2026 {name}</p>
     </div>
   </div>

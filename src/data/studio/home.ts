@@ -70,12 +70,36 @@ export const studioHome = {
     eyebrow: 'Meet the developer',
     headline: 'Direct collaboration, from design through build.',
     description:
-      'John 316 personally customizes the selected design, organizes approved property content, and develops each static website for review. The sample gives the project a clear direction; it does not generate a finished website automatically.',
+      'John 316 tailors your chosen sample to your property, organizes your photos and details, and builds a fast static website that you review before it goes live.',
     socialProfiles: [
       { platform: 'GitHub', url: null },
       { platform: 'LinkedIn', url: null },
     ] satisfies readonly StudioSocialProfile[],
   },
+  designsIntro: {
+    label: 'Sample designs',
+    headline: 'Choose a clear starting point for your property.',
+    body: "Each sample is a complete website for a fictional property. Pick the one closest to yours and I'll tailor it to your brand, photos and details.",
+  },
+  processIntro: {
+    label: 'How it works',
+    headline: 'A simple process, with the design work handled personally.',
+    body: "You won't be left assembling a site in a page builder. The sample sets the direction, and I build your website around your content.",
+  },
+  pricing: {
+    label: 'Pricing',
+    headline: 'A quotation shaped around the website you need.',
+    body: 'Every website is quoted to fit your property: the pages, features and content you need, agreed before any work begins.',
+    note: 'Share your property type and preferred sample to get started.',
+    action: { label: 'Request a Quote', href: '#contact' },
+  },
+  contact: {
+    label: 'Contact',
+    headline: "Let's discuss a website for your property.",
+    body: 'To get started, have your property type, preferred sample, a few photos and the details guests should know ready.',
+    note: 'Messenger and email contact details will be added here soon.',
+  },
+  footerNote: 'All sample websites feature fictional properties.',
   designs: [
     {
       id: 'condo-apartment',
@@ -140,7 +164,7 @@ export const studioHome = {
       number: '01',
       title: 'Choose a sample design',
       description:
-        'Start with the concept that feels closest to your property. It sets a direction; it is not a finished client website.',
+        'Start with the sample closest to your property. It sets the look and structure for your own site.',
     },
     {
       number: '02',
@@ -159,27 +183,27 @@ export const studioHome = {
     {
       question: 'What photos will I need?',
       answer:
-        'You will need clear property photos that you own or have permission to publish. The exact shot list and crop needs can be confirmed after the site direction and sections are agreed.',
+        'Clear photos of your property that you own or have permission to publish. Once the design and sections are agreed, we will confirm a simple shot list together.',
     },
     {
       question: 'Can the sample design be customized?',
       answer:
-        'Yes. A sample is a professional starting point. Branding, approved colors, content, and supported sections are adapted to the agreed project scope; this is not a drag-and-drop website builder.',
+        'Yes. Each sample is a starting point: your branding, colors, content and sections are tailored to your property. There is no page builder to learn; I handle the build.',
     },
     {
       question: 'What is a static website?',
       answer:
-        'A static website is built as ready-to-serve pages without a database or account system. It is well suited to clear property information and links to the inquiry channels your business already uses.',
+        'A static website is a set of ready-made pages with no database or login. It loads quickly and is simple to host, which suits property information and links to the inquiry channels you already use.',
     },
     {
       question: 'Can guests inquire through the website?',
       answer:
-        'The site can link to owner-approved channels such as Messenger, WhatsApp, telephone, email, or an external booking page. It does not create a booking or availability system unless separately scoped and approved.',
+        'Yes. Your site links straight to the channels you already use, such as Messenger, WhatsApp, phone, email or an external booking page.',
     },
     {
       question: 'Is maintenance included?',
       answer:
-        'Maintenance terms have not been finalized. Any update plan, limits, ownership, and ongoing support will be stated clearly in the approved quotation before work begins.',
+        'Maintenance options are set out in your quotation, so you know exactly what ongoing support covers before work begins.',
     },
   ] satisfies readonly StudioFaqItem[],
 } as const;
