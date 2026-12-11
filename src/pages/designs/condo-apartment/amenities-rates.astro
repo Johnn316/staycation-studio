@@ -1,0 +1,51 @@
+---
+import NoirPageHeader from '../../../components/property/noir/NoirPageHeader.astro';
+import NoirSectionHeading from '../../../components/property/noir/NoirSectionHeading.astro';
+import NoirLayout from '../../../layouts/NoirLayout.astro';
+import { noirResidence as content } from '../../../data/demo/noir-residence';
+---
+
+<NoirLayout page="amenities-rates">
+  <NoirPageHeader {...content.pageHeaders['amenities-rates']} />
+
+  <section id="amenities" class="noir-section">
+    <div class="noir-container">
+      <NoirSectionHeading
+        eyebrow="Amenities"
+        title="Designed for a verified amenity list."
+        copy="Nothing is checked or promised in this fictional sample. A real build would publish only amenities the property owner confirms guests may use."
+      />
+      <div class="noir-detail-grid">
+        <article class="noir-detail-card"><h3>Inside the unit</h3><p>Appliances, comfort items, workspace, and entertainment details pending.</p></article>
+        <article class="noir-detail-card"><h3>Building access</h3><p>Lift, parking, security, and shared-facility access pending.</p></article>
+        <article class="noir-detail-card"><h3>Guest essentials</h3><p>Connectivity, linens, toiletries, and accessibility information pending.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rates" class="noir-section noir-section--warm">
+    <div class="noir-container">
+      <NoirSectionHeading
+        eyebrow="Rates and fees"
+        title="Commercial details stay unpublished until approved."
+        copy="This structure can hold clear rate and fee information without implying that this fictional concept is available."
+      />
+      <dl class="noir-rate-list">
+        {content.draftRates.map((item) => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <div class="noir-container noir-split-sections">
+    <section id="rules" class="noir-split-section">
+      <p class="noir-eyebrow">House rules</p>
+      <h2>A clear home for approved guest expectations.</h2>
+      <p>Occupancy, visitors, quiet hours, pets, smoking, and care instructions are intentionally absent until supplied and approved.</p>
+    </section>
+    <section id="policies" class="noir-split-section">
+      <p class="noir-eyebrow">Booking and cancellation</p>
+      <h2>No terms have been invented for this sample.</h2>
+      <p>A real website would present owner-approved payment, rescheduling, cancellation, refund, and security-deposit policies in plain language.</p>
+    </section>
+  </div>
+</NoirLayout>

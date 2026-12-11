@@ -7,22 +7,61 @@ import hallwayImage from '../../assets/demo/noir/noir-hallway.jpg';
 import darkKitchenImage from '../../assets/demo/noir/noir-kitchen-dark.jpg';
 import kitchenImage from '../../assets/demo/noir/noir-kitchen-irena-oze-unsplash.jpg';
 import livingRoomImage from '../../assets/demo/noir/noir-living-room.jpg';
+import type { SampleSitePage, SampleSitePageId } from './sample-site';
 
-export type NoirSectionId =
-  | 'overview'
-  | 'residence'
-  | 'gallery'
-  | 'amenities'
-  | 'rates'
-  | 'rules'
-  | 'policies'
-  | 'location'
-  | 'faq'
-  | 'inquiry';
+/** NOIR Residence page map. Labels and routes follow the shared sample-site structure. */
+export const noirPages = [
+  {
+    id: 'home',
+    label: 'Home',
+    path: '/designs/condo-apartment/',
+    title: 'NOIR Residence | Fictional Condo Website Sample',
+    description:
+      'NOIR Residence is a fictional condo website sample by Staycation Studio, showing how a city rental can present its stay with quiet precision.',
+  },
+  {
+    id: 'property',
+    label: 'The Residence',
+    path: '/designs/condo-apartment/residence/',
+    title: 'The Residence | NOIR Residence (fictional sample)',
+    description: 'The one-bedroom city residence in the NOIR Residence fictional condo website sample by Staycation Studio.',
+  },
+  {
+    id: 'gallery',
+    label: 'Gallery',
+    path: '/designs/condo-apartment/gallery/',
+    title: 'Gallery | NOIR Residence (fictional sample)',
+    description: 'Photo gallery for the NOIR Residence fictional condo website sample by Staycation Studio.',
+  },
+  {
+    id: 'amenities-rates',
+    label: 'Amenities & Rates',
+    path: '/designs/condo-apartment/amenities-rates/',
+    title: 'Amenities & Rates | NOIR Residence (fictional sample)',
+    description: 'Amenities, sample rates, house rules and booking terms for the NOIR Residence fictional condo website sample.',
+  },
+  {
+    id: 'location',
+    label: 'Location',
+    path: '/designs/condo-apartment/location/',
+    title: 'Location & Getting There | NOIR Residence (fictional sample)',
+    description: 'Area guide and directions for the NOIR Residence fictional condo website sample by Staycation Studio.',
+  },
+  {
+    id: 'inquire',
+    label: 'Inquire',
+    path: '/designs/condo-apartment/inquire/',
+    title: 'Inquire | NOIR Residence (fictional sample)',
+    description: 'How guests would inquire on the NOIR Residence fictional condo website sample, and how to request a site like it.',
+  },
+] as const satisfies readonly SampleSitePage[];
 
-export interface NoirNavigationItem {
-  label: string;
-  href: `#${NoirSectionId}`;
+export type NoirPage = (typeof noirPages)[number];
+
+export function getNoirPage(id: SampleSitePageId): NoirPage {
+  const page = noirPages.find((item) => item.id === id);
+  if (!page) throw new Error(`Unknown NOIR page: ${id}`);
+  return page;
 }
 
 export interface NoirPhotoAsset {
@@ -127,23 +166,12 @@ const bedroomDetailPhoto = {
 
 export const noirResidence = {
   name: 'NOIR Residence',
-  pageTitle: 'NOIR Residence | Fictional Condo Website Sample',
-  description:
-    'A fictional, non-bookable Condo & Apartment website sample by Staycation Studio, using illustrative stock photography and draft content.',
-  status: 'Fictional sample · Not a bookable property',
-  navigation: [
-    { label: 'Overview', href: '#overview' },
-    { label: 'Residence', href: '#residence' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'Stay details', href: '#rates' },
-    { label: 'Inquire', href: '#inquiry' },
-  ] satisfies readonly NoirNavigationItem[],
   hero: {
     eyebrow: 'Condo & Apartment · Sample design',
     headline: 'City stays, presented with quiet precision.',
     description:
       'A restrained hospitality concept for organizing approved property details, considered photography, and direct inquiry information.',
-    primaryAction: { label: 'Explore the sample', href: '#overview' },
+    primaryAction: { label: 'Explore the sample', href: '/designs/condo-apartment/residence/' },
     secondaryAction: { label: 'Plan a site like this', href: '/#contact' },
   },
   overview: {
@@ -156,6 +184,37 @@ export const noirResidence = {
       ['Presentation', 'Quiet luxury with clear information hierarchy'],
       ['Publishing status', 'Fictional portfolio sample for review'],
     ] as const,
+  },
+  homeLinks: {
+    eyebrow: 'Explore NOIR',
+    title: 'Everything a guest needs, one page at a time.',
+  },
+  pageHeaders: {
+    property: {
+      eyebrow: 'The Residence',
+      title: 'One bedroom, high above the city.',
+      intro: 'The layout, beds and the details that make the residence easy to settle into.',
+    },
+    gallery: {
+      eyebrow: 'Gallery',
+      title: 'Explore the space.',
+      intro: 'Living, kitchen, bedroom and bath, photographed in natural light.',
+    },
+    'amenities-rates': {
+      eyebrow: 'Amenities & Rates',
+      title: 'What is included, and what it costs.',
+      intro: 'In-unit comforts, building facilities, sample rates, house rules and booking terms in one place.',
+    },
+    location: {
+      eyebrow: 'Location & Getting There',
+      title: 'In the middle of the business district.',
+      intro: 'The neighbourhood, what is nearby, and how to arrive.',
+    },
+    inquire: {
+      eyebrow: 'Inquire',
+      title: 'Planning a stay?',
+      intro: 'Answers to common questions, and how guests would get in touch on a real property website.',
+    },
   },
   accommodation: [
     {
@@ -224,3 +283,11 @@ export const noirPhotoCollections = {
     bathroomVanityPhoto,
   ] satisfies readonly NoirPhotoAsset[],
 } as const;
+
+/** Home page "Explore" grid: one entry per inner page. */
+export const noirHomeLinks = [
+  { page: getNoirPage('property'), summary: 'Layout, beds and the details of the residence.', photo: bedroomPhoto },
+  { page: getNoirPage('gallery'), summary: 'Every room, photographed in natural light.', photo: hallwayPhoto },
+  { page: getNoirPage('amenities-rates'), summary: 'Comforts, sample rates and house rules.', photo: darkKitchenPhoto },
+  { page: getNoirPage('location'), summary: 'The neighbourhood and how to arrive.', photo: livingRoomPhoto },
+] as const;

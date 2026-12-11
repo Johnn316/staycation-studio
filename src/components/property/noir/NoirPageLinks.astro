@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { NoirPage, NoirPhotoAsset } from '../../../data/demo/noir-residence';
+
+export interface NoirPageLink {
+  page: NoirPage;
+  summary: string;
+  photo: NoirPhotoAsset;
+}
+
+interface Props {
+  links: readonly NoirPageLink[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="noir-page-links">
+  {links.map(({ page, summary, photo }) => (
+    <li>
+      <a href={page.path}>
+        <span class="noir-page-links__media" style={`--noir-image-position: ${photo.focalPoint};`}>
+          <Image src={photo.src} alt="" widths={[320, 480, 720]} sizes="(min-width: 768px) 25vw, 100vw" format="webp" quality={78} loading="lazy" />
+        </span>
+        <span class="noir-page-links__label">{page.label}</span>
+        <span class="noir-page-links__summary">{summary}</span>
+      </a>
+    </li>
+  ))}
+</ul>

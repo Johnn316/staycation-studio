@@ -1,0 +1,33 @@
+---
+import NoirPageHeader from '../../../components/property/noir/NoirPageHeader.astro';
+import NoirSectionHeading from '../../../components/property/noir/NoirSectionHeading.astro';
+import NoirLayout from '../../../layouts/NoirLayout.astro';
+import { noirResidence as content } from '../../../data/demo/noir-residence';
+---
+
+<NoirLayout page="inquire">
+  <NoirPageHeader {...content.pageHeaders.inquire} />
+
+  <section id="faq" class="noir-section">
+    <div class="noir-container">
+      <NoirSectionHeading eyebrow="Frequently asked questions" title="About this sample concept." />
+      <div class="noir-faq">
+        {content.faq.map((item) => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="inquiry" class="noir-section noir-inquiry">
+    <div class="noir-container noir-inquiry__grid">
+      <NoirSectionHeading
+        eyebrow="Plan your website"
+        title="Use this direction for a real condo or apartment."
+        copy="Staycation Studio can adapt this visual system around owner-approved branding, photography, property facts, policies, and inquiry channels."
+      />
+      <div class="noir-inquiry__note">
+        <p>This action contacts Staycation Studio. It does not contact a fictional property operator or start a reservation.</p>
+        <a class="noir-button noir-button--dark" href="/#contact">Discuss a website like this</a>
+      </div>
+    </div>
+  </section>
+</NoirLayout>

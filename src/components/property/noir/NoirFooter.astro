@@ -1,22 +1,29 @@
 ---
+import type { NoirPage } from '../../../data/demo/noir-residence';
+import { sampleSiteFrame } from '../../../data/demo/sample-site';
+
 interface Props {
   name: string;
+  pages: readonly NoirPage[];
 }
 
-const { name } = Astro.props;
+const { name, pages } = Astro.props;
 ---
 
 <footer class="noir-footer">
   <div class="noir-container noir-footer__inner">
     <div>
-      <a class="noir-wordmark noir-wordmark--footer" href="#top">
+      <a class="noir-wordmark noir-wordmark--footer" href={pages[0].path}>
         <span aria-hidden="true">N<span>°</span>R</span>
         <strong>{name}</strong>
       </a>
-      <p>Fictional, non-bookable website sample.</p>
+      <p>{sampleSiteFrame.notice}. Not a bookable property.</p>
     </div>
+    <nav class="noir-footer__nav" aria-label="NOIR Residence, footer">
+      {pages.map((page) => <a href={page.path}>{page.label}</a>)}
+    </nav>
     <div class="noir-footer__meta">
-      <a href="/">Return to Staycation Studio</a>
+      <a href={sampleSiteFrame.showroomHref}>{sampleSiteFrame.showroomLabel}</a>
       <p>Sample designed &amp; developed by John 316.</p>
     </div>
   </div>

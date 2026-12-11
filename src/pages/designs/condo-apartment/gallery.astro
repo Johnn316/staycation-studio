@@ -1,0 +1,16 @@
+---
+import NoirGallery from '../../../components/property/noir/NoirGallery.astro';
+import NoirPageHeader from '../../../components/property/noir/NoirPageHeader.astro';
+import NoirLayout from '../../../layouts/NoirLayout.astro';
+import { noirPhotoCollections, noirResidence as content } from '../../../data/demo/noir-residence';
+---
+
+<NoirLayout page="gallery">
+  <NoirPageHeader {...content.pageHeaders.gallery} />
+
+  <section class="noir-section noir-section--warm">
+    <div class="noir-container">
+      <NoirGallery photos={noirPhotoCollections.gallery} />
+    </div>
+  </section>
+</NoirLayout>

@@ -7,43 +7,28 @@ interface Props {
 }
 
 const { photos } = Astro.props;
-const mosaicIds = ['NOIR-PH-001', 'NOIR-PH-002', 'NOIR-PH-008', 'NOIR-PH-006'];
-const mosaicPhotos = mosaicIds
-  .map((id) => photos.find((photo) => photo.id === id))
-  .filter((photo): photo is NoirPhotoAsset => photo !== undefined);
 ---
 
 <div class="noir-gallery" data-noir-gallery>
-  <header class="noir-gallery__heading" data-noir-section-heading>
-    <p class="noir-eyebrow">Photo gallery</p>
-    <h2 id="noir-gallery-heading">Explore the space.</h2>
-  </header>
-
-  <div class="noir-gallery-mosaic" aria-label="Selected illustrative photographs">
-    {mosaicPhotos.map((photo, index) => (
-      <figure
-        class:list={['noir-gallery-mosaic__item', `noir-gallery-mosaic__item--${index + 1}`]}
-        style={`--noir-image-position: ${photo.focalPoint};`}
-      >
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          widths={[320, 480, 720, 960, 1280]}
-          sizes={index === 0 ? '(min-width: 768px) 58vw, 100vw' : '(min-width: 768px) 34vw, 33vw'}
-          format="webp"
-          quality={80}
-          loading="lazy"
-        />
-      </figure>
+  <ul class="noir-gallery-grid" aria-label="Photographs">
+    {photos.map((photo, index) => (
+      <li style={`--noir-image-position: ${photo.focalPoint};`}>
+        <button type="button" data-noir-gallery-open data-index={index} aria-label={`Open photo ${index + 1} of ${photos.length}: ${photo.alt}`}>
+          <Image
+            src={photo.src}
+            alt=""
+            widths={[320, 480, 720, 960]}
+            sizes="(min-width: 768px) 25vw, 50vw"
+            format="webp"
+            quality={80}
+            loading={index < 4 ? 'eager' : 'lazy'}
+          />
+        </button>
+      </li>
     ))}
-  </div>
+  </ul>
 
-  <div class="noir-gallery__footer">
-    <p>Fictional design sample · Licensed illustrative photography from separate locations.</p>
-    <button class="noir-gallery__open" type="button" data-noir-gallery-open>
-      View all {photos.length} photos
-    </button>
-  </div>
+  <p class="noir-gallery__note">Illustrative photography. Select a photo to view it full screen.</p>
 
   <dialog class="noir-lightbox" data-noir-lightbox aria-labelledby="noir-lightbox-title">
     <div class="noir-lightbox__shell">
@@ -97,9 +82,9 @@ const mosaicPhotos = mosaicIds
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-noir-gallery]').forEach((gallery) => {
-    const openButton = gallery.querySelector<HTMLButtonElement>('[data-noir-gallery-open]');
+    const openButtons = [...gallery.querySelectorAll<HTMLButtonElement>('[data-noir-gallery-open]')];
     const dialog = gallery.querySelector<HTMLDialogElement>('[data-noir-lightbox]');
-    if (!openButton || !dialog) return;
+    if (openButtons.length === 0 || !dialog) return;
 
     const closeButton = dialog.querySelector<HTMLButtonElement>('[data-noir-lightbox-close]');
     const previousButton = dialog.querySelector<HTMLButtonElement>('[data-noir-lightbox-previous]');
@@ -122,12 +107,14 @@ const mosaicPhotos = mosaicIds
       if (dialog.open) dialog.close();
     };
 
-    openButton.addEventListener('click', () => {
-      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : openButton;
-      showPhoto(0);
-      dialog.showModal();
-      document.documentElement.classList.add('noir-lightbox-open');
-      requestAnimationFrame(() => closeButton?.focus());
+    openButtons.forEach((openButton) => {
+      openButton.addEventListener('click', () => {
+        returnFocus = openButton;
+        showPhoto(Number(openButton.dataset.index ?? 0));
+        dialog.showModal();
+        document.documentElement.classList.add('noir-lightbox-open');
+        requestAnimationFrame(() => closeButton?.focus());
+      });
     });
 
     closeButton?.addEventListener('click', closeLightbox);

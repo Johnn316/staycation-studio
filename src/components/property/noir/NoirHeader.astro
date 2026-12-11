@@ -1,34 +1,42 @@
 ---
-import type { NoirNavigationItem } from '../../../data/demo/noir-residence';
+import type { NoirPage } from '../../../data/demo/noir-residence';
+import type { SampleSitePageId } from '../../../data/demo/sample-site';
 
 interface Props {
   name: string;
-  navigation: readonly NoirNavigationItem[];
+  pages: readonly NoirPage[];
+  currentPage: SampleSitePageId;
 }
 
-const { name, navigation } = Astro.props;
+const { name, pages, currentPage } = Astro.props;
+const home = pages[0];
+const navPages = pages.filter((page) => page.id !== 'home');
 ---
 
 <header class="noir-header">
   <div class="noir-container noir-header__inner">
-    <a class="noir-wordmark" href="#top" aria-label={`${name}, back to top`}>
+    <a class="noir-wordmark" href={home.path} aria-current={currentPage === 'home' ? 'page' : undefined}>
       <span aria-hidden="true">N<span>°</span>R</span>
       <strong>{name}</strong>
     </a>
 
-    <nav class="noir-desktop-nav" aria-label="NOIR Residence navigation">
-      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    <nav class="noir-desktop-nav" aria-label="NOIR Residence">
+      {navPages.map((page) => (
+        <a href={page.path} aria-current={page.id === currentPage ? 'page' : undefined}>{page.label}</a>
+      ))}
     </nav>
 
     <details class="noir-mobile-menu">
-      <summary aria-label="Open navigation">
+      <summary>
         <span>Menu</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 8h16M4 16h16" />
         </svg>
       </summary>
-      <nav aria-label="Mobile NOIR Residence navigation">
-        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      <nav aria-label="NOIR Residence, mobile">
+        {pages.map((page) => (
+          <a href={page.path} aria-current={page.id === currentPage ? 'page' : undefined}>{page.label}</a>
+        ))}
       </nav>
     </details>
   </div>
@@ -36,6 +44,11 @@ const { name, navigation } = Astro.props;
 
 <script>
   document.querySelectorAll<HTMLDetailsElement>('.noir-mobile-menu').forEach((menu) => {
-    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.removeAttribute('open')));
+    const trigger = menu.querySelector<HTMLElement>('summary');
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      trigger?.focus();
+    });
   });
 </script>

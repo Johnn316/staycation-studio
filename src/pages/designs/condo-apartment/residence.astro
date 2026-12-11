@@ -1,0 +1,18 @@
+---
+import NoirDraftPanel from '../../../components/property/noir/NoirDraftPanel.astro';
+import NoirPageHeader from '../../../components/property/noir/NoirPageHeader.astro';
+import NoirLayout from '../../../layouts/NoirLayout.astro';
+import { noirResidence as content } from '../../../data/demo/noir-residence';
+---
+
+<NoirLayout page="property">
+  <NoirPageHeader {...content.pageHeaders.property} />
+
+  <section class="noir-section">
+    <div class="noir-container">
+      <div class="noir-accommodation-grid">
+        {content.accommodation.map((item) => <NoirDraftPanel {...item} />)}
+      </div>
+    </div>
+  </section>
+</NoirLayout>

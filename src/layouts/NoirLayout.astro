@@ -1,14 +1,18 @@
 ---
 import '../styles/global.css';
 import '../styles/noir.css';
+import NoirFooter from '../components/property/noir/NoirFooter.astro';
+import NoirHeader from '../components/property/noir/NoirHeader.astro';
 import SampleSiteBar from '../components/property/sample-site/SampleSiteBar.astro';
+import { getNoirPage, noirPages, noirResidence } from '../data/demo/noir-residence';
+import type { SampleSitePageId } from '../data/demo/sample-site';
 
 interface Props {
-  title: string;
-  description: string;
+  page: SampleSitePageId;
 }
 
-const { title, description } = Astro.props;
+const { page: pageId } = Astro.props;
+const page = getNoirPage(pageId);
 ---
 
 <!doctype html>
@@ -17,14 +21,38 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={description} />
+    <meta name="description" content={page.description} />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <link rel="icon" type="image/svg+xml" href="/studio-mark.svg" />
-    <title>{title}</title>
+    <title>{page.title}</title>
   </head>
   <body id="top" class="noir-site">
     <a class="noir-skip-link" href="#main-content">Skip to main content</a>
     <SampleSiteBar />
-    <slot />
+    <NoirHeader name={noirResidence.name} pages={noirPages} currentPage={pageId} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <NoirFooter name={noirResidence.name} pages={noirPages} />
+
+    <script>
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+        const headings = document.querySelectorAll<HTMLElement>('[data-noir-section-heading]');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+
+        headings.forEach((heading) => {
+          heading.classList.add('noir-section-reveal');
+          observer.observe(heading);
+        });
+      }
+    </script>
   </body>
 </html>
