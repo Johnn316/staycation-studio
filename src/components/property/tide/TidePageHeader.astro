@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import type { TidePhotoAsset } from '../../../data/demo/tide-house';
+
+interface Props {
+  title: string;
+  intro: string;
+  photo: TidePhotoAsset;
+}
+
+/* Inner-page opener: a wide photo with the page's single h1 on a limestone card. */
+const { title, intro, photo } = Astro.props;
+---
+
+<section class="tide-page-header" aria-labelledby="page-title" data-tide-fit>
+  <div class="tide-page-header__media">
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      widths={[640, 960, 1280, 1920, 2400]}
+      sizes="100vw"
+      format="webp"
+      quality={80}
+      loading="eager"
+      fetchpriority="high"
+      style={`object-position:${photo.focalPoint}`}
+    />
+  </div>
+  <div class="tide-card tide-page-header__card" data-reveal="card">
+    <h1 id="page-title" class="tide-display">{title}</h1>
+    <p>{intro}</p>
+  </div>
+</section>

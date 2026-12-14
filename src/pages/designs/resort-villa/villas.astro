@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import TidePageHeader from '../../../components/property/tide/TidePageHeader.astro';
+import TidePageLinks from '../../../components/property/tide/TidePageLinks.astro';
+import TideLayout from '../../../layouts/TideLayout.astro';
+import { getTidePhoto, tideHouse as content, tidePhotoSlots as slots, tideVillas } from '../../../data/demo/tide-house';
+
+const header = content.pageHeaders.property;
+const villas = tideVillas.map((villa) => ({ ...villa, photo: getTidePhoto(slots.villas[villa.id]) }));
+---
+
+<TideLayout page="property">
+  <TidePageHeader title={header.title} intro={header.intro} photo={getTidePhoto(slots.pageHeaders.property)} />
+
+  <section class="tide-section" aria-label="The villas">
+    <ul class="tide-container tide-villa-rows">
+      {villas.map((villa) => (
+        <li class="tide-villa-row" id={`${villa.id}-villa`} aria-labelledby={`${villa.id}-title`}>
+          <div class="tide-photo" data-reveal="wipe">
+            <Image src={villa.photo.src} alt={villa.photo.alt} widths={[480, 720, 960, 1280]} sizes="(min-width: 64rem) 55vw, 100vw" format="webp" quality={78} loading="lazy" style={`object-position:${villa.photo.focalPoint}`} />
+          </div>
+          <div class="tide-villa-row__body" data-reveal data-stagger>
+            <h2 id={`${villa.id}-title`} class="tide-display tide-h2">{villa.name}</h2>
+            <p>{villa.summary}</p>
+            <dl class="tide-meta">
+              {villa.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+            </dl>
+            <div class="tide-rate-pair tide-on-dark">
+              <dl>
+                <div><dt>Sunday to Thursday, per night</dt><dd>{villa.rates.weekday}</dd></div>
+                <div><dt>Friday, Saturday and holidays</dt><dd>{villa.rates.weekend}</dd></div>
+              </dl>
+              <p class="tide-rate-pair__covers">{'covers' in villa.rates ? `Rates ${villa.rates.covers}. ` : ''}{content.ratesNote}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="tide-section tide-band tide-on-dark" aria-labelledby="included-title">
+    <div class="tide-container tide-included">
+      <h2 id="included-title" class="tide-display tide-h2" data-reveal="fade">{content.villasPage.included.title}</h2>
+      <ul data-reveal data-stagger>
+        {content.villasPage.included.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <TidePageLinks currentPage="property" heading="Continue planning" />
+</TideLayout>

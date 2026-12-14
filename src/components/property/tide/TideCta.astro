@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { getTidePhoto, tideHouse, tidePhotoSlots } from '../../../data/demo/tide-house';
+
+/* Closing band: full-bleed photo (decorative here) with the one real action on a centred card. */
+const photo = getTidePhoto(tidePhotoSlots.closing);
+const cta = tideHouse.studioCta;
+---
+
+<section class="tide-cta" aria-labelledby="tide-cta-title">
+  <div class="tide-cta__media tide-px-frame">
+    <div class="tide-px">
+      <Image src={photo.src} alt="" widths={[640, 960, 1280, 1920, 2400]} sizes="100vw" format="webp" quality={76} loading="lazy" style={`object-position:${photo.focalPoint}`} />
+    </div>
+  </div>
+  <div class="tide-card" data-reveal="card">
+    <h2 id="tide-cta-title" class="tide-display">{cta.heading}</h2>
+    <p>{cta.body}</p>
+    <a class="tide-button" href={cta.action.href}>{cta.action.label}</a>
+  </div>
+</section>

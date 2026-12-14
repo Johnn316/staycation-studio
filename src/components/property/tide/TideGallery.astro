@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import type { TidePhotoAsset } from '../../../data/demo/tide-house';
+
+interface Props {
+  name: string;
+  photos: readonly TidePhotoAsset[];
+}
+
+/* Filled photo grid (the 7-photo pattern repeats, so any count fills the rows) with a full-screen
+   lightbox: arrow keys, Escape, focus kept inside, focus returned to the photo that opened it. */
+const { name, photos } = Astro.props;
+---
+
+<div data-tide-gallery>
+  <ul class="tide-gallery-grid" aria-label="Photographs">
+    {photos.map((photo, index) => (
+      <li style={`--tide-focal:${photo.focalPoint}`} data-reveal="wipe">
+        <button type="button" data-gallery-open data-index={index} aria-label={`Open photo ${index + 1} of ${photos.length}: ${photo.caption}`}>
+          <Image src={photo.src} alt="" widths={[360, 540, 720, 960, 1280]} sizes="(min-width: 48rem) 50vw, 100vw" format="webp" quality={80} loading={index < 3 ? 'eager' : 'lazy'} />
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="tide-gallery__foot">
+    <p class="tide-note">Illustrative photography. Select a photo to view it full screen.</p>
+    <details class="tide-credits">
+      <summary>Photo credits</summary>
+      <ul>
+        {photos.map((photo) => (
+          <li>{photo.caption}: <a href={photo.sourceUrl} rel="noreferrer" target="_blank">{photo.credit}<span class="tide-sr-only"> (opens in a new tab)</span></a></li>
+        ))}
+      </ul>
+    </details>
+  </div>
+
+  <dialog class="tide-lightbox" data-gallery-dialog aria-labelledby="tide-lightbox-title">
+    <div class="tide-lightbox__shell">
+      <header class="tide-lightbox__header">
+        <h2 id="tide-lightbox-title" class="tide-sr-only">{name} photo gallery</h2>
+        <p class="tide-wordmark" aria-hidden="true">{name}</p>
+        <div class="tide-lightbox__header-end">
+          <p data-gallery-counter aria-live="polite" aria-atomic="true"></p>
+          <button type="button" class="tide-icon-button" data-gallery-close aria-label="Close photo gallery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+      </header>
+      <div class="tide-lightbox__stage">
+        {photos.map((photo, index) => (
+          <figure class="tide-lightbox__slide" data-gallery-slide hidden={index !== 0}>
+            <Image src={photo.src} alt={photo.alt} widths={[640, 960, 1440, 1920]} sizes="100vw" format="webp" quality={82} loading="lazy" />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+        <button type="button" class="tide-icon-button tide-lightbox__nav tide-lightbox__nav--prev" data-gallery-prev aria-label="Show previous photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="tide-icon-button tide-lightbox__nav tide-lightbox__nav--next" data-gallery-next aria-label="Show next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+      <footer class="tide-lightbox__footer">
+        <p>Illustrative photography. Fictional sample by Staycation Studio.</p>
+      </footer>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tide-gallery]').forEach((gallery) => {
+    const openButtons = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-open]')];
+    const dialog = gallery.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+    if (!openButtons.length || !dialog) return;
+
+    const closeButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-close]');
+    const prevButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+    const nextButton = dialog.querySelector<HTMLButtonElement>('[data-gallery-next]');
+    const counter = dialog.querySelector<HTMLElement>('[data-gallery-counter]');
+    const slides = [...dialog.querySelectorAll<HTMLElement>('[data-gallery-slide]')];
+    let active = 0;
+    let returnFocus: HTMLElement | null = null;
+
+    const show = (requested: number) => {
+      active = (requested + slides.length) % slides.length;
+      const near = [active - 1, active, active + 1].map((i) => (i + slides.length) % slides.length);
+      slides.forEach((slide, index) => {
+        slide.hidden = index !== active;
+        // Load the photo and its neighbours, so arrowing through never shows an empty stage.
+        if (near.includes(index)) slide.querySelector('img')?.setAttribute('loading', 'eager');
+      });
+      if (counter) counter.textContent = `${active + 1} / ${slides.length}`;
+    };
+    const close = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    openButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        returnFocus = button;
+        show(Number(button.dataset.index ?? 0));
+        dialog.showModal();
+        document.documentElement.classList.add('tide-lightbox-open');
+        requestAnimationFrame(() => closeButton?.focus());
+      });
+    });
+    closeButton?.addEventListener('click', close);
+    prevButton?.addEventListener('click', () => show(active - 1));
+    nextButton?.addEventListener('click', () => show(active + 1));
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      close();
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('tide-lightbox-open');
+      returnFocus?.focus();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(active + (event.key === 'ArrowLeft' ? -1 : 1));
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = [closeButton, prevButton, nextButton].filter((el): el is HTMLButtonElement => Boolean(el));
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  });
+</script>

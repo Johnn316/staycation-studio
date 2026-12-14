@@ -1,0 +1,82 @@
+---
+import TidePageHeader from '../../../components/property/tide/TidePageHeader.astro';
+import TidePageLinks from '../../../components/property/tide/TidePageLinks.astro';
+import TideLayout from '../../../layouts/TideLayout.astro';
+import { getTidePhoto, tideHouse as content, tidePhotoSlots as slots, tideVillas } from '../../../data/demo/tide-house';
+
+const header = content.pageHeaders['amenities-rates'];
+const [villaColumn, weekdayColumn, weekendColumn] = content.rates.columns;
+---
+
+<TideLayout page="amenities-rates">
+  <TidePageHeader title={header.title} intro={header.intro} photo={getTidePhoto(slots.pageHeaders['amenities-rates'])} />
+
+  <section class="tide-section" aria-labelledby="rates-title">
+    <div class="tide-container">
+      <div class="tide-section-head" data-reveal data-stagger>
+        <h2 id="rates-title" class="tide-display tide-h2">{content.rates.title}</h2>
+        <p class="tide-lead">Per villa, per night. Breakfast, daily housekeeping, Wi-Fi and parking are included.</p>
+      </div>
+      <div class="tide-table-wrap">
+        <table class="tide-rates">
+          <caption class="tide-sr-only">Sample nightly rates per villa</caption>
+          <thead>
+            <tr>
+              <th scope="col">{villaColumn}</th>
+              <th scope="col">{weekdayColumn}</th>
+              <th scope="col">{weekendColumn}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tideVillas.map((villa) => (
+              <tr>
+                <th scope="row">{villa.name}<span>{villa.guests}{'covers' in villa.rates ? `; rates ${villa.rates.covers}` : ''}</span></th>
+                <td data-label={weekdayColumn}>{villa.rates.weekday}</td>
+                <td data-label={weekendColumn}>{villa.rates.weekend}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="tide-note tide-rates-note">{content.ratesNote}</p>
+      <dl class="tide-extras">
+        {content.rates.extras.map((extra) => <div><dt>{extra.label}</dt><dd>{extra.value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="tide-section tide-band tide-on-dark" aria-labelledby="amenities-title">
+    <div class="tide-container">
+      <h2 id="amenities-title" class="tide-display tide-h2 tide-section-title" data-reveal="fade">Amenities</h2>
+      <div class="tide-columns">
+        {content.amenities.map((group) => (
+          <div class="tide-list-group tide-list-group--display">
+            <h3 class="tide-label">{group.title}</h3>
+            <ul data-reveal data-stagger>
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tide-section" aria-label="House rules and booking terms">
+    <div class="tide-container tide-columns">
+      <div class="tide-list-group">
+        <h2 class="tide-display tide-h3">{content.houseRules.title}</h2>
+        <ul>
+          {content.houseRules.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="tide-list-group">
+        <h2 class="tide-display tide-h3">{content.booking.title}</h2>
+        <ul>
+          {content.booking.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <TidePageLinks currentPage="amenities-rates" heading="Continue planning" />
+</TideLayout>

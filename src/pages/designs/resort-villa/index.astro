@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import TideCta from '../../../components/property/tide/TideCta.astro';
+import TideFilmstrip from '../../../components/property/tide/TideFilmstrip.astro';
+import TideHero from '../../../components/property/tide/TideHero.astro';
+import TidePageLinks from '../../../components/property/tide/TidePageLinks.astro';
+import TideScene from '../../../components/property/tide/TideScene.astro';
+import TideLayout from '../../../layouts/TideLayout.astro';
+import { getTidePage, getTidePhoto, tideHouse as content, tidePhotoSlots as slots, tideVillas } from '../../../data/demo/tide-house';
+
+const heroPhotos = slots.heroSlides.map(getTidePhoto);
+const villas = tideVillas.map((villa) => ({ ...villa, photo: getTidePhoto(slots.villas[villa.id]) }));
+const filmstrip = slots.homeFilmstrip.map(getTidePhoto);
+---
+
+<TideLayout page="home">
+  <TideHero
+    headline={content.hero.headline}
+    lead={content.hero.lead}
+    photos={heroPhotos}
+    primary={content.hero.primaryAction}
+    secondary={content.hero.secondaryAction}
+  />
+
+  <section class="tide-facts tide-band tide-on-dark" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="tide-sr-only">At a glance</h2>
+    <div class="tide-facts__inner tide-container">
+      <dl class="tide-facts__list" data-reveal data-stagger>
+        {content.facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="tide-note">{content.ratesNote}</p>
+    </div>
+  </section>
+
+  <TideScene id="rooms-title" photo={getTidePhoto(slots.scenes.rooms)} side="end">
+    <h2 id="rooms-title" class="tide-display">{content.scenes.rooms.heading}</h2>
+    <p>{content.scenes.rooms.body}</p>
+  </TideScene>
+
+  <section class="tide-section" aria-labelledby="villas-title">
+    <div class="tide-container">
+      <div class="tide-section-head" data-reveal data-stagger>
+        <h2 id="villas-title" class="tide-display tide-h2">{content.homeVillas.heading}</h2>
+        <p class="tide-lead">{content.homeVillas.lead}</p>
+      </div>
+      <ul class="tide-villa-cards">
+        {villas.map((villa) => (
+          <li class="tide-villa-card">
+            <div class="tide-photo" data-reveal="wipe">
+              <Image src={villa.photo.src} alt={villa.photo.alt} widths={[400, 640, 960]} sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 90vw" format="webp" quality={78} loading="lazy" style={`object-position:${villa.photo.focalPoint}`} />
+            </div>
+            <h3 class="tide-display tide-h3">{villa.name}</h3>
+            <dl class="tide-meta">
+              <div><dt>Guests</dt><dd>{villa.guests}</dd></div>
+              <div><dt>Rate</dt><dd>{villa.from}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div class="tide-villa-cards__foot">
+        <p class="tide-note">{content.ratesNote}</p>
+        <a class="tide-quiet-link" href={content.homeVillas.action.href}>{content.homeVillas.action.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <TideScene id="guests-title" photo={getTidePhoto(slots.scenes.guests)} side="start">
+    <h2 id="guests-title" class="tide-display">{content.scenes.guests.heading}</h2>
+    <ul class="tide-card__list">
+      {content.scenes.guests.items.map((item) => (
+        <li>
+          <h3 class="tide-label">{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </TideScene>
+
+  {filmstrip.length >= 3 && (
+    <TideFilmstrip heading={content.homeFilmstrip.heading} hint={content.homeFilmstrip.hint} photos={filmstrip} href={getTidePage('gallery').path} />
+  )}
+
+  <TidePageLinks currentPage="home" />
+
+  <TideCta />
+</TideLayout>

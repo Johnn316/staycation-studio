@@ -1,0 +1,33 @@
+---
+import TidePageHeader from '../../../components/property/tide/TidePageHeader.astro';
+import TidePageLinks from '../../../components/property/tide/TidePageLinks.astro';
+import TideScene from '../../../components/property/tide/TideScene.astro';
+import TideLayout from '../../../layouts/TideLayout.astro';
+import { getTidePhoto, tideHouse as content, tidePhotoSlots as slots } from '../../../data/demo/tide-house';
+
+const header = content.pageHeaders.location;
+const location = content.location;
+---
+
+<TideLayout page="location">
+  <TidePageHeader title={header.title} intro={header.intro} photo={getTidePhoto(slots.pageHeaders.location)} />
+
+  <section class="tide-section" aria-labelledby="area-title">
+    <div class="tide-container tide-location-intro">
+      <h2 id="area-title" class="tide-display tide-h2" data-reveal="fade">{location.heading}</h2>
+      <div class="tide-location-intro__body" data-reveal data-stagger>
+        <p>{location.body}</p>
+        <p class="tide-address-note">{content.addressNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <TideScene id="arrival-title" photo={getTidePhoto(slots.location)} side="end">
+    <h2 id="arrival-title" class="tide-display">{location.arrival.title}</h2>
+    <ol class="tide-steps tide-card__steps">
+      {location.arrival.items.map((item) => <li>{item}</li>)}
+    </ol>
+  </TideScene>
+
+  <TidePageLinks currentPage="location" heading="Continue planning" />
+</TideLayout>

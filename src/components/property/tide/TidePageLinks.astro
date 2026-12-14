@@ -1,0 +1,33 @@
+---
+import { getTidePage, tideHouse } from '../../../data/demo/tide-house';
+import type { SampleSitePageId } from '../../../data/demo/sample-site';
+
+interface Props {
+  /** The page this block sits on; it is left out of the list. */
+  currentPage: SampleSitePageId;
+  heading?: string;
+}
+
+const { currentPage, heading = tideHouse.homeLinks.heading } = Astro.props;
+const items = tideHouse.homeLinks.items
+  .filter((item) => item.id !== currentPage)
+  .map((item) => ({ ...item, page: getTidePage(item.id) }));
+const titleId = `page-links-${currentPage}`;
+---
+
+<section class="tide-section" aria-labelledby={titleId}>
+  <div class="tide-container tide-page-links">
+    <h2 id={titleId} class="tide-display tide-h2" data-reveal="fade">{heading}</h2>
+    <ul data-reveal data-stagger>
+      {items.map((item) => (
+        <li>
+          <a href={item.page.path}>
+            <span class="tide-page-links__name">{item.page.label}</span>
+            <span class="tide-page-links__summary">{item.summary}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

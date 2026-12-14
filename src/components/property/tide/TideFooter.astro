@@ -1,0 +1,31 @@
+---
+import type { TidePage } from '../../../data/demo/tide-house';
+import { sampleSiteFrame } from '../../../data/demo/sample-site';
+
+interface Props {
+  name: string;
+  pages: readonly TidePage[];
+  addressNote: string;
+}
+
+const { name, pages, addressNote } = Astro.props;
+---
+
+<footer class="tide-footer">
+  <div class="tide-footer__inner">
+    <div class="tide-footer__brand">
+      <a class="tide-wordmark" href={pages[0].path}>{name}</a>
+      <p>{sampleSiteFrame.notice}. Not a bookable property.</p>
+      <p>{addressNote}</p>
+    </div>
+    <nav class="tide-footer__nav" aria-label={`${name}, footer`}>
+      <ul>
+        {pages.map((page) => <li><a href={page.path}>{page.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="tide-footer__meta">
+    <a href={sampleSiteFrame.showroomHref}>{sampleSiteFrame.showroomLabel}</a>
+    <p>Sample designed &amp; developed by John 316.</p>
+  </div>
+</footer>

@@ -1,0 +1,48 @@
+---
+import TideCta from '../../../components/property/tide/TideCta.astro';
+import TidePageHeader from '../../../components/property/tide/TidePageHeader.astro';
+import TideLayout from '../../../layouts/TideLayout.astro';
+import { getTidePhoto, tideHouse as content, tidePhotoSlots as slots } from '../../../data/demo/tide-house';
+
+const header = content.pageHeaders.inquire;
+const inquiry = content.inquiry;
+---
+
+<TideLayout page="inquire">
+  <TidePageHeader title={header.title} intro={header.intro} photo={getTidePhoto(slots.pageHeaders.inquire)} />
+
+  <section class="tide-section" aria-labelledby="faq-title">
+    <div class="tide-container tide-faq-layout">
+      <h2 id="faq-title" class="tide-display tide-h2" data-reveal="fade">Before you book</h2>
+      <div class="tide-faq">
+        {content.faq.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tide-section tide-band tide-on-dark" aria-labelledby="inquiry-title">
+    <div class="tide-container tide-inquiry">
+      <div>
+        <h2 id="inquiry-title" class="tide-display tide-h2" data-reveal="fade">{inquiry.heading}</h2>
+        <h3 class="tide-label tide-inquiry__subhead">{inquiry.checklistTitle}</h3>
+        <ul class="tide-checklist">
+          {inquiry.checklist.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="tide-channels">
+        <p class="tide-label">{inquiry.channelsLabel}</p>
+        <ul>
+          {inquiry.channels.map((channel) => <li>{channel}</li>)}
+        </ul>
+        <p class="tide-note">{inquiry.channelNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <TideCta />
+</TideLayout>

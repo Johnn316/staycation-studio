@@ -1,0 +1,127 @@
+---
+import '@fontsource-variable/cormorant/wght.css';
+import '@fontsource-variable/cormorant/wght-italic.css';
+import '@fontsource-variable/karla/wght.css';
+import '../styles/tide.css';
+import SampleSiteBar from '../components/property/sample-site/SampleSiteBar.astro';
+import TideFooter from '../components/property/tide/TideFooter.astro';
+import TideHeader from '../components/property/tide/TideHeader.astro';
+import { getTidePage, tideHouse, tidePages } from '../data/demo/tide-house';
+import type { SampleSitePageId } from '../data/demo/sample-site';
+
+interface Props {
+  page: SampleSitePageId;
+}
+
+const { page: pageId } = Astro.props;
+const page = getTidePage(pageId);
+---
+
+<!doctype html>
+<html lang="en" class="tide-document">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={page.description} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="icon" type="image/svg+xml" href="/studio-mark.svg" />
+    <title>{page.title}</title>
+    <script is:inline>
+      // Motion is opt-in: content is fully visible unless this class is set.
+      // A failsafe removes it if the motion script never finishes starting.
+      (function () {
+        var root = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        root.classList.add('motion-ok');
+        setTimeout(function () {
+          if (!window.__tideMotionReady) root.classList.remove('motion-ok');
+        }, 3000);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="tide-skip" href="#main-content">Skip to main content</a>
+    <SampleSiteBar />
+    <TideHeader name={tideHouse.name} pages={tidePages} currentPage={pageId} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <TideFooter name={tideHouse.name} pages={tidePages} addressNote={tideHouse.addressNote} />
+
+    <script>
+      const root = document.documentElement;
+
+      // Every page opens with a full-bleed photo under the floating header. It fills what is left
+      // of the first screen below the fictional-sample bar.
+      const first = document.querySelector<HTMLElement>('[data-tide-fit]');
+      if (first) {
+        const fit = () => first.style.setProperty('--tide-top', `${first.offsetTop}px`);
+        fit();
+        window.addEventListener('resize', fit, { passive: true });
+      }
+
+      // Stagger index for children of [data-stagger] groups.
+      document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
+        Array.from(group.children).forEach((child, index) => {
+          (child as HTMLElement).style.setProperty('--i', String(index));
+        });
+      });
+
+      const revealAll = () => document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+
+      if (root.classList.contains('motion-ok')) {
+        const pending = new Set(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        const reveal = (el: Element) => {
+          el.classList.add('is-in');
+          pending.delete(el as HTMLElement);
+          observer.unobserve(el);
+        };
+        const observer = new IntersectionObserver(
+          (entries) => entries.forEach((entry) => entry.isIntersecting && reveal(entry.target)),
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+
+        // Safeguard 1: anything already on screen at load is revealed after one frame
+        // (so it still plays its entrance) instead of waiting for the observer.
+        const inOrAboveView = (el: Element) => el.getBoundingClientRect().top < window.innerHeight;
+        requestAnimationFrame(() => {
+          pending.forEach((el) => (inOrAboveView(el) ? reveal(el) : observer.observe(el)));
+        });
+
+        // Safeguard 2: if the observer misses something, anything scrolled to or past is revealed
+        // anyway. Hidden is never the end state.
+        let ticking = false;
+        const sweep = () => {
+          ticking = false;
+          pending.forEach((el) => inOrAboveView(el) && reveal(el));
+          if (!pending.size) window.removeEventListener('scroll', onScroll);
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            window.setTimeout(sweep, 400);
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.setTimeout(sweep, 2000);
+        // Keyboard users never land on something still hidden.
+        document.addEventListener('focusin', (event) => {
+          (event.target as Element).closest('[data-reveal]')?.classList.add('is-in');
+        });
+      } else {
+        revealAll();
+      }
+      // Set last: if anything above threw, the head failsafe removes .motion-ok and shows everything.
+      (window as Window & { __tideMotionReady?: boolean }).__tideMotionReady = true;
+
+      // If the visitor switches reduced motion on mid-visit, stop everything.
+      window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+        if (event.matches) {
+          root.classList.remove('motion-ok');
+          revealAll();
+        }
+      });
+    </script>
+  </body>
+</html>

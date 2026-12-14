@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import type { TidePhotoAsset } from '../../../data/demo/tide-house';
+
+interface Props {
+  heading: string;
+  hint: string;
+  photos: readonly TidePhotoAsset[];
+  /** Where each photo links (the gallery page). */
+  href: string;
+}
+
+/* Horizontal photo strip: native scroll with snap, plus mouse drag, buttons and arrow keys. */
+const { heading, hint, photos, href } = Astro.props;
+---
+
+<section class="tide-strip" aria-labelledby="tide-strip-title" data-tide-strip>
+  <div class="tide-strip__head">
+    <div class="tide-strip__intro" data-reveal data-stagger>
+      <h2 id="tide-strip-title" class="tide-display tide-h2">{heading}</h2>
+      <p class="tide-note" id="tide-strip-hint">{hint}</p>
+    </div>
+    <div class="tide-strip__controls">
+      <button type="button" class="tide-icon-button" data-strip-prev aria-controls="tide-strip-track" aria-label="Previous photos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="tide-icon-button" data-strip-next aria-controls="tide-strip-track" aria-label="Next photos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+  <ul class="tide-strip__track" id="tide-strip-track" data-strip-track tabindex="0" aria-label={`${heading}: photos`} aria-describedby="tide-strip-hint">
+    {photos.map((photo) => (
+      <li>
+        <a href={href} draggable="false">
+          <span class="tide-photo">
+            <Image src={photo.src} alt={photo.alt} widths={[360, 540, 720, 960]} sizes="(min-width: 64rem) 30vw, 75vw" format="webp" quality={78} loading="lazy" style={`object-position:${photo.focalPoint}`} draggable="false" />
+          </span>
+          <span class="tide-note">{photo.caption}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-tide-strip]').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('[data-strip-track]');
+    const prev = section.querySelector<HTMLButtonElement>('[data-strip-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-strip-next]');
+    if (!track || !prev || !next) return;
+
+    const step = () => {
+      const card = track.querySelector('li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+    };
+    const go = (direction: 1 | -1) => track.scrollBy({ left: direction * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // Mouse drag (touch and trackpads already scroll natively). A drag never opens a photo.
+    let startX = 0;
+    let startScroll = 0;
+    let pointerId: number | null = null;
+    let moved = false;
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startScroll = track.scrollLeft;
+      moved = false;
+    });
+    track.addEventListener('pointermove', (event) => {
+      if (pointerId !== event.pointerId) return;
+      const dx = event.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) {
+        moved = true;
+        track.classList.add('is-dragging');
+        track.setPointerCapture(event.pointerId);
+      }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    const end = (event: PointerEvent) => {
+      if (pointerId !== event.pointerId) return;
+      pointerId = null;
+      track.classList.remove('is-dragging');
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (!moved) return;
+        event.preventDefault();
+        event.stopPropagation();
+        moved = false;
+      },
+      true,
+    );
+  });
+</script>

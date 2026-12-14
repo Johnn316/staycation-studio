@@ -1,0 +1,21 @@
+---
+import TideGallery from '../../../components/property/tide/TideGallery.astro';
+import TidePageHeader from '../../../components/property/tide/TidePageHeader.astro';
+import TidePageLinks from '../../../components/property/tide/TidePageLinks.astro';
+import TideLayout from '../../../layouts/TideLayout.astro';
+import { getTidePhoto, tideHouse as content, tidePhotos, tidePhotoSlots as slots } from '../../../data/demo/tide-house';
+
+const header = content.pageHeaders.gallery;
+---
+
+<TideLayout page="gallery">
+  <TidePageHeader title={header.title} intro={header.intro} photo={getTidePhoto(slots.pageHeaders.gallery)} />
+
+  <section class="tide-section" aria-label="Photographs">
+    <div class="tide-container">
+      <TideGallery name={content.name} photos={tidePhotos} />
+    </div>
+  </section>
+
+  <TidePageLinks currentPage="gallery" heading="Continue planning" />
+</TideLayout>

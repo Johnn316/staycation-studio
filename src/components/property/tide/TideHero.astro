@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import type { TidePhotoAsset } from '../../../data/demo/tide-house';
+
+interface Props {
+  headline: string;
+  lead: string;
+  photos: readonly TidePhotoAsset[];
+  primary: { label: string; href: string };
+  secondary: { label: string; href: string };
+}
+
+/* Home opener: full first screen, slow crossfade with a Ken Burns drift, card bottom-left.
+   The slideshow runs only under .motion-ok and pauses on focus, off-screen, hidden tab, or Pause. */
+const { headline, lead, photos, primary, secondary } = Astro.props;
+---
+
+<section class="tide-hero" aria-labelledby="page-title" data-tide-hero data-tide-fit>
+  <div class="tide-hero__slides">
+    {photos.map((photo, index) => (
+      <div class:list={['tide-hero__slide', { 'is-active': index === 0 }]} data-tide-slide>
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[640, 960, 1280, 1920, 2400]}
+          sizes="100vw"
+          format="webp"
+          quality={80}
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+          style={`object-position:${photo.focalPoint}`}
+        />
+      </div>
+    ))}
+  </div>
+  <div class="tide-hero__foot">
+    <div class="tide-card tide-hero__card" data-reveal="card">
+      <h1 id="page-title" class="tide-display">{headline}</h1>
+      <p>{lead}</p>
+      <div class="tide-actions">
+        <a class="tide-button" href={primary.href}>{primary.label}</a>
+        <a class="tide-quiet-link" href={secondary.href}>{secondary.label}</a>
+      </div>
+    </div>
+    <button type="button" class="tide-hero__pause" data-tide-pause aria-label="Pause slideshow" hidden>
+      <svg class="tide-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" /></svg>
+      <svg class="tide-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-tide-hero]');
+  const slides = hero ? Array.from(hero.querySelectorAll<HTMLElement>('[data-tide-slide]')) : [];
+  const button = hero?.querySelector<HTMLButtonElement>('[data-tide-pause]');
+
+  if (hero && button && slides.length > 1 && document.documentElement.classList.contains('motion-ok')) {
+    const HOLD = 8000;
+    let index = 0;
+    let timer: number | undefined;
+    let userPaused = false;
+    let focusPaused = false;
+    let visible = true;
+
+    const preloadNext = () => {
+      const img = slides[(index + 1) % slides.length].querySelector('img');
+      if (img) img.loading = 'eager';
+    };
+    const show = (next: number) => {
+      slides[index].classList.remove('is-active');
+      index = next;
+      slides[index].classList.add('is-active');
+      preloadNext();
+    };
+    const running = () => !userPaused && !focusPaused && visible && !document.hidden;
+    const sync = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+      if (running()) timer = window.setInterval(() => show((index + 1) % slides.length), HOLD);
+    };
+
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      userPaused = !userPaused;
+      button.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+      hero.classList.toggle('is-user-paused', userPaused);
+      sync();
+    });
+    hero.addEventListener('focusin', (event) => {
+      focusPaused = event.target !== button;
+      sync();
+    });
+    hero.addEventListener('focusout', (event) => {
+      if (!hero.contains(event.relatedTarget as Node | null)) {
+        focusPaused = false;
+        sync();
+      }
+    });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(hero);
+    preloadNext();
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-started')));
+    sync();
+  }
+</script>
