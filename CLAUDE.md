@@ -19,7 +19,7 @@ Astro 7.4 (static output), React 19 via @astrojs/react (installed, **not used ye
 - `src/components/property/noir/`: NOIR header/footer, hero slideshow, page header, page links, gallery + lightbox, and section parts.
 - `src/components/property/prototype/`: **orphaned** Casa Amihan components.
 - `src/data/studio/home.ts`: all homepage copy, typed. `src/data/demo/noir-residence.ts`: NOIR pages, approved fictional content and photo records. `src/data/demo/casa-amihan.ts`: orphaned.
-- `src/styles/global.css`: Tailwind `@theme` primitives (`studio-*` colours, `font-studio-*`, `text-studio-*` type scale), the `.studio-document` semantic layer, and `studio-*` component classes. It still holds the orphaned `amihan-*` tokens. Studio fonts (Newsreader, Hanken Grotesk via `@fontsource-variable`) are imported in `StudioLayout` only. `src/styles/noir.css`: NOIR styles.
+- `src/styles/global.css`: Tailwind `@theme` primitives (`studio-*` colours, `font-studio-*`, `text-studio-*` type scale), the `.studio-document` semantic layer, and `studio-*` component classes. It still holds the orphaned `amihan-*` tokens. Studio fonts (Newsreader, Hanken Grotesk via `@fontsource-variable`) are imported in `StudioLayout` only. `src/styles/noir.css`: NOIR tokens and styles; NOIR fonts (Instrument Serif, Instrument Sans) are imported in `NoirLayout`.
 - `src/assets/`: Unsplash photos, all recorded in `docs/ASSET_REGISTER.md`.
 - `docs/`: planning docs. `artifacts/`: Codex screenshot and validation evidence per batch (not part of the build).
 - `.claude/skills/new-sample-site/`: the process for building (or running a design lab for) a sample site. Use it for Tide House and Weekend Home.
@@ -27,19 +27,18 @@ Astro 7.4 (static output), React 19 via @astrojs/react (installed, **not used ye
 - `StaycationStudio-Planning.zip`: an older snapshot of 5 docs plus AGENTS.md. `docs/` supersedes it. It is gitignored.
 
 ## Design direction
-Studio homepage uses **Direction A, "refined editorial"** (adopted 2026-12-12; spec in `docs/DESIGN_SYSTEM.md`, "Studio homepage design system"): Newsreader serif + Hanken Grotesk, paper/ink/pine palette with a single brass accent, 2px radius, no pills, sentence-case labels, no fake social proof. Use the semantic `--studio-*` tokens in components, never raw hex. Plus Jakarta Sans was not adopted. There are three samples, each a standalone branded site: Condo & Apartment → NOIR Residence (`/designs/condo-apartment/`), Resort & Villa → Tide House (`/designs/resort-villa/`), Staycation House → Weekend Home (`/designs/staycation-house/`). Older planning docs call the directions Urban Modern, Coastal Luxury, and Cozy Escape. NOIR uses "Quiet Luxury Minimalism": ink and warm-white tokens (see `docs/CONDO_FOUNDATION.md`). Every demo must carry a fictional-sample disclosure.
+Studio homepage uses **Direction A, "refined editorial"** (adopted 2026-12-12; spec in `docs/DESIGN_SYSTEM.md`, "Studio homepage design system"): Newsreader serif + Hanken Grotesk, paper/ink/pine palette with a single brass accent, 2px radius, no pills, sentence-case labels, no fake social proof. Use the semantic `--studio-*` tokens in components, never raw hex. Plus Jakarta Sans was not adopted. There are three samples, each a standalone branded site: Condo & Apartment → NOIR Residence (`/designs/condo-apartment/`), Resort & Villa → Tide House (`/designs/resort-villa/`), Staycation House → Weekend Home (`/designs/staycation-house/`). Older planning docs call the directions Urban Modern, Coastal Luxury, and Cozy Escape. NOIR uses "After dark" (chosen 2026-12-14 via the NOIR lab; spec in `docs/DESIGN_SYSTEM.md`, "NOIR Residence design system"): Instrument Serif + Instrument Sans, night/charcoal/smoke surfaces, mist text, one champagne accent, `--noir-*` tokens scoped to `.noir-document`. Every demo must carry a fictional-sample disclosure.
 
 ## Current status (as of 2026-12-12)
 - The homepage is built in Direction A (split photo hero, pine developer band, numbered process, pricing panel over a photo). The hero carousel was removed. Reference screenshots: `artifacts/homepage-a/`. Pricing, the contact destination, and social URLs are deliberately empty until the owner approves them.
-- NOIR Residence is built as six pages with owner-approved fictional content (approval recorded 2026-12-12 in `docs/CONDO_CONTENT_CHECKLIST.md`). Typography is still the system font; the owner plans a NOIR lab via the `new-sample-site` skill.
-- The homepage Condo card links to NOIR ("View sample →") and its miniature matches NOIR. Resort and House cards show "Coming soon".
+- NOIR Residence is built as six pages with owner-approved fictional content (approval recorded 2026-12-12 in `docs/CONDO_CONTENT_CHECKLIST.md`). It uses the "After dark" design; reference screenshots in `artifacts/noir-c/`.
+- The homepage Condo card links to NOIR ("View sample →") and its miniature matches NOIR's dark look (it loads the Latin Instrument Serif files). Resort and House cards show "Coming soon".
 - Not started: Tide House and Weekend Home, `/designs/` index, Services/Process/About/FAQs/Contact pages, and the React configurator (`/customize/`).
 - `npm run build` passes (7 pages).
 
 ## Known issues
 - `/designs/` returns 404 (no index page yet).
 - NOIR's "Talk to Staycation Studio" CTA goes to `/#contact`, which has no real contact channel yet.
-- NOIR has small text inherited from Codex (nav about 12.5px, wordmark about 11px, eyebrows about 11px). Left for the NOIR lab.
 - The asset IDs `NOIR-PH-00x` mean different things in `CONDO_PHOTOGRAPHY_PLAN.md` (shot list) and `ASSET_REGISTER.md` (actual files).
 - Casa Amihan code (`PrototypeLayout`, `property/prototype/*`, `casa-amihan.ts`, `amihan-*` tokens) is orphaned. Per the pivot doc it is kept on purpose until the owner decides.
 - `noindex` on `StudioLayout` must be removed before launch.

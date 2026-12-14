@@ -124,7 +124,25 @@ The owner chose C. The owner did not give a reason; the rationale below is an as
 - It is the clearest contrast with the Studio's light paper-and-pine Direction A, and with the light Resort and House samples still to come, so the showroom shows real range.
 - A and B reuse families trialled (and not chosen) in the Studio lab; C's Instrument pairing is new to the project.
 
-The lab screenshots were not kept; this table is the record. Unchosen fonts were uninstalled on 2026-12-14.
+The lab screenshots were not kept; this table is the record. Unchosen fonts were uninstalled on 2026-12-14. Reference screenshots of the built site: `artifacts/noir-c/`.
+
+### NOIR tokens (as built)
+
+| Token | Value | Role |
+|---|---|---|
+| `--noir-night` | `#171816` | Page headers, footer, lightbox |
+| `--noir-charcoal` | `#1e1f1d` | Default page and section surface |
+| `--noir-smoke` | `#2a2b29` | Alternate sections (`.noir-section--warm`), fact panel, mobile menu |
+| `--noir-mist` | `#e8e4dc` | Text, outline buttons, interactive borders |
+| `--noir-muted` | `#a9a59c` | Secondary text, labels |
+| `--noir-champagne` | `#c9b48a` | The single accent: eyebrows, current nav item, primary button, focus ring |
+| `--noir-line` / `--noir-line-strong` | `#3a3b38` / `#4f504b` | Decorative hairlines only |
+
+Lowest text contrast is 5.79:1 (muted on smoke). Champagne-filled buttons carry charcoal text (8.18:1) and take a mist focus ring; everything else takes a champagne ring.
+
+Type: Instrument Serif 400 (and italic for the wordmark) for headings, fact values and the wordmark; Instrument Sans for everything else. Scale: labels 14px, nav, eyebrows and buttons 15px, body 17px, lead 18px; headings `clamp()` from about 28px (list headings) to 104px (home `h1`). Sentence case throughout; no uppercase micro-labels. Radius 2px.
+
+Rules: section surfaces alternate charcoal and smoke; night is reserved for page headers and the footer so they frame the page. Text never sits directly on a photo except the home hero at 1024px and up, where a scrim anchored to the copy column (not the viewport) keeps the worst case above AA. Below 1024px the hero photo sits above the copy.
 
 ## 1. Design principles
 

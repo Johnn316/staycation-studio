@@ -2,7 +2,7 @@
 
 Status: built as a six-page fictional sample (2026-12-12)  
 Content class: `portfolio-fictional` (fact sheet approved 2026-12-12; see `CONDO_CONTENT_CHECKLIST.md`)  
-Design direction: Quiet Luxury Minimalism  
+Design direction: "After dark" (chosen 2026-12-14; spec in `DESIGN_SYSTEM.md`, "NOIR Residence design system"). The original Quiet Luxury Minimalism direction below is superseded.  
 Implementation status: built at `/designs/condo-apartment/` (Home, The Residence, Gallery, Amenities & Rates, Location, Inquire). The notes below on routes and status are the original plan and are superseded where they conflict.
 
 ## 1. Purpose and boundaries
@@ -18,6 +18,8 @@ NOIR Residence is the working fictional identity for the Condo & Apartment sampl
 Recommended disclosure: **“Fictional sample website created by Staycation Studio — not a real or bookable property.”** Exact wording requires owner approval.
 
 ## 2. Responsive visual system
+
+> **Superseded 2026-12-14.** This section records the original system-font, warm-white direction. The live NOIR look is "After dark" (Instrument Serif + Instrument Sans, night/charcoal/smoke surfaces, mist text, champagne accent). See "NOIR Residence design system" in `DESIGN_SYSTEM.md`.
 
 ### Character
 
@@ -117,7 +119,7 @@ Every factual field should carry a source/status boundary. Missing, draft, rejec
 
 ## 6. Gate before implementation
 
-Historical: this gate was passed on 2026-12-12 (name, `portfolio-fictional` status, `/designs/condo-apartment/` route, fact sheet; `SS-PH-001` retired, not reused). Typography is still the system font, pending the owner's NOIR lab. The original list:
+Historical: this gate was passed on 2026-12-12 (name, `portfolio-fictional` status, `/designs/condo-apartment/` route, fact sheet; `SS-PH-001` retired, not reused). Typography and palette were then settled by the NOIR lab on 2026-12-14 (direction C, "After dark"). The original list:
 
 1. NOIR Residence name and `internal-draft` status.
 2. `/designs/urban-modern/` versus `/portfolio/…` route family.
