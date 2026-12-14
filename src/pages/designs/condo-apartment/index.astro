@@ -8,7 +8,6 @@ import { noirHomeLinks, noirPhotoCollections, noirResidence as content } from '.
 
 <NoirLayout page="home">
   <section class="noir-hero" aria-labelledby="noir-hero-title">
-    <NoirHeroMedia photos={noirPhotoCollections.hero} />
     <div class="noir-container noir-hero__copy">
       <p class="noir-eyebrow noir-hero-reveal noir-hero-reveal--eyebrow">{content.hero.eyebrow}</p>
       <h1 id="noir-hero-title" class="noir-hero-reveal noir-hero-reveal--heading">{content.hero.headline}</h1>
@@ -18,6 +17,7 @@ import { noirHomeLinks, noirPhotoCollections, noirResidence as content } from '.
         <a class="noir-button noir-button--outline" href={content.hero.secondaryAction.href}>{content.hero.secondaryAction.label}</a>
       </div>
     </div>
+    <NoirHeroMedia photos={noirPhotoCollections.hero} />
   </section>
 
   <section class="noir-section">

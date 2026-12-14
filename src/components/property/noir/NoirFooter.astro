@@ -14,7 +14,7 @@ const { wordmark, pages } = Astro.props;
   <div class="noir-container noir-footer__inner">
     <div>
       <a class="noir-wordmark noir-wordmark--footer" href={pages[0].path}>
-        <span class="noir-wordmark__name">{wordmark.name}</span>
+        <span class="noir-wordmark__name">{wordmark.name}</span>{' '}
         <span class="noir-wordmark__sub">{wordmark.descriptor}</span>
       </a>
       <p>{sampleSiteFrame.notice}. Not a bookable property.</p>

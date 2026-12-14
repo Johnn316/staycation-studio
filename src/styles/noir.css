@@ -187,7 +187,10 @@
 }
 
 /* Home hero: photo above copy on small screens; full-bleed with a scrim from 64rem. */
-.noir-hero { position: relative; background: var(--noir-charcoal); }
+.noir-hero { position: relative; display: flex; flex-direction: column; background: var(--noir-charcoal); }
+/* Copy comes first in the markup (heading and primary action first for keyboard and screen readers);
+   below 64rem the photo is shown above it. */
+.noir-hero__media { order: -1; }
 
 .noir-hero__copy { padding-block: 2.5rem 3.5rem; }
 
@@ -292,10 +295,9 @@
   .noir-slide-indicators { display: none; }
 }
 
-/* Sections: three dark surfaces give rhythm without leaving the palette. */
+/* Sections: charcoal and smoke alternate; night is kept for page headers and the footer. */
 .noir-section { padding-block: var(--noir-section-space); scroll-margin-top: 1rem; }
 .noir-section--warm { background: var(--noir-smoke); }
-.noir-section--dark { background: var(--noir-night); }
 .noir-section--compact { padding-block: clamp(3.75rem, 6vw, 5.75rem); }
 
 .noir-section-heading { max-width: 48rem; }
@@ -427,7 +429,7 @@
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 4rem;
+  grid-template-rows: minmax(0, 1fr) auto;
   margin: 0;
 }
 .noir-lightbox__slide[hidden] { display: none; }
@@ -456,7 +458,7 @@
   min-height: 0;
   display: grid;
   margin: 0 auto;
-  padding: 0.75rem 4rem 0;
+  padding: 0.75rem 0.5rem 0;
   place-items: start center;
   color: var(--noir-mist);
   font-size: var(--noir-text-small);
@@ -628,7 +630,9 @@
   .noir-hero { display: grid; min-height: min(88vh, 54rem); align-items: end; }
   .noir-hero__media { position: absolute; inset: 0; aspect-ratio: auto; }
   .noir-hero__media::after {
-    background: linear-gradient(90deg, rgb(30 31 29 / 94%) 0%, rgb(30 31 29 / 84%) 38%, rgb(30 31 29 / 15%) 72%, rgb(30 31 29 / 0%) 100%);
+    /* Stops are anchored to the copy column (max 32rem of text plus the container gutter),
+       not the viewport, so the text always sits on the near-solid part of the scrim. */
+    background: linear-gradient(90deg, rgb(30 31 29 / 94%) 0, rgb(30 31 29 / 88%) max(42rem, 45%), rgb(30 31 29 / 15%) max(60rem, 78%), rgb(30 31 29 / 0%) 100%);
   }
   /* Copy sits over the photo; only its own children take pointer events so the controls stay usable. */
   .noir-hero__copy { position: relative; z-index: 5; padding-block: 6rem 5rem; pointer-events: none; }
