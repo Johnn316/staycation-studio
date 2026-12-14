@@ -273,17 +273,16 @@ Chosen 2026-12-14 with NOIR's "After dark" direction (see "NOIR Residence design
 
 Lab-only typefaces installed 2026-12-12 for the NOIR lab and uninstalled 2026-12-14 after the decision: Bodoni Moda (`@fontsource-variable/bodoni-moda`), Albert Sans (`@fontsource-variable/albert-sans`) and Archivo (`@fontsource-variable/archivo`), all 5.3.1, SIL OFL 1.1.
 
-### Tide House lab typefaces (lab-only)
+### Tide House typefaces
 
-Installed 2026-12-14 with owner approval for the three-direction Tide House lab at `/lab/tide-house/`. Self-hosted, no CDN. Lab-only: after the owner picks a direction, the unchosen packages are uninstalled and this section is rewritten.
+Chosen 2026-12-14 with Tide House's "Immersive" direction (see "Tide House design system" in `docs/DESIGN_SYSTEM.md`). Self-hosted through Fontsource packages and bundled into the build; no font CDN. Used by the Tide House lab now and by `TideLayout` once the site is built.
 
-| Typeface | Package | Version | License | Lab direction |
-|---|---|---|---|---|
-| Cormorant | `@fontsource-variable/cormorant` | 5.3.1 | SIL OFL 1.1 | D. Immersive, chosen 2026-12-14 (display) |
-| Karla | `@fontsource-variable/karla` | 5.3.1 | SIL OFL 1.1 | D. Immersive, chosen 2026-12-14 (body) |
+| ID | Typeface | Package | Version | License | Used for | Status |
+|---|---|---|---|---|---|---|
+| `TIDE-FT-001` | Cormorant (Christian Thalmann) | `@fontsource-variable/cormorant` (`wght.css`, `wght-italic.css`) | 5.3.1 | SIL OFL 1.1 | Wordmark, headings, fact values | `internal-use-approved` (Tide House sample) |
+| `TIDE-FT-002` | Karla (Jonny Pinhorn) | `@fontsource-variable/karla` (`wght.css`) | 5.3.1 | SIL OFL 1.1 | Body, navigation, labels, buttons | `internal-use-approved` (Tide House sample) |
 
-Direction C (Siesta) was dropped by the owner on 2026-12-14; its fonts, Fraunces (`@fontsource-variable/fraunces` 5.3.2) and Figtree (`@fontsource-variable/figtree` 5.3.1), were uninstalled the same day. Direction D (Immersive) reuses A's fonts, so no new package was added.
-The owner chose D on 2026-12-14; A (Canopy) and B (Tide line) were deleted and Bricolage Grotesque (`@fontsource-variable/bricolage-grotesque` 5.3.2) was uninstalled the same day. Cormorant and Karla stay installed for D.
+Lab-only typefaces installed 2026-12-14 for the Tide House lab and uninstalled the same day after the decision: Bricolage Grotesque (`@fontsource-variable/bricolage-grotesque` 5.3.2), Fraunces (`@fontsource-variable/fraunces` 5.3.2) and Figtree (`@fontsource-variable/figtree` 5.3.1), all SIL OFL 1.1.
 
 ### Large homepage use of Studio preview photographs
 

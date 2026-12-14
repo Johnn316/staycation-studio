@@ -144,6 +144,55 @@ Type: Instrument Serif 400 (and italic for the wordmark) for headings, fact valu
 
 Rules: section surfaces alternate charcoal and smoke; night is reserved for page headers and the footer so they frame the page. Text never sits directly on a photo except the home hero at 1024px and up, where a scrim anchored to the copy column (not the viewport) keeps the worst case above AA. Below 1024px the hero photo sits above the copy. Inner page headers pair the copy (left, on night) with a topic photo bleeding to the right edge from 768px, and stack the photo above the copy below that; the photo for each page is set in `pageHeaders` in `noir-residence.ts`.
 
+## Tide House design system: "Immersive" (chosen 2026-12-14)
+
+Tide House is the fictional Resort & Villa sample (`/designs/resort-villa/`, not built yet): a small private pool-villa resort on an unnamed stretch of Philippine coast, for couples, families and barkada groups. Brief: lush daylight, immersive, slow and photo-led; clearly different from NOIR's night city and the Studio's paper and pine. Voice: unhurried, warm, plain. Unlike NOIR (minimal, quiet motion), Tide House is where the samples go rich on motion, while staying calm and never flashy.
+
+### Tide House design lab record (2026-12-14)
+
+Home page directions were built at `/lab/tide-house/<letter>/` with shared draft copy and the interim photo set, each with a motion layer (scroll reveals, staggered text, parallax, a horizontal drag gallery, cross-document View Transitions, one signature moment).
+
+| Direction | Typefaces | Palette | Character and signature motion |
+|---|---|---|---|
+| A. Canopy | Cormorant + Karla | Limestone `#f4f0e8`, bark `#2f2a24`, moss `#5a6440`, sand `#e2d6c0`, lagoon accent `#1d6a70` | Full-bleed photos in a slow vertical sequence, quiet text in a narrow column. Slow hero crossfade with a pause control |
+| B. Tide line | Bricolage Grotesque only | Sea glass `#e3eeea`, lagoon `#0e4a52`, sand `#f3ece0`, driftwood `#6f6352`, sun accent `#e3a637` (fills only) | Wide tracked-capital wordmark, panoramic bands, horizon rules. A pinned panorama with a scroll-linked horizon line; pages rise in like a tide |
+| C. Siesta | Fraunces (SOFT axis) + Figtree | Linen `#f7f1e6`, husk `#43372b`, frond `#3e6b57`, shell `#efd9c3`, mango accent `#d99a2b` (fills only) | Soft collage of small overlapping photos. A photo morphs into its own page (shared-element View Transition) |
+| **D. Immersive** (chosen) | Cormorant + Karla (A's) | A's palette | Full-screen photo first, all text on solid limestone cards (after the Studio homepage pricing panel). Ken Burns hero crossfade, pinned photo scenes with cards scrolling over them |
+
+Decision trail, in the owner's words where quoted:
+
+- C was dropped first: "Small, scattered collage photos don't work for a resort."
+- D was added at the owner's request, built around the homepage pricing section the owner liked: "a full-bleed photo filling the screen with a solid card over it."
+- The owner chose D. Why it won (owner's direction, summarised): the visitor's first view is the place itself, full screen, with text on solid cards rather than squeezed beside or over the photo; and its motion is slow and cinematic.
+- D reuses A's type and palette (assessment): a light serif on a paper-like card lets the photo lead, while B's tracked capitals and deep lagoon would compete with full-screen imagery.
+
+Refinements made in the lab before locking D, after two `/design-critique` rounds the owner agreed with:
+
+- Hero card carries the primary action ("Explore the villas") and a quiet "See rates" link; the slideshow control is a separate 44px icon button at the photo's bottom-right.
+- Solid sections (a slim facts band, a villas row) sit between at most two pinned scenes, so each full-screen photo feels like an arrival rather than a pattern.
+- Placeholder facts carry one small "Draft" tag, never underlines (underlines read as links).
+- Close-up photos never fill the screen; pinned scenes use wide shots only.
+- A photo appears at most twice on a page; the home gallery shows only photos not used elsewhere, and is hidden until there are at least three.
+
+Lab bugs found and fixed: a wipe reveal whose clip-path sat on the IntersectionObserver target never fired (the clip now sits on the image, and reveals fail open: on-screen content is revealed at load, a scroll sweep catches misses, and a head failsafe drops motion if the script never finishes); a scrim-backed pause control below AA over light photos; a footer wordmark made invisible by an over-broad selector.
+
+Unchosen fonts (Bricolage Grotesque, Fraunces, Figtree) were uninstalled on 2026-12-14. Lab screenshots of D are in `artifacts/lab-tide-house/` until the site is built.
+
+### Tide House tokens and rules (for the build)
+
+| Token | Value | Role |
+|---|---|---|
+| limestone | `#f4f0e8` | Page surface and every text card |
+| bark | `#2f2a24` | Text; facts band and header scrim (at 0.75) |
+| bark-muted | `#5e554a` | Secondary text, control borders |
+| moss | `#5a6440` | Small labels on limestone only (5.55:1); never on sand (4.39:1) |
+| sand | `#e2d6c0` | Labels and tags on bark (9.89:1) |
+| lagoon | `#1d6a70` | The single accent: primary buttons (limestone text 5.52:1) and focus ring |
+
+Type: Cormorant (light italic wordmark; 300 to 400 headings and values) and Karla for everything else; labels 14px, body 17px. Radius 2px. Rules: text never sits directly on a photo; it sits on a limestone card or a bark band, so contrast never depends on the image. The home header floats over the hero on a 0.75 bark band (limestone text at least 5.57:1 over any pixel). The hero fills the first screen below the sample bar.
+
+Motion: crossfades 2.6s and Ken Burns drift 10s on the hero (transform only); cards fade and rise over 1s, the hero card 1.4s after load; image reveals 1.4s; text staggers 900ms with 120ms steps; page changes are a 900ms crossfade. All motion is opt-in under `.motion-ok`, off under `prefers-reduced-motion`, and fails open.
+
 ## 1. Design principles
 
 1. **Hospitality before technology.** Property imagery and useful guest information lead; interface chrome recedes.
