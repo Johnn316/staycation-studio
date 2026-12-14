@@ -31,6 +31,7 @@
 
   /* Layout and motion */
   --noir-container: 78rem;
+  --noir-gutter: 2.5rem;         /* total side space; 4rem from 48rem, 6rem from 64rem */
   --noir-section-space: clamp(4.5rem, 9vw, 8rem);
   --noir-motion-quick: 160ms;
   --noir-motion-reveal: 320ms;
@@ -73,7 +74,7 @@
 .noir-site .sample-site-bar { border-bottom: 1px solid var(--noir-line); }
 
 .noir-container {
-  width: min(calc(100% - 2.5rem), var(--noir-container));
+  width: min(calc(100% - var(--noir-gutter)), var(--noir-container));
   margin-inline: auto;
 }
 
@@ -552,11 +553,33 @@
 .noir-credits li { padding-block: 0.2rem; }
 .noir-credits a { color: var(--noir-mist); text-decoration-line: underline; text-underline-offset: 0.2em; }
 
-/* Inner page header */
+/* Inner page header: photo above the copy on small screens; copy left, photo bleeding right from 48rem. */
 .noir-page-header {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
   border-bottom: 1px solid var(--noir-line);
   background: var(--noir-night);
-  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem);
+}
+/* 100cqw is the full header width even inside the split grid, so the copy lines up with .noir-container. */
+.noir-page-header__copy {
+  --noir-inset: calc((100cqw - min(100cqw - var(--noir-gutter), var(--noir-container))) / 2);
+  padding: clamp(2.5rem, 8vw, 6.5rem) var(--noir-inset) clamp(3rem, 6vw, 5rem);
+}
+.noir-page-header__media {
+  order: -1;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--noir-smoke);
+}
+.noir-page-header__media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: var(--noir-image-position, 50% 50%);
+  filter: brightness(0.9) saturate(0.9);
 }
 .noir-page-header h1 {
   max-width: 16ch;
@@ -600,7 +623,13 @@
 }
 
 @media (min-width: 48rem) {
-  .noir-container { width: min(calc(100% - 4rem), var(--noir-container)); }
+  .noir-document { --noir-gutter: 4rem; }
+  .noir-page-header--photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .noir-page-header--photo .noir-page-header__copy { align-self: center; padding-right: clamp(2rem, 5vw, 5rem); }
+  /* The photo fills its column without setting the row height: the copy and min-height decide it. */
+  .noir-page-header--photo .noir-page-header__media { position: relative; order: 0; aspect-ratio: auto; min-height: clamp(24rem, 36vw, 32rem); }
+  .noir-page-header--photo .noir-page-header__media img { position: absolute; inset: 0; }
+  .noir-page-header--photo h1 { font-size: clamp(2.75rem, 5vw, 4.75rem); }
   .noir-desktop-nav { display: flex; }
   .noir-mobile-menu { display: none; }
   .noir-hero__media { aspect-ratio: 16 / 9; }
@@ -625,7 +654,7 @@
 }
 
 @media (min-width: 64rem) {
-  .noir-container { width: min(calc(100% - 6rem), var(--noir-container)); }
+  .noir-document { --noir-gutter: 6rem; }
 
   .noir-hero { display: grid; min-height: min(88vh, 54rem); align-items: end; }
   .noir-hero__media { position: absolute; inset: 0; aspect-ratio: auto; }

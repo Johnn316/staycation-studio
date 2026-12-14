@@ -17,7 +17,7 @@ const bedroom = noirPhotoCollections.gallery.find((photo) => photo.id === 'NOIR-
     <div class="noir-container noir-residence__grid">
       {bedroom && (
         <figure class="noir-residence__media" style={`--noir-image-position: ${bedroom.focalPoint};`}>
-          <Image src={bedroom.src} alt={bedroom.alt} widths={[480, 720, 960, 1280]} sizes="(min-width: 768px) 50vw, 100vw" format="webp" quality={80} loading="eager" />
+          <Image src={bedroom.src} alt={bedroom.alt} widths={[480, 720, 960, 1280]} sizes="(min-width: 768px) 50vw, 100vw" format="webp" quality={80} loading="lazy" />
         </figure>
       )}
       <div>

@@ -225,31 +225,37 @@ export const noirResidence = {
     eyebrow: 'Explore NOIR',
     title: 'Everything you need to plan your stay.',
   },
+  /** Inner page headers. Each photo matches the page topic; none shows the building exterior. */
   pageHeaders: {
     property: {
       eyebrow: 'The Residence',
       title: 'One bedroom, high above the city.',
       intro: 'A 42 sqm residence with a separate bedroom, a living area that sleeps one more, and a city view.',
+      photo: livingRoomPhoto,
     },
     gallery: {
       eyebrow: 'Gallery',
       title: 'Explore the space.',
       intro: 'Living, kitchen, bedroom and bath.',
+      photo: bathroomPhoto,
     },
     'amenities-rates': {
       eyebrow: 'Amenities & Rates',
       title: 'What is included, and what it costs.',
       intro: 'In-unit comforts, building facilities, rates, house rules and booking terms in one place.',
+      photo: kitchenPhoto,
     },
     location: {
       eyebrow: 'Location & Getting There',
       title: 'In the heart of the business district.',
       intro: 'A residential tower in Metro Manila\'s central business district.',
+      photo: hallwayPhoto,
     },
     inquire: {
       eyebrow: 'Inquire',
       title: 'Planning a stay?',
       intro: 'Answers to common questions, and what to include when you get in touch.',
+      photo: bedroomDetailPhoto,
     },
   },
   residence: {

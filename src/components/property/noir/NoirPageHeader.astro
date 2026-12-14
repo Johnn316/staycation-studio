@@ -1,17 +1,35 @@
 ---
+import { Image } from 'astro:assets';
+import type { NoirPhotoAsset } from '../../../data/demo/noir-residence';
+
 interface Props {
   eyebrow: string;
   title: string;
   intro?: string;
+  photo?: NoirPhotoAsset;
 }
 
-const { eyebrow, title, intro } = Astro.props;
+const { eyebrow, title, intro, photo } = Astro.props;
 ---
 
-<header class="noir-page-header">
-  <div class="noir-container">
+<header class:list={['noir-page-header', { 'noir-page-header--photo': photo }]}>
+  <div class="noir-page-header__copy">
     <p class="noir-eyebrow">{eyebrow}</p>
     <h1>{title}</h1>
     {intro && <p class="noir-page-header__intro">{intro}</p>}
   </div>
+  {photo && (
+    <figure class="noir-page-header__media" style={`--noir-image-position: ${photo.focalPoint};`}>
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        widths={[480, 720, 960, 1280]}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  )}
 </header>

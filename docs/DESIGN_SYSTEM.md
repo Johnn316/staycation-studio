@@ -142,7 +142,7 @@ Lowest text contrast is 5.79:1 (muted on smoke). Champagne-filled buttons carry 
 
 Type: Instrument Serif 400 (and italic for the wordmark) for headings, fact values and the wordmark; Instrument Sans for everything else. Scale: labels 14px, nav, eyebrows and buttons 15px, body 17px, lead 18px; headings `clamp()` from about 28px (list headings) to 104px (home `h1`). Sentence case throughout; no uppercase micro-labels. Radius 2px.
 
-Rules: section surfaces alternate charcoal and smoke; night is reserved for page headers and the footer so they frame the page. Text never sits directly on a photo except the home hero at 1024px and up, where a scrim anchored to the copy column (not the viewport) keeps the worst case above AA. Below 1024px the hero photo sits above the copy.
+Rules: section surfaces alternate charcoal and smoke; night is reserved for page headers and the footer so they frame the page. Text never sits directly on a photo except the home hero at 1024px and up, where a scrim anchored to the copy column (not the viewport) keeps the worst case above AA. Below 1024px the hero photo sits above the copy. Inner page headers pair the copy (left, on night) with a topic photo bleeding to the right edge from 768px, and stack the photo above the copy below that; the photo for each page is set in `pageHeaders` in `noir-residence.ts`.
 
 ## 1. Design principles
 
