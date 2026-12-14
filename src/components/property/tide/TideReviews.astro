@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import type { TidePhotoAsset } from '../../../data/demo/tide-house';
+import type { SampleReviewSet } from '../../../data/demo/sample-site';
+
+interface Props {
+  id: string;
+  reviews: SampleReviewSet;
+  photo: TidePhotoAsset;
+  /** "full" on Home, "compact" inside an inner page. */
+  size?: 'full' | 'compact';
+}
+
+/* Testimonials: a bark card over a full-bleed photo, centred serif quote, slow crossfade.
+   Behaviour comes from the shared review carousel (pause, arrows, dots, keyboard). */
+const { id, reviews, photo, size = 'full' } = Astro.props;
+const count = reviews.items.length;
+---
+
+<section
+  class:list={['tide-reviews', `tide-reviews--${size}`]}
+  aria-roledescription="carousel"
+  aria-labelledby={`${id}-title`}
+  data-review-carousel
+  data-interval="9000"
+>
+  <div class="tide-reviews__media tide-px-frame">
+    <div class="tide-px">
+      <Image src={photo.src} alt="" widths={[640, 960, 1280, 1920, 2400]} sizes="100vw" format="webp" quality={74} loading="lazy" style={`object-position:${photo.focalPoint}`} />
+    </div>
+  </div>
+
+  <div class="tide-reviews__card tide-on-dark" data-reveal="card">
+    <h2 id={`${id}-title`} class="tide-sr-only">{reviews.heading}</h2>
+    <p class="tide-tag tide-tag--on-dark">{reviews.label}</p>
+
+    <div class="tide-reviews__viewport" data-review-viewport>
+      {reviews.items.map((review, index) => (
+        <figure
+          class:list={['tide-review', `tide-review--${review.kind}`, { 'is-active': index === 0 }]}
+          data-review-slide
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${index + 1} of ${count}`}
+        >
+          {review.rating !== undefined && (
+            <p class="tide-review__stars">
+              {Array.from({ length: 5 }, (_, star) => (
+                <svg class:list={{ 'is-on': star < (review.rating ?? 0) }} viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z" /></svg>
+              ))}
+              <span class="tide-sr-only">Example star rating: {review.rating} out of 5</span>
+            </p>
+          )}
+          <blockquote><p>{review.quote}</p></blockquote>
+          <figcaption>{review.source}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="tide-reviews__controls" data-review-controls hidden>
+      <button type="button" class="tide-reviews__toggle" data-review-toggle aria-label="Pause reviews" hidden>
+        <svg class="tide-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+        <svg class="tide-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+      </button>
+      <div class="tide-reviews__nav">
+        <button type="button" class="tide-reviews__arrow" data-review-prev aria-label="Previous review">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <div class="tide-reviews__dots">
+          {reviews.items.map((_, index) => (
+            <button type="button" class="tide-reviews__dot" data-review-dot data-index={index} aria-label={`Show review ${index + 1} of ${count}`} aria-current={index === 0 ? 'true' : 'false'}></button>
+          ))}
+        </div>
+        <button type="button" class="tide-reviews__arrow" data-review-next aria-label="Next review">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initReviewCarousels } from '../sample-site/review-carousel';
+  initReviewCarousels();
+</script>

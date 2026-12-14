@@ -64,7 +64,8 @@ Interpretation notes:
 | Villa and resort amenities | `approved-fictional` |
 | House rules | `approved-fictional` |
 | Accessibility details | `excluded` |
-| Reviews, ratings, awards, occupancy or availability | `excluded` |
+| Real reviews, ratings, awards, occupancy or availability | `excluded` |
+| Testimonials layout sample (owner decision 2026-12-15): three labelled template slides in `tideReviews`, credited "— Guest name · Google review" / "Facebook review", under "Review layout · sample"; no realistic quotes or reviewer names | `approved-fictional` |
 
 ## 3. Location and contact
 

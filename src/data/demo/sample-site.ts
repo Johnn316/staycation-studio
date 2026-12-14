@@ -23,3 +23,25 @@ export const sampleSiteFrame = {
   showroomLabel: 'Back to showroom',
   showroomHref: '/#designs',
 } as const;
+
+/**
+ * Testimonials. Fictional samples show labelled TEMPLATE reviews only: no realistic quotes, no
+ * invented reviewer names, a visible "sample" label. A client site replaces them with real reviews
+ * the guest has permitted, credited by first name and source only (e.g. "Ana · Google review").
+ */
+export interface SampleReview {
+  /** Layout variant this slide demonstrates. */
+  kind: 'short' | 'long' | 'rated';
+  quote: string;
+  /** Credit line, e.g. "— Guest name · Google review". */
+  source: string;
+  /** Stars out of 5, shown only on the "rated" variant. */
+  rating?: number;
+}
+
+export interface SampleReviewSet {
+  heading: string;
+  /** Visible label marking the section as a layout sample. */
+  label: string;
+  items: readonly SampleReview[];
+}

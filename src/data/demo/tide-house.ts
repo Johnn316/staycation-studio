@@ -6,7 +6,7 @@ import thatchedVillasImage from '../../assets/demo/tide-house/tide-thatched-vill
 import outdoorShowerImage from '../../assets/demo/tide-house/tide-outdoor-shower.webp';
 import bedroomImage from '../../assets/demo/tide-house/tide-bedroom.webp';
 import linenImage from '../../assets/demo/tide-house/tide-linen.webp';
-import type { SampleSitePage, SampleSitePageId } from './sample-site';
+import type { SampleReviewSet, SampleSitePage, SampleSitePageId } from './sample-site';
 
 /**
  * Tide House: fictional private pool-villa resort sample (Resort & Villa card).
@@ -200,6 +200,7 @@ export const tidePhotoSlots = {
     inquire: 'pool-loungers',
   },
   location: 'thatched-villas',
+  reviews: { home: 'thatched-villas', property: 'garden-path' },
 } as const satisfies {
   heroSlides: readonly TidePhotoSlug[];
   scenes: Record<'rooms' | 'guests', TidePhotoSlug>;
@@ -208,7 +209,35 @@ export const tidePhotoSlots = {
   homeFilmstrip: readonly TidePhotoSlug[];
   pageHeaders: Record<Exclude<SampleSitePageId, 'home'>, TidePhotoSlug>;
   location: TidePhotoSlug;
+  reviews: Record<'home' | 'property', TidePhotoSlug>;
 };
+
+/* ---------------------------------------------------------------- reviews */
+
+/** Labelled template reviews (see SampleReview): this sample has no real guests. */
+export const tideReviews = {
+  heading: 'Guest reviews',
+  label: 'Review layout · sample',
+  items: [
+    {
+      kind: 'short',
+      quote: 'Your guests’ best review appears here, pulled from Google or Facebook with their permission.',
+      source: '— Guest name · Google review',
+    },
+    {
+      kind: 'long',
+      quote:
+        'A longer review fits here too. Two or three sentences work best: what the guest loved about their villa, who they came with, and why they would book again. It appears word for word, with their permission.',
+      source: '— Guest name · Facebook review',
+    },
+    {
+      kind: 'rated',
+      quote: 'A review with its star rating, shown exactly as the guest left it.',
+      source: '— Guest name · Google review',
+      rating: 5,
+    },
+  ],
+} as const satisfies SampleReviewSet;
 
 /* ---------------------------------------------------------------- content */
 

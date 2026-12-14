@@ -4,9 +4,10 @@ import TideCta from '../../../components/property/tide/TideCta.astro';
 import TideFilmstrip from '../../../components/property/tide/TideFilmstrip.astro';
 import TideHero from '../../../components/property/tide/TideHero.astro';
 import TidePageLinks from '../../../components/property/tide/TidePageLinks.astro';
+import TideReviews from '../../../components/property/tide/TideReviews.astro';
 import TideScene from '../../../components/property/tide/TideScene.astro';
 import TideLayout from '../../../layouts/TideLayout.astro';
-import { getTidePage, getTidePhoto, tideHouse as content, tidePhotoSlots as slots, tideVillas } from '../../../data/demo/tide-house';
+import { getTidePage, getTidePhoto, tideHouse as content, tidePhotoSlots as slots, tideReviews, tideVillas } from '../../../data/demo/tide-house';
 
 const heroPhotos = slots.heroSlides.map(getTidePhoto);
 const villas = tideVillas.map((villa) => ({ ...villa, photo: getTidePhoto(slots.villas[villa.id]) }));
@@ -84,6 +85,8 @@ const filmstrip = slots.homeFilmstrip.map(getTidePhoto);
   {filmstrip.length >= 3 && (
     <TideFilmstrip heading={content.homeFilmstrip.heading} hint={content.homeFilmstrip.hint} photos={filmstrip} href={getTidePage('gallery').path} />
   )}
+
+  <TideReviews id="home-reviews" reviews={tideReviews} photo={getTidePhoto(slots.reviews.home)} />
 
   <TidePageLinks currentPage="home" />
 

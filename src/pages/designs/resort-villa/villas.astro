@@ -2,8 +2,9 @@
 import { Image } from 'astro:assets';
 import TidePageHeader from '../../../components/property/tide/TidePageHeader.astro';
 import TidePageLinks from '../../../components/property/tide/TidePageLinks.astro';
+import TideReviews from '../../../components/property/tide/TideReviews.astro';
 import TideLayout from '../../../layouts/TideLayout.astro';
-import { getTidePhoto, tideHouse as content, tidePhotoSlots as slots, tideVillas } from '../../../data/demo/tide-house';
+import { getTidePhoto, tideHouse as content, tidePhotoSlots as slots, tideReviews, tideVillas } from '../../../data/demo/tide-house';
 
 const header = content.pageHeaders.property;
 const villas = tideVillas.map((villa) => ({ ...villa, photo: getTidePhoto(slots.villas[villa.id]) }));
@@ -37,6 +38,8 @@ const villas = tideVillas.map((villa) => ({ ...villa, photo: getTidePhoto(slots.
       ))}
     </ul>
   </section>
+
+  <TideReviews id="villa-reviews" reviews={tideReviews} photo={getTidePhoto(slots.reviews.property)} size="compact" />
 
   <section class="tide-section tide-band tide-on-dark" aria-labelledby="included-title">
     <div class="tide-container tide-included">
