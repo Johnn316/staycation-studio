@@ -146,7 +146,7 @@ Rules: section surfaces alternate charcoal and smoke; night is reserved for page
 
 ## Tide House design system: "Immersive" (chosen 2026-12-14)
 
-Tide House is the fictional Resort & Villa sample (`/designs/resort-villa/`, not built yet): a small private pool-villa resort on an unnamed stretch of Philippine coast, for couples, families and barkada groups. Brief: lush daylight, immersive, slow and photo-led; clearly different from NOIR's night city and the Studio's paper and pine. Voice: unhurried, warm, plain. Unlike NOIR (minimal, quiet motion), Tide House is where the samples go rich on motion, while staying calm and never flashy.
+Tide House is the fictional Resort & Villa sample (`/designs/resort-villa/`, six pages, built 2026-12-14): a small private pool-villa resort on an unnamed stretch of Philippine coast, for couples, families and barkada groups. Brief: lush daylight, immersive, slow and photo-led; clearly different from NOIR's night city and the Studio's paper and pine. Voice: unhurried, warm, plain. Unlike NOIR (minimal, quiet motion), Tide House is where the samples go rich on motion, while staying calm and never flashy.
 
 ### Tide House design lab record (2026-12-14)
 
@@ -176,9 +176,9 @@ Refinements made in the lab before locking D, after two `/design-critique` round
 
 Lab bugs found and fixed: a wipe reveal whose clip-path sat on the IntersectionObserver target never fired (the clip now sits on the image, and reveals fail open: on-screen content is revealed at load, a scroll sweep catches misses, and a head failsafe drops motion if the script never finishes); a scrim-backed pause control below AA over light photos; a footer wordmark made invisible by an over-broad selector.
 
-Unchosen fonts (Bricolage Grotesque, Fraunces, Figtree) were uninstalled on 2026-12-14. Lab screenshots of D are in `artifacts/lab-tide-house/` until the site is built.
+Unchosen fonts (Bricolage Grotesque, Fraunces, Figtree) were uninstalled on 2026-12-14. The lab pages and lab screenshots were deleted once the real site replaced them; reference screenshots of the built site are in `artifacts/tide-house/`.
 
-### Tide House tokens and rules (for the build)
+### Tide House tokens and rules
 
 | Token | Value | Role |
 |---|---|---|
@@ -192,6 +192,14 @@ Unchosen fonts (Bricolage Grotesque, Fraunces, Figtree) were uninstalled on 2026
 Type: Cormorant (light italic wordmark; 300 to 400 headings and values) and Karla for everything else; labels 14px, body 17px. Radius 2px. Rules: text never sits directly on a photo; it sits on a limestone card or a bark band, so contrast never depends on the image. The home header floats over the hero on a 0.75 bark band (limestone text at least 5.57:1 over any pixel). The hero fills the first screen below the sample bar.
 
 Motion: crossfades 2.6s and Ken Burns drift 10s on the hero (transform only); cards fade and rise over 1s, the hero card 1.4s after load; image reveals 1.4s; text staggers 900ms with 120ms steps; page changes are a 900ms crossfade. All motion is opt-in under `.motion-ok`, off under `prefers-reduced-motion`, and fails open.
+
+Motion exception (owner's brief, 2026-12-14): the sample-site rule of "one considered moment at most, reveals of 320 ms or less" does not apply to Tide House. Its rich, slow motion is the point of this sample. The release-1 limits in section 1 (no parallax, scroll scrubbing, auto-rotation or staggered reveals) still apply to the Studio and other samples. What still holds here: transform and opacity only, the hero slideshow has a pause control and stops on focus, off-screen and hidden tabs, and reduced motion shows the final state at once.
+
+Build (2026-12-14): `src/styles/tide.css` (tokens scoped to `html.tide-document`), `src/layouts/TideLayout.astro`, components in `src/components/property/tide/`, content and photo slots in `src/data/demo/tide-house.ts`. Page structure:
+- Every page opens with a full-bleed photo under the floating header: the hero slideshow on Home, a photo page header with the page's single `h1` on a card elsewhere.
+- Home: hero, facts band, pinned "rooms" scene, villa cards, pinned "who it is for" scene, filmstrip (renders only with 3+ unused photos), "Plan your stay" page links, closing Studio CTA.
+- Inner pages end with "Continue planning" (the same page-links block without the current page); Inquire ends with the Studio CTA.
+- Photos are assigned in `tidePhotoSlots`; swapping in a single-shoot set is a data-only change.
 
 ## 1. Design principles
 

@@ -249,7 +249,9 @@ The set is illustrative stock for a fictional sample, shot at several real resor
 | `TIDE-PH-008` | tide-08 | Bedroom with glass doors to greenery | [Unsplash fBdlytm6Hp8](https://unsplash.com/photos/fBdlytm6Hp8); Unsplash License | Marvin Meyer (`@marvelous`) | `src/assets/demo/tide-house/tide-bedroom.webp` (2400x1600) | `internal-use-approved` (a TV is in frame; avoid crops that feature it) |
 | `TIDE-PH-009` | tide-09 | Unmade bed, white linen | [Unsplash FOd_Ay1hJYQ](https://unsplash.com/photos/FOd_Ay1hJYQ); Unsplash License | Polina Kuzovkova (`@p_kuzovkova`) | `src/assets/demo/tide-house/tide-linen.webp` (1600x2400) | `internal-use-approved` |
 
-None of the imported photos shows a person. Credits with source links will appear on the Tide House Gallery page, as on NOIR.
+None of the imported photos shows a person. All seven photos appear on the Tide House Gallery page, which lists credits with source links, as on NOIR.
+
+Where each photo is used is set in `tidePhotoSlots` in `src/data/demo/tide-house.ts` (2026-12-14): hero slides pool-cabana, garden-path, bedroom; scenes bedroom (rooms) and garden-path (guests); villa photos pool-loungers (Pool Villa), thatched-villas (Garden Villa), linen (Family Villa); closing CTA pool-cabana; page headers bedroom (The Villas), thatched-villas (Gallery), pool-cabana (Amenities & Rates), garden-path (Location), pool-loungers (Inquire); Location scene thatched-villas. The villa photos are stand-ins from different properties until a single-shoot set replaces them.
 
 ### Studio homepage typefaces
 
@@ -275,7 +277,7 @@ Lab-only typefaces installed 2026-12-12 for the NOIR lab and uninstalled 2026-12
 
 ### Tide House typefaces
 
-Chosen 2026-12-14 with Tide House's "Immersive" direction (see "Tide House design system" in `docs/DESIGN_SYSTEM.md`). Self-hosted through Fontsource packages and bundled into the build; no font CDN. Used by the Tide House lab now and by `TideLayout` once the site is built.
+Chosen 2026-12-14 with Tide House's "Immersive" direction (see "Tide House design system" in `docs/DESIGN_SYSTEM.md`). Self-hosted through Fontsource packages and bundled into the build; no font CDN. Used by `TideLayout` (all six Tide House pages) and the homepage Resort & Villa miniature (`ResortPreview.astro`).
 
 | ID | Typeface | Package | Version | License | Used for | Status |
 |---|---|---|---|---|---|---|
