@@ -1,5 +1,8 @@
 ---
-// Miniature of the NOIR Residence home page (/designs/condo-apartment/), drawn with NOIR's own palette.
+// Miniature of the NOIR Residence home page (/designs/condo-apartment/), drawn with NOIR's
+// "After dark" palette. Loads only the Latin Instrument Serif files for the wordmark and headline.
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import { Image } from 'astro:assets';
 import bedroomImage from '../../../assets/demo/noir/noir-bedroom.jpg';
 import type { StudioDesignPreview } from '../../../data/studio/home';
@@ -11,29 +14,30 @@ interface Props {
 }
 
 const { design, density, priority } = Astro.props;
+const [brandName, ...brandRest] = design.preview.brand.split(' ');
 const photoSizes = density === 'hero'
   ? '(max-width: 1023px) 50vw, 22vw'
-  : '(max-width: 767px) 45vw, (max-width: 1279px) 24vw, 15vw';
+  : '(max-width: 767px) 80vw, (max-width: 1279px) 30vw, 22vw';
 ---
 
 <div class="noir-mini" data-density={density} aria-hidden="true">
   <div class="noir-mini__bar">Fictional sample · <u>Back to showroom</u></div>
   <header class="noir-mini__header">
-    <span class="noir-mini__mark">N<i>°</i>R</span>
-    <strong>{design.preview.brand}</strong>
+    <span class="noir-mini__mark">{brandName}</span>
+    <span class="noir-mini__sub">{brandRest.join(' ')}</span>
     <nav>{design.preview.nav.map((item) => <span>{item}</span>)}</nav>
   </header>
   <section class="noir-mini__hero">
+    <div class="noir-mini__photo">
+      <Image src={bedroomImage} alt="" widths={[320, 480, 720]} sizes={photoSizes} format="webp" quality={76} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+    </div>
     <div class="noir-mini__copy">
       <p class="noir-mini__eyebrow">{design.preview.eyebrow}</p>
       <p class="noir-mini__headline">{design.preview.headline}</p>
       <div class="noir-mini__actions">
-        <span class="noir-mini__button noir-mini__button--light">{design.preview.action}</span>
+        <span class="noir-mini__button noir-mini__button--accent">{design.preview.action}</span>
         <span class="noir-mini__button">See rates</span>
       </div>
-    </div>
-    <div class="noir-mini__photo">
-      <Image src={bedroomImage} alt="" widths={[240, 480, 720]} sizes={photoSizes} format="webp" quality={76} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
     </div>
   </section>
   <dl class="noir-mini__facts">
@@ -43,24 +47,27 @@ const photoSizes = density === 'hero'
 
 <style>
   .noir-mini {
-    --mini-ink: #1b1d1c;
     --mini-bar: #121212;
-    --mini-warm: #f4f1ea;
-    --mini-stone: #d8d0c4;
-    --mini-on-dark: #f8f5ef;
-    --mini-muted: #5b5e5a;
+    --mini-charcoal: #1e1f1d;
+    --mini-smoke: #2a2b29;
+    --mini-line: #3a3b38;
+    --mini-mist: #e8e4dc;
+    --mini-muted: #a9a59c;
+    --mini-champagne: #c9b48a;
+    --mini-serif: "Instrument Serif", "Times New Roman", serif;
     container-type: inline-size;
     display: grid;
     height: 100%;
     min-width: 0;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     overflow: hidden;
-    background: var(--mini-ink);
-    color: var(--mini-on-dark);
+    background: var(--mini-charcoal);
+    color: var(--mini-mist);
     font-family: "Segoe UI Variable Text", "Segoe UI", Helvetica, Arial, system-ui, sans-serif;
   }
 
   .noir-mini__bar {
+    border-bottom: 1px solid var(--mini-line);
     background: var(--mini-bar);
     padding: 0.8cqw;
     font-size: clamp(0.3rem, 1.5cqw, 0.5rem);
@@ -69,31 +76,22 @@ const photoSizes = density === 'hero'
 
   .noir-mini__header {
     display: flex;
-    align-items: center;
-    gap: 1.6cqw;
+    align-items: baseline;
+    gap: 1.4cqw;
+    border-bottom: 1px solid var(--mini-line);
     padding: 2.2cqw 4cqw;
   }
 
   .noir-mini__mark {
-    display: grid;
-    grid-auto-flow: column;
-    width: 5cqw;
-    height: 5cqw;
-    place-content: center;
-    border: 1px solid rgb(248 245 239 / 45%);
-    font-size: clamp(0.25rem, 1.3cqw, 0.45rem);
-    font-weight: 600;
+    font-family: var(--mini-serif);
+    font-size: clamp(0.6rem, 4.2cqw, 1.4rem);
+    font-style: italic;
+    line-height: 1;
   }
 
-  .noir-mini__mark i {
-    color: var(--mini-stone);
-    font-style: normal;
-  }
-
-  .noir-mini__header strong {
-    font-size: clamp(0.35rem, 2cqw, 0.7rem);
-    font-weight: 600;
-    letter-spacing: 0.04em;
+  .noir-mini__sub {
+    color: var(--mini-muted);
+    font-size: clamp(0.28rem, 1.5cqw, 0.5rem);
   }
 
   .noir-mini__header nav {
@@ -101,37 +99,60 @@ const photoSizes = density === 'hero'
     gap: 2.5cqw;
     margin-left: auto;
     font-size: clamp(0.3rem, 1.5cqw, 0.5rem);
-    font-weight: 600;
   }
 
+  .noir-mini__header nav span:first-child {
+    color: var(--mini-champagne);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+
+  /* Full-bleed photo with a left scrim, copy laid over it: the real NOIR hero at 1024px+. */
   .noir-mini__hero {
+    position: relative;
     display: grid;
     min-height: 0;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 3cqw;
-    padding-left: 4cqw;
+    align-items: end;
+  }
+
+  .noir-mini__photo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .noir-mini__photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(30 31 29 / 94%) 0%, rgb(30 31 29 / 82%) 40%, rgb(30 31 29 / 10%) 78%);
+    content: '';
+  }
+
+  .noir-mini__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    filter: brightness(0.86) saturate(0.9);
   }
 
   .noir-mini__copy {
-    align-self: center;
-    min-width: 0;
+    position: relative;
+    max-width: 62%;
+    padding: 5cqw 4cqw 5cqw;
   }
 
   .noir-mini__eyebrow {
-    margin: 0 0 1.6cqw;
-    color: var(--mini-stone);
-    font-size: clamp(0.25rem, 1.3cqw, 0.45rem);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    margin: 0 0 1.4cqw;
+    color: var(--mini-champagne);
+    font-size: clamp(0.28rem, 1.5cqw, 0.5rem);
   }
 
   .noir-mini__headline {
     margin: 0;
-    font-size: clamp(0.7rem, 5.2cqw, 2rem);
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
+    font-family: var(--mini-serif);
+    font-size: clamp(0.8rem, 6.4cqw, 2.4rem);
+    line-height: 0.98;
   }
 
   .noir-mini__actions {
@@ -142,43 +163,29 @@ const photoSizes = density === 'hero'
   }
 
   .noir-mini__button {
-    border: 1px solid #777973;
+    border: 1px solid var(--mini-mist);
+    border-radius: 1px;
     padding: 1cqw 1.8cqw;
-    font-size: clamp(0.25rem, 1.3cqw, 0.45rem);
-    font-weight: 650;
+    font-size: clamp(0.25rem, 1.4cqw, 0.48rem);
+    font-weight: 600;
   }
 
-  .noir-mini__button--light {
-    border-color: var(--mini-warm);
-    background: var(--mini-warm);
-    color: var(--mini-ink);
-  }
-
-  .noir-mini__photo {
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .noir-mini__photo :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 66%;
-    filter: brightness(0.78) contrast(1.03) saturate(0.82);
+  .noir-mini__button--accent {
+    border-color: var(--mini-champagne);
+    background: var(--mini-champagne);
+    color: var(--mini-charcoal);
   }
 
   .noir-mini__facts {
     display: flex;
     margin: 0;
-    background: var(--mini-warm);
-    color: var(--mini-ink);
+    border-top: 1px solid var(--mini-line);
+    background: var(--mini-smoke);
   }
 
   .noir-mini__facts div {
     flex: 1;
-    border-right: 1px solid var(--mini-stone);
+    border-right: 1px solid var(--mini-line);
     padding: 2cqw 4cqw;
   }
 
@@ -188,8 +195,8 @@ const photoSizes = density === 'hero'
 
   .noir-mini__facts dd {
     margin: 0;
-    font-size: clamp(0.3rem, 1.6cqw, 0.55rem);
-    font-weight: 600;
+    font-family: var(--mini-serif);
+    font-size: clamp(0.35rem, 2.2cqw, 0.75rem);
   }
 
   [data-density='card'] .noir-mini__header nav span:not(:first-child) {

@@ -111,7 +111,7 @@ export const studioHome = {
       fit: 'Best suited to condo units, serviced apartments, and urban rentals.',
       variant: 'structured',
       preview: {
-        brand: 'NOIR Residence',
+        brand: 'Noir Residence',
         nav: ['The Residence', 'Gallery', 'Inquire'],
         eyebrow: 'One-bedroom city residence',
         headline: 'A quiet residence above the city.',
