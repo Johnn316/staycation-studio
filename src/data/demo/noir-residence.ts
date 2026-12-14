@@ -424,7 +424,7 @@ export const noirReviews = {
       kind: 'rated',
       quote: 'A review with its star rating, shown exactly as the guest left it.',
       source: '— Guest name · Google review',
-      rating: 5,
+      ratingNote: 'Star rating from the source review',
     },
   ],
 } as const satisfies SampleReviewSet;

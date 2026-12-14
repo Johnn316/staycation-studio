@@ -65,7 +65,7 @@ Interpretation notes:
 | House rules | `approved-fictional` |
 | Accessibility details | `excluded` |
 | Real reviews, ratings, awards, occupancy or availability | `excluded` |
-| Testimonials layout sample (owner decision 2026-12-15): three labelled template slides in `tideReviews`, credited "— Guest name · Google review" / "Facebook review", under "Review layout · sample"; no realistic quotes or reviewer names | `approved-fictional` |
+| Testimonials layout sample (owner decision 2026-12-15): three labelled template slides in `tideReviews`, credited "— Guest name · Google review" / "Facebook review", under "Review layout · sample"; no realistic quotes or reviewer names. Home shows it on a plain bark band (no photo); The Villas shows it as a card over the garden-path photo. The star slide shows five outline (empty) stars with the visible text "Star rating from the source review" (also what screen readers hear); there is no filled star row and no numeric rating anywhere (changed 2026-12-15). This resolves the tension with AGENTS.md ("Never fabricate … star ratings"): the sample shows where a rating would go, but asserts no rating. | `approved-fictional` |
 
 ## 3. Location and contact
 

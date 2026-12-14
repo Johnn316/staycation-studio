@@ -709,7 +709,8 @@
 }
 .noir-review--long blockquote p { max-width: 36ch; font-size: clamp(1.5rem, 3.2vw, 2.5rem); line-height: 1.2; }
 .noir-review figcaption { color: var(--noir-champagne); font-size: var(--noir-text-small); }
-.noir-review__stars { margin: 0; color: var(--noir-champagne); font-size: 1.125rem; letter-spacing: 0.2em; }
+.noir-review__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0; color: var(--noir-muted); font-size: var(--noir-text-label); }
+.noir-review__stars { color: var(--noir-champagne); font-size: 1.125rem; letter-spacing: 0.2em; }
 .noir-reviews__controls {
   display: flex;
   flex-wrap: wrap;

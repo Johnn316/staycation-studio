@@ -35,8 +35,11 @@ export interface SampleReview {
   quote: string;
   /** Credit line, e.g. "— Guest name · Google review". */
   source: string;
-  /** Stars out of 5, shown only on the "rated" variant. */
-  rating?: number;
+  /**
+   * "rated" variant only: caption beside an empty (outline) star row. Samples never show a filled
+   * or numeric rating; a client site shows the guest's real rating from the source review.
+   */
+  ratingNote?: string;
 }
 
 export interface SampleReviewSet {

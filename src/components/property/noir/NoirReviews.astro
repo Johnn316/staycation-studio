@@ -31,10 +31,10 @@ const count = reviews.items.length;
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${count}`}
         >
-          {review.rating !== undefined && (
-            <p class="noir-review__stars">
-              <span aria-hidden="true">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
-              <span class="sr-only">Example star rating: {review.rating} out of 5</span>
+          {review.ratingNote && (
+            <p class="noir-review__rating">
+              <span class="noir-review__stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span>{review.ratingNote}</span>
             </p>
           )}
           <blockquote><p>{review.quote}</p></blockquote>

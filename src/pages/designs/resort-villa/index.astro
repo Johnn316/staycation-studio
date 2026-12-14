@@ -86,7 +86,7 @@ const filmstrip = slots.homeFilmstrip.map(getTidePhoto);
     <TideFilmstrip heading={content.homeFilmstrip.heading} hint={content.homeFilmstrip.hint} photos={filmstrip} href={getTidePage('gallery').path} />
   )}
 
-  <TideReviews id="home-reviews" reviews={tideReviews} photo={getTidePhoto(slots.reviews.home)} />
+  <TideReviews id="home-reviews" reviews={tideReviews} />
 
   <TidePageLinks currentPage="home" />
 

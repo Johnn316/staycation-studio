@@ -39,7 +39,7 @@ const villas = tideVillas.map((villa) => ({ ...villa, photo: getTidePhoto(slots.
     </ul>
   </section>
 
-  <TideReviews id="villa-reviews" reviews={tideReviews} photo={getTidePhoto(slots.reviews.property)} size="compact" />
+  <TideReviews id="villa-reviews" reviews={tideReviews} variant="photo" photo={getTidePhoto(slots.reviews.property)} />
 
   <section class="tide-section tide-band tide-on-dark" aria-labelledby="included-title">
     <div class="tide-container tide-included">

@@ -128,7 +128,7 @@ Current status (2026-12-12): `approved-fictional` for the generic CBD wording an
 
 ## 8. Reviews
 
-NOIR Residence: real reviews `excluded`. Owner decision 2026-12-15: the Home page shows a testimonials **layout sample** (`noirReviews` in `src/data/demo/noir-residence.ts`) so prospective clients can see how reviews would look. It holds three template slides (short quote, longer quote, quote with a star rating) whose text describes the slot itself, credited "— Guest name · Google review" / "Facebook review", under a visible "Review layout · sample" label. No realistic quote, no invented reviewer name, no aggregate score, no platform logo. The template star row is announced as "Example star rating".
+NOIR Residence: real reviews `excluded`. Owner decision 2026-12-15: the Home page shows a testimonials **layout sample** (`noirReviews` in `src/data/demo/noir-residence.ts`) so prospective clients can see how reviews would look. It holds three template slides (short quote, longer quote, quote with a star rating) whose text describes the slot itself, credited "— Guest name · Google review" / "Facebook review", under a visible "Review layout · sample" label. No realistic quote, no invented reviewer name, no aggregate score, no platform logo. The star slide shows five outline (empty) stars with the visible text "Star rating from the source review" (also what screen readers hear); there is no filled star row and no numeric rating anywhere (changed 2026-12-15). This resolves the tension with AGENTS.md ("Never fabricate … star ratings"): the sample shows where a rating would go, but asserts no rating.
 
 For a future real client, every review requires:
 

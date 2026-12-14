@@ -200,7 +200,7 @@ export const tidePhotoSlots = {
     inquire: 'pool-loungers',
   },
   location: 'thatched-villas',
-  reviews: { home: 'thatched-villas', property: 'garden-path' },
+  reviews: { property: 'garden-path' },
 } as const satisfies {
   heroSlides: readonly TidePhotoSlug[];
   scenes: Record<'rooms' | 'guests', TidePhotoSlug>;
@@ -209,7 +209,7 @@ export const tidePhotoSlots = {
   homeFilmstrip: readonly TidePhotoSlug[];
   pageHeaders: Record<Exclude<SampleSitePageId, 'home'>, TidePhotoSlug>;
   location: TidePhotoSlug;
-  reviews: Record<'home' | 'property', TidePhotoSlug>;
+  reviews: Record<'property', TidePhotoSlug>;
 };
 
 /* ---------------------------------------------------------------- reviews */
@@ -234,7 +234,7 @@ export const tideReviews = {
       kind: 'rated',
       quote: 'A review with its star rating, shown exactly as the guest left it.',
       source: '— Guest name · Google review',
-      rating: 5,
+      ratingNote: 'Star rating from the source review',
     },
   ],
 } as const satisfies SampleReviewSet;
