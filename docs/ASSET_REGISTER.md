@@ -233,6 +233,17 @@ Adopted 2026-12-12 with homepage Direction A (see `docs/DESIGN_SYSTEM.md`). Self
 
 The SIL OFL 1.1 permits bundling and self-hosting in a commercial site; no attribution is required on the page. The license text ships inside each npm package.
 
+### NOIR Residence typefaces
+
+Chosen 2026-12-14 with NOIR's "After dark" direction (see "NOIR Residence design system" in `docs/DESIGN_SYSTEM.md`). Self-hosted through Fontsource packages and bundled into the build; no font CDN. Imported only in `NoirLayout`; the Studio pages do not load them.
+
+| ID | Typeface | Package | Version | License | Used for | Status |
+|---|---|---|---|---|---|---|
+| `NOIR-FT-001` | Instrument Serif (Instrument) | `@fontsource/instrument-serif` (400, 400 italic) | 5.3.1 | SIL OFL 1.1 | NOIR wordmark, headings, fact values | `internal-use-approved` (NOIR sample) |
+| `NOIR-FT-002` | Instrument Sans (Instrument) | `@fontsource-variable/instrument-sans` | 5.3.1 | SIL OFL 1.1 | NOIR body, navigation, labels, buttons | `internal-use-approved` (NOIR sample) |
+
+Lab-only typefaces installed 2026-12-12 for the NOIR lab and uninstalled 2026-12-14 after the decision: Bodoni Moda (`@fontsource-variable/bodoni-moda`), Albert Sans (`@fontsource-variable/albert-sans`) and Archivo (`@fontsource-variable/archivo`), all 5.3.1, SIL OFL 1.1.
+
 ### Large homepage use of Studio preview photographs
 
 Since 2026-12-12 the homepage also shows two section 8 photographs at full size, not only inside the miniature previews:

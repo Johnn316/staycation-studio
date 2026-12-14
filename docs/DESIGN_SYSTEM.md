@@ -104,6 +104,28 @@ The owner chose A. The rationale below was recorded at selection and is an asses
 
 Lab fixes carried into A: brass darkened to `#845820` for AA contrast. The lab screenshots were not kept; this table is the record.
 
+## NOIR Residence design system: "After dark" (chosen 2026-12-14)
+
+NOIR is the fictional Condo & Apartment sample (`/designs/condo-apartment/`). Its tokens are scoped to `.noir-document` in `src/styles/noir.css` and never leak into the Studio. This replaces the earlier system-font "Quiet Luxury Minimalism" look (ink and warm white).
+
+### NOIR design lab record (2026-12-12 to 2026-12-14)
+
+Three Home page directions were built at `/lab/noir/a/`, `/b/`, `/c/` with NOIR's approved content and photos, then removed once a direction was chosen. Every direction raised the nav to 15px and labels to at least 14px, and passed WCAG AA on all text pairs.
+
+| Direction | Typefaces | Palette | Character |
+|---|---|---|---|
+| A. Hush | Bodoni Moda + Albert Sans | Paper `#f7f5f0`, ink `#161616`, smoke `#6a6a66`, stone `#dcd7ce`, bronze accent `#7a5a3a` | Centred spaced-capital wordmark, didone headline, full-width photo, editorial page index |
+| B. Concrete | Archivo (width axis) only | Concrete `#e9e8e4`, ink `#1c1e1f`, graphite `#3a3d3f`, rule `#c4c3be`, patina accent `#2f5b5a` | Extra-wide wordmark, ruled grid like a floor plan, spec block of facts, shared-border cards |
+| **C. After dark** (chosen) | Instrument Serif + Instrument Sans | Charcoal `#1e1f1d`, smoke `#2a2b29`, mist `#e8e4dc`, muted `#a9a59c`, champagne accent `#c9b48a` | Dark first, italic lower-case "Noir" wordmark, full-bleed photo hero, large photo tiles |
+
+The owner chose C. The owner did not give a reason; the rationale below is an assessment, not the owner's words:
+
+- "Noir" means black: a dark-first site makes the name literal, and the property's dark wood and stone photography sits naturally on charcoal.
+- It is the clearest contrast with the Studio's light paper-and-pine Direction A, and with the light Resort and House samples still to come, so the showroom shows real range.
+- A and B reuse families trialled (and not chosen) in the Studio lab; C's Instrument pairing is new to the project.
+
+The lab screenshots were not kept; this table is the record. Unchosen fonts were uninstalled on 2026-12-14.
+
 ## 1. Design principles
 
 1. **Hospitality before technology.** Property imagery and useful guest information lead; interface chrome recedes.
