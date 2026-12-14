@@ -7,6 +7,7 @@ import hallwayImage from '../../assets/demo/noir/noir-hallway.jpg';
 import darkKitchenImage from '../../assets/demo/noir/noir-kitchen-dark.jpg';
 import kitchenImage from '../../assets/demo/noir/noir-kitchen-irena-oze-unsplash.jpg';
 import livingRoomImage from '../../assets/demo/noir/noir-living-room.jpg';
+import makatiImage from '../../assets/demo/noir/noir-makati-skyline-night.webp';
 import type { SampleSitePage, SampleSitePageId } from './sample-site';
 
 /** NOIR Residence page map. Labels and routes follow the shared sample-site structure. */
@@ -180,6 +181,17 @@ const bedroomDetailPhoto = {
   contentStatus: 'illustrative-stock',
 } satisfies NoirPhotoAsset;
 
+const makatiPhoto = {
+  id: 'NOIR-PH-009',
+  src: makatiImage,
+  alt: 'City towers lit up at night',
+  caption: 'City at night',
+  credit: 'Photo by Sean Yoro on Unsplash',
+  sourceUrl: 'https://unsplash.com/photos/7PFVpaUb8UY',
+  focalPoint: '50% 55%',
+  contentStatus: 'illustrative-stock',
+} satisfies NoirPhotoAsset;
+
 const kitchenPhoto = {
   id: 'NOIR-PH-005',
   src: kitchenImage,
@@ -249,7 +261,7 @@ export const noirResidence = {
       eyebrow: 'Location & Getting There',
       title: 'In the heart of the business district.',
       intro: 'A residential tower in Metro Manila\'s central business district.',
-      photo: hallwayPhoto,
+      photo: makatiPhoto,
     },
     inquire: {
       eyebrow: 'Inquire',
@@ -387,6 +399,8 @@ export const noirPhotoCollections = {
     bathroomPhoto,
     bathroomVanityPhoto,
   ] satisfies readonly NoirPhotoAsset[],
+  /** Shown outside the gallery grid (page headers) but still credited on the Gallery page. */
+  creditedElsewhere: [makatiPhoto] satisfies readonly NoirPhotoAsset[],
 } as const;
 
 /** Home page "Explore" grid: one entry per inner page. */

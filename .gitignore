@@ -25,3 +25,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 StaycationStudio-Planning.zip
+
+# raw photo drops (originals before optimisation; never committed)
+_incoming-photos/

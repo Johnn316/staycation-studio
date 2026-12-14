@@ -4,9 +4,11 @@ import type { NoirPhotoAsset } from '../../../data/demo/noir-residence';
 
 interface Props {
   photos: readonly NoirPhotoAsset[];
+  /** Photos used elsewhere on the site (not in the grid) that still need a credit line. */
+  extraCredits?: readonly NoirPhotoAsset[];
 }
 
-const { photos } = Astro.props;
+const { photos, extraCredits = [] } = Astro.props;
 ---
 
 <div class="noir-gallery" data-noir-gallery>
@@ -33,7 +35,7 @@ const { photos } = Astro.props;
   <details class="noir-credits">
     <summary>Photo credits</summary>
     <ul>
-      {photos.map((photo) => (
+      {[...photos, ...extraCredits].map((photo) => (
         <li>{photo.caption}: <a href={photo.sourceUrl} rel="noreferrer" target="_blank">{photo.credit}<span class="sr-only"> (opens in a new tab)</span></a></li>
       ))}
     </ul>

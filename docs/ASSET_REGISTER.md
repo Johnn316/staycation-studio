@@ -178,7 +178,7 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 | Asset ID | Category | Intended placement | Required crops/aspect ratios | Source / license | Status |
 |---|---|---|---|---|---|
 | `SS-PH-001` | Modern apartment interior | Retired 2026-12-12: the Condo & Apartment card now previews NOIR Residence using `NOIR-PH-004`; file deleted | n/a | [The Prototype on Unsplash](https://unsplash.com/photos/a-modern-minimalist-apartment-with-dark-interior-raMejfP1E4o); Unsplash License; attribution optional | `retired` |
-| `SS-PH-002` | Tropical private villa | Resort & Villa image-led primary image and detail crop | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional | `internal-use-approved` |
+| `SS-PH-002` | Tropical private villa | Resort & Villa card miniature, homepage pricing background, and (since 2026-12-14) the Tide House hero slot `tide-01` | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional; re-verified 2026-12-14 | `internal-use-approved` |
 | `SS-PH-003` | Cozy residential detail | Staycation House primary image and detail crop | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
 | `SS-CSS-001` | Miniature preview compositions | Studio carousel and sample-design cards | Responsive HTML/CSS compositions | Project-authored; no third-party asset | `not-required` |
 
@@ -187,7 +187,7 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 | Asset ID | Creator | Local filename | Acquired | Intended use | Attribution requirement |
 |---|---|---|---|---|---|
 | `SS-PH-001` | The Prototype (`@theprototype`) | Deleted 2026-12-12 (was `src/assets/studio/previews/condo-apartment-the-prototype-unsplash.jpg`) | 2026-11-11 | Retired; previously the fictional Urban Stay preview | Not required; source retained in this register |
-| `SS-PH-002` | Marc Wieland (`@mawiswiss`) | `src/assets/studio/previews/resort-villa-marc-wieland-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Tide House sample; does not represent a client property | Not required; source retained in this register |
+| `SS-PH-002` | Marc Wieland (`@mawiswiss`) | `src/assets/demo/tide-house/tide-pool-cabana.webp` (2400x1600 WebP master; replaced the 1800x1200 `src/assets/studio/previews/resort-villa-marc-wieland-unsplash.jpg` on 2026-12-14 so Studio and Tide House share one file) | 2026-11-11; full-size original re-downloaded 2026-12-14 | Studio Resort & Villa preview and Tide House hero; fictional sample; does not represent a client property | Not required; source retained in this register |
 | `SS-PH-003` | Taylor Friehl (`@taylor_friehl`) | `src/assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Weekend Home sample; does not represent a client property | Not required; source retained in this register |
 
 Implementation uses Astro's local asset pipeline to create responsive WebP variants with intrinsic dimensions. The `SAMPLE DESIGN` disclosure remains visible. Promotion beyond controlled Studio portfolio presentation still requires owner visual approval.
@@ -222,6 +222,35 @@ The photographs must remain identified as illustrative stock imagery, not as one
 | `NOIR-PH-007` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bathroom.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
 | `NOIR-PH-008` | Marina Nazina; interior design by Alisa Katunina | `src/assets/demo/noir/noir-bedroom-detail.jpg` | 2026-11-12 | Gallery image for the fictional, non-bookable sample; not a verified property image | Not required; voluntary credit and source link retained in the sample and this register |
 
+#### NOIR-PH-009: Location page header (added 2026-12-14)
+
+| Asset ID | Category | Placement | Source / license | Creator | Local filename | Acquired | Status |
+|---|---|---|---|---|---|---|---|
+| `NOIR-PH-009` | City skyline at night | Location page header | [Sean Yoro on Unsplash](https://unsplash.com/photos/7PFVpaUb8UY), tagged Makati; Unsplash License (not Unsplash+); attribution optional | Sean Yoro (`@seanyoro`) | `src/assets/demo/noir/noir-makati-skyline-night.webp` (2400x1350 WebP, metadata stripped) | 2026-12-14 | `internal-use-approved` |
+
+Review notes: no people. Lit towers carry small illuminated signs that are illegible at display size; do not crop in on them. The alt text stays generic ("City towers lit up at night") and the page does not name the skyline, so the photo makes no location claim for the fictional unit.
+
+### Tide House photography
+
+Downloaded by the owner on 2026-12-14 into a temporary, gitignored `_incoming-photos/` folder, then verified, optimised and imported the same day. Source pages were reviewed on 2026-12-14: every Unsplash page showed "Free to use under the Unsplash License" with no Unsplash+ or sponsored marking; every Pexels page showed "Free" under the [Pexels License](https://www.pexels.com/license/), which allows commercial use and modification, requires no attribution, and forbids implying endorsement by people or brands shown, reselling unaltered copies, redistributing on stock platforms, and using the image as a trademark or business name.
+
+Processing: EXIF-rotated, resized to a 2400 px long edge, saved as WebP (quality 86) with all metadata stripped. Astro generates the responsive derivatives. Originals were deleted with `_incoming-photos/`.
+
+The set is illustrative stock for a fictional sample, shot at several real resorts (some tagged Bali or Bahia). Alt text describes only what is visible and never names a place. The hero slot (`tide-01`) reuses `SS-PH-002` above, so it has no TIDE ID.
+
+| Asset ID | Slot | Subject | Source / license | Creator | Local filename | Status |
+|---|---|---|---|---|---|---|
+| `TIDE-PH-002` | tide-02 | Pool with palms and hotel building | [Pexels 14024947](https://www.pexels.com/photo/14024947/); Pexels License | Quang Nguyen Vinh | Not imported | `rejected`: an emblem/logo is visible on the building gable, and the large hotel block is off-brief |
+| `TIDE-PH-003` | tide-03 | Pool loungers, palms, villas | [Pexels 14024795](https://www.pexels.com/photo/14024795/); Pexels License | Quang Nguyen Vinh | `src/assets/demo/tide-house/tide-pool-loungers.webp` (2400x1601) | `internal-use-approved` (secondary use only: same hotel complex as `-002`, red roofs and a children's fountain in frame; no readable branding) |
+| `TIDE-PH-004` | tide-04 | Garden path under palms | [Pexels 14024990](https://www.pexels.com/photo/14024990/); Pexels License | Quang Nguyen Vinh | `src/assets/demo/tide-house/tide-garden-path.webp` (2400x1601) | `internal-use-approved` |
+| `TIDE-PH-005` | tide-05 | Thatched villas by a pool | [Pexels 36394720](https://www.pexels.com/photo/36394720/); Pexels License | Jonathan Borba | `src/assets/demo/tide-house/tide-thatched-villas.webp` (2400x1601) | `internal-use-approved` |
+| `TIDE-PH-006` | tide-06 | Outdoor wooden shower | [Unsplash wXdueSVNNak](https://unsplash.com/photos/wXdueSVNNak); Unsplash License | Jonathan Borba (`@jonathanborba`) | `src/assets/demo/tide-house/tide-outdoor-shower.webp` (1601x2400) | `internal-use-approved` |
+| `TIDE-PH-007` | tide-07 | Water from a wooden spout | [Unsplash Nu9un4Bznns](https://unsplash.com/photos/Nu9un4Bznns); Unsplash License | Jonathan Borba (`@jonathanborba`) | Deleted 2026-12-14 (was `src/assets/demo/tide-house/tide-water-spout.webp`) | `retired`: removed by the owner 2026-12-14; a close-up that reads soft at full-screen size |
+| `TIDE-PH-008` | tide-08 | Bedroom with glass doors to greenery | [Unsplash fBdlytm6Hp8](https://unsplash.com/photos/fBdlytm6Hp8); Unsplash License | Marvin Meyer (`@marvelous`) | `src/assets/demo/tide-house/tide-bedroom.webp` (2400x1600) | `internal-use-approved` (a TV is in frame; avoid crops that feature it) |
+| `TIDE-PH-009` | tide-09 | Unmade bed, white linen | [Unsplash FOd_Ay1hJYQ](https://unsplash.com/photos/FOd_Ay1hJYQ); Unsplash License | Polina Kuzovkova (`@p_kuzovkova`) | `src/assets/demo/tide-house/tide-linen.webp` (1600x2400) | `internal-use-approved` |
+
+None of the imported photos shows a person. Credits with source links will appear on the Tide House Gallery page, as on NOIR.
+
 ### Studio homepage typefaces
 
 Adopted 2026-12-12 with homepage Direction A (see `docs/DESIGN_SYSTEM.md`). Self-hosted through `@fontsource-variable` packages and bundled into the site build, so there is no font CDN or other external request. Imported only in `StudioLayout`; the NOIR sample does not load them. The other typefaces trialled in the design lab (Bodoni Moda, Jost, Archivo) were uninstalled the same day.
@@ -243,6 +272,18 @@ Chosen 2026-12-14 with NOIR's "After dark" direction (see "NOIR Residence design
 | `NOIR-FT-002` | Instrument Sans (Instrument) | `@fontsource-variable/instrument-sans` | 5.3.1 | SIL OFL 1.1 | NOIR body, navigation, labels, buttons | `internal-use-approved` (NOIR sample) |
 
 Lab-only typefaces installed 2026-12-12 for the NOIR lab and uninstalled 2026-12-14 after the decision: Bodoni Moda (`@fontsource-variable/bodoni-moda`), Albert Sans (`@fontsource-variable/albert-sans`) and Archivo (`@fontsource-variable/archivo`), all 5.3.1, SIL OFL 1.1.
+
+### Tide House lab typefaces (lab-only)
+
+Installed 2026-12-14 with owner approval for the three-direction Tide House lab at `/lab/tide-house/`. Self-hosted, no CDN. Lab-only: after the owner picks a direction, the unchosen packages are uninstalled and this section is rewritten.
+
+| Typeface | Package | Version | License | Lab direction |
+|---|---|---|---|---|
+| Cormorant | `@fontsource-variable/cormorant` | 5.3.1 | SIL OFL 1.1 | D. Immersive, chosen 2026-12-14 (display) |
+| Karla | `@fontsource-variable/karla` | 5.3.1 | SIL OFL 1.1 | D. Immersive, chosen 2026-12-14 (body) |
+
+Direction C (Siesta) was dropped by the owner on 2026-12-14; its fonts, Fraunces (`@fontsource-variable/fraunces` 5.3.2) and Figtree (`@fontsource-variable/figtree` 5.3.1), were uninstalled the same day. Direction D (Immersive) reuses A's fonts, so no new package was added.
+The owner chose D on 2026-12-14; A (Canopy) and B (Tide line) were deleted and Bricolage Grotesque (`@fontsource-variable/bricolage-grotesque` 5.3.2) was uninstalled the same day. Cormorant and Karla stay installed for D.
 
 ### Large homepage use of Studio preview photographs
 
