@@ -13,11 +13,10 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
+# environment variables (any .env file; an .env.example template may be committed)
 .env
-.env.production
-.env.local
-.env.development
+.env.*
+!.env.example
 
 # macOS-specific files
 .DS_Store
@@ -28,3 +27,6 @@ StaycationStudio-Planning.zip
 
 # raw photo drops (originals before optimisation; never committed)
 _incoming-photos/
+
+# local, per-machine Claude Code settings (may hold personal permissions)
+.claude/settings.local.json
