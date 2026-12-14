@@ -3,12 +3,12 @@ import type { NoirPage } from '../../../data/demo/noir-residence';
 import type { SampleSitePageId } from '../../../data/demo/sample-site';
 
 interface Props {
-  name: string;
+  wordmark: { name: string; descriptor: string };
   pages: readonly NoirPage[];
   currentPage: SampleSitePageId;
 }
 
-const { name, pages, currentPage } = Astro.props;
+const { wordmark, pages, currentPage } = Astro.props;
 const home = pages[0];
 const navPages = pages.filter((page) => page.id !== 'home');
 ---
@@ -16,8 +16,8 @@ const navPages = pages.filter((page) => page.id !== 'home');
 <header class="noir-header">
   <div class="noir-container noir-header__inner">
     <a class="noir-wordmark" href={home.path} aria-current={currentPage === 'home' ? 'page' : undefined}>
-      <span aria-hidden="true">N<span>°</span>R</span>
-      <strong>{name}</strong>
+      <span class="noir-wordmark__name">{wordmark.name}</span>
+      <span class="noir-wordmark__sub">{wordmark.descriptor}</span>
     </a>
 
     <nav class="noir-desktop-nav" aria-label="NOIR Residence">

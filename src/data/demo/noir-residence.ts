@@ -199,6 +199,8 @@ const kitchenPhoto = {
  */
 export const noirResidence = {
   name: 'NOIR Residence',
+  /** Typographic wordmark: name set in italic serif, descriptor in small sans. */
+  wordmark: { name: 'Noir', descriptor: 'Residence' },
   hero: {
     eyebrow: 'One-bedroom city residence',
     headline: 'A quiet residence above the city.',

@@ -3,19 +3,19 @@ import type { NoirPage } from '../../../data/demo/noir-residence';
 import { sampleSiteFrame } from '../../../data/demo/sample-site';
 
 interface Props {
-  name: string;
+  wordmark: { name: string; descriptor: string };
   pages: readonly NoirPage[];
 }
 
-const { name, pages } = Astro.props;
+const { wordmark, pages } = Astro.props;
 ---
 
 <footer class="noir-footer">
   <div class="noir-container noir-footer__inner">
     <div>
       <a class="noir-wordmark noir-wordmark--footer" href={pages[0].path}>
-        <span aria-hidden="true">N<span>°</span>R</span>
-        <strong>{name}</strong>
+        <span class="noir-wordmark__name">{wordmark.name}</span>
+        <span class="noir-wordmark__sub">{wordmark.descriptor}</span>
       </a>
       <p>{sampleSiteFrame.notice}. Not a bookable property.</p>
     </div>
