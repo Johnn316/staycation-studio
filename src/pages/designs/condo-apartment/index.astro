@@ -1,9 +1,10 @@
 ---
 import NoirHeroMedia from '../../../components/property/noir/NoirHeroMedia.astro';
 import NoirPageLinks from '../../../components/property/noir/NoirPageLinks.astro';
+import NoirReviews from '../../../components/property/noir/NoirReviews.astro';
 import NoirSectionHeading from '../../../components/property/noir/NoirSectionHeading.astro';
 import NoirLayout from '../../../layouts/NoirLayout.astro';
-import { noirHomeLinks, noirPhotoCollections, noirResidence as content } from '../../../data/demo/noir-residence';
+import { noirHomeLinks, noirPhotoCollections, noirResidence as content, noirReviews } from '../../../data/demo/noir-residence';
 ---
 
 <NoirLayout page="home">
@@ -31,6 +32,8 @@ import { noirHomeLinks, noirPhotoCollections, noirResidence as content } from '.
       </div>
     </div>
   </section>
+
+  <NoirReviews reviews={noirReviews} />
 
   <section class="noir-section noir-section--warm">
     <div class="noir-container">

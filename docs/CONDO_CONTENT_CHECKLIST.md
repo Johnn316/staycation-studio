@@ -128,7 +128,7 @@ Current status (2026-12-12): `approved-fictional` for the generic CBD wording an
 
 ## 8. Reviews
 
-NOIR Residence: `excluded`.
+NOIR Residence: real reviews `excluded`. Owner decision 2026-12-15: the Home page shows a testimonials **layout sample** (`noirReviews` in `src/data/demo/noir-residence.ts`) so prospective clients can see how reviews would look. It holds three template slides (short quote, longer quote, quote with a star rating) whose text describes the slot itself, credited "— Guest name · Google review" / "Facebook review", under a visible "Review layout · sample" label. No realistic quote, no invented reviewer name, no aggregate score, no platform logo. The template star row is announced as "Example star rating".
 
 For a future real client, every review requires:
 
@@ -139,7 +139,7 @@ For a future real client, every review requires:
 - Client confirmation that publication rights exist.
 - Approval record and any required attribution/link.
 
-No review means no section. Never add fictional reviews, ratings, stars, aggregate scores, or platform logos.
+On a client site, no permitted review means no section. On a fictional sample, only the labelled template above is allowed: never realistic fictional reviews, reviewer names, aggregate scores, or platform logos.
 
 ## 9. FAQ and inquiry
 
@@ -157,4 +157,4 @@ No review means no section. Never add fictional reviews, ratings, stars, aggrega
 2. Approved fictional fact sheet or explicit placeholder scope for the first local prototype.
 3. Media rights ledger and selected hero/supporting assets.
 4. Amenities, rates, policies, location, FAQ, and inquiry decisions.
-5. Explicit confirmation that reviews remain absent.
+5. Explicit confirmation that real reviews remain absent (the labelled layout sample is the only review content).

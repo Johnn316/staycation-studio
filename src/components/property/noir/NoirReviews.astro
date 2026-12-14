@@ -1,0 +1,61 @@
+---
+import type { SampleReviewSet } from '../../../data/demo/sample-site';
+
+interface Props {
+  reviews: SampleReviewSet;
+}
+
+/* Testimonials, NOIR style: one large serif quote on charcoal, champagne source line, plain
+   previous/next text controls. Behaviour comes from the shared review carousel. */
+const { reviews } = Astro.props;
+const count = reviews.items.length;
+---
+
+<section
+  class="noir-section noir-reviews"
+  aria-roledescription="carousel"
+  aria-labelledby="noir-reviews-title"
+  data-review-carousel
+  data-interval="9000"
+>
+  <div class="noir-container">
+    <h2 id="noir-reviews-title" class="sr-only">{reviews.heading}</h2>
+    <p class="noir-reviews__label">{reviews.label}</p>
+
+    <div class="noir-reviews__viewport" data-review-viewport>
+      {reviews.items.map((review, index) => (
+        <figure
+          class:list={['noir-review', `noir-review--${review.kind}`, { 'is-active': index === 0 }]}
+          data-review-slide
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${index + 1} of ${count}`}
+        >
+          {review.rating !== undefined && (
+            <p class="noir-review__stars">
+              <span aria-hidden="true">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
+              <span class="sr-only">Example star rating: {review.rating} out of 5</span>
+            </p>
+          )}
+          <blockquote><p>{review.quote}</p></blockquote>
+          <figcaption>{review.source}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="noir-reviews__controls" data-review-controls hidden>
+      <button type="button" data-review-prev aria-label="Previous review">Previous</button>
+      <p class="noir-reviews__counter" data-review-counter aria-hidden="true">1 / {count}</p>
+      <button type="button" data-review-next aria-label="Next review">Next</button>
+      <button type="button" class="noir-reviews__toggle" data-review-toggle aria-label="Pause reviews" hidden>
+        <span class="noir-reviews__toggle-pause" aria-hidden="true">Pause</span>
+        <span class="noir-reviews__toggle-play" aria-hidden="true">Play</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initReviewCarousels } from '../sample-site/review-carousel';
+  initReviewCarousels();
+</script>

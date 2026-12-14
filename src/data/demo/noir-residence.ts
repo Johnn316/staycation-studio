@@ -8,7 +8,7 @@ import darkKitchenImage from '../../assets/demo/noir/noir-kitchen-dark.jpg';
 import kitchenImage from '../../assets/demo/noir/noir-kitchen-irena-oze-unsplash.jpg';
 import livingRoomImage from '../../assets/demo/noir/noir-living-room.jpg';
 import makatiImage from '../../assets/demo/noir/noir-makati-skyline-night.webp';
-import type { SampleSitePage, SampleSitePageId } from './sample-site';
+import type { SampleReviewSet, SampleSitePage, SampleSitePageId } from './sample-site';
 
 /** NOIR Residence page map. Labels and routes follow the shared sample-site structure. */
 export const noirPages = [
@@ -404,6 +404,31 @@ export const noirPhotoCollections = {
 } as const;
 
 /** Home page "Explore" grid: one entry per inner page. */
+/** Labelled template reviews (see SampleReview): this sample has no real guests. */
+export const noirReviews = {
+  heading: 'Guest reviews',
+  label: 'Review layout · sample',
+  items: [
+    {
+      kind: 'short',
+      quote: 'Your guests’ best review appears here, pulled from Google or Facebook with their permission.',
+      source: '— Guest name · Google review',
+    },
+    {
+      kind: 'long',
+      quote:
+        'A longer review fits here too. Two or three sentences work best: what the guest liked about the unit, why the location worked for their trip, and whether they would stay again. It appears word for word, with their permission.',
+      source: '— Guest name · Facebook review',
+    },
+    {
+      kind: 'rated',
+      quote: 'A review with its star rating, shown exactly as the guest left it.',
+      source: '— Guest name · Google review',
+      rating: 5,
+    },
+  ],
+} as const satisfies SampleReviewSet;
+
 export const noirHomeLinks = [
   { page: getNoirPage('property'), summary: 'Layout, beds and the details of the residence.', photo: bedroomPhoto },
   { page: getNoirPage('gallery'), summary: 'Every room, photographed in natural light.', photo: hallwayPhoto },
