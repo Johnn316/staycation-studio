@@ -53,10 +53,17 @@ Propose: site name, wordmark idea (typographic, no invented logo), voice in two 
 3. Put all copy in the typed data file: a `pages` array that `satisfies readonly SampleSitePage[]`, a `get<Site>Page(id)` helper, page headers, and per-page content. Components render data; they do not hold copy.
 
 Content rules (from AGENTS.md and the NOIR checklist):
-- Use only facts in the approved sheet. No reviews, ratings, awards, superlatives, named nearby places, travel times, maps or addresses. Say the exact address is shared after booking.
+- Use only facts in the approved sheet. No real-looking reviews or ratings (see Testimonials below), no awards, superlatives, named nearby places, travel times, maps or addresses. Say the exact address is shared after booking.
 - Show "Sample rates for illustration." under any rates.
-- No internal or spec language ("pending", "unpublished", "this structure can hold", "not verified").
+- No internal or spec language ("pending", "unpublished", "this structure can hold", "not verified"). The one exception is the labelled testimonial template below.
 - No working booking or chat. Inquiry pages show clearly labelled, non-clickable example channels and one real action: "Talk to Staycation Studio" (`/#contact`).
+
+Testimonials (owner rule, 2026-12-15):
+- **Every sample gets a testimonials section**, designed in that site's own style, on Home (before the inner-page links) and optionally a smaller version on the property page.
+- **Fictional samples use labelled template content only.** Three slides showing three layouts: a short quote, a longer quote, and a quote with a star rating. The quote text describes the slot (e.g. "Your guests' best review appears here, pulled from Google or Facebook with their permission."), the credit is a placeholder ("— Guest name · Google review"), and a visible "Review layout · sample" label sits on the section. Never write a realistic review, invent a reviewer name, show an aggregate score, or use a platform logo. Announce the template star row as "Example star rating: 5 out of 5".
+- **Client sites use real reviews only**: the exact wording, posted by the guest, published with their permission, credited by first name and source only (e.g. "Ana · Google review"). Record provenance and permission in the content checklist. No permitted reviews means no section.
+- Content lives in the site's data file as a `SampleReviewSet` (`src/data/demo/sample-site.ts`). Behaviour comes from the shared `src/components/property/sample-site/review-carousel.ts`. Don't fork it: it handles pause, arrows, dots, arrow keys, inert inactive slides, polite announcements, an 8 s minimum autoplay, and no autoplay under reduced motion. Each site supplies only its markup and styles.
+- Record the section in the site's content checklist.
 
 ### 5. Layout and components
 
@@ -64,7 +71,7 @@ Content rules (from AGENTS.md and the NOIR checklist):
 - Header: wordmark links to the site's home; nav lists the inner pages with `aria-current="page"` and a visible current-page marker; the mobile menu closes on Escape and returns focus.
 - Footer: wordmark, the fictional notice from `sampleSiteFrame`, links to all six pages, and the "Back to showroom" link.
 - Site tokens are scoped to the site's root class (like `.noir-document`) so they never leak into the Studio or other samples. Focus rings must be visible on both light and dark sections (do not rely on `currentColor` next to filled buttons).
-- Motion: one considered moment at most, reveals of 320 ms or less, everything off under `prefers-reduced-motion`. Carousels need pause controls.
+- Motion: one considered moment at most, reveals of 320 ms or less, everything off under `prefers-reduced-motion`. Carousels need pause controls and never auto-advance faster than every 8 s. (Tide House is a recorded owner exception with rich, slow motion; see `docs/DESIGN_SYSTEM.md`.)
 
 ### 6. Pages
 
@@ -72,7 +79,7 @@ Create six route files under `src/pages/designs/<slug>/`, adapting labels to the
 
 | Page id | File | Typical label | Content |
 |---|---|---|---|
-| `home` | `index.astro` | Home | Hero with photography, short overview with key facts, links to the inner pages |
+| `home` | `index.astro` | Home | Hero with photography, short overview with key facts, testimonials section, links to the inner pages |
 | `property` | `residence.astro` / `villa.astro` / `home.astro` | The Residence, The Villa, Our Home | Facts list, spaces, photos |
 | `gallery` | `gallery.astro` | Gallery | All photos in a filled grid, lightbox, photo credits |
 | `amenities-rates` | `amenities-rates.astro` | Amenities & Rates | Amenity groups, rates with the sample note, house rules, booking terms |
@@ -90,8 +97,8 @@ Every inner page starts with a page header containing the page's single `h1`.
 
 - `npm run build` passes and lists all six routes.
 - Screenshots of every page at 360 and 1440 (disable smooth scroll and force instant scrolling first, or lazy images render blank). Check 375, 768 and 1024 as well.
-- No horizontal overflow, no clipped text, no text under 14 px outside miniature previews, AA contrast measured, keyboard path through header, menu, gallery and FAQ, reduced motion respected, no console errors.
-- Grep the built HTML in `dist/designs/<slug>/` for spec language and placeholder copy.
+- No horizontal overflow, no clipped text, no text under 14 px outside miniature previews, AA contrast measured, keyboard path through header, menu, gallery, testimonials carousel and FAQ, reduced motion respected, no console errors.
+- Grep the built HTML in `dist/designs/<slug>/` for spec language and placeholder copy (the labelled testimonial template is the only allowed placeholder).
 
 ### 9. Docs and commits
 
