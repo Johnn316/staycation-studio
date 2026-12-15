@@ -49,7 +49,7 @@ Each design direction is shown as a complete standalone website for a fictional 
 |---|---|---|---|
 | Condo & Apartment | NOIR Residence | `/designs/condo-apartment/` | Built |
 | Resort & Villa | Tide House | `/designs/resort-villa/` | Built 2026-12-14: six pages (Home, The Villas, Gallery, Amenities & Rates, Location, Inquire); card links to it ("View sample") |
-| Staycation House | Weekend Home | `/designs/staycation-house/` | Not started (card shows "Coming soon") |
+| Staycation House | Weekend Home | `/designs/staycation-house/` | Built (six pages, card live, 2026-12-15) |
 
 Every sample site has six pages (labels adapt to the property type):
 

@@ -203,6 +203,51 @@ Build (2026-12-14): `src/styles/tide.css` (tokens scoped to `html.tide-document`
 - Inner pages end with "Continue planning" (the same page-links block without the current page); Inquire ends with the Studio CTA.
 - Photos are assigned in `tidePhotoSlots`; swapping in a single-shoot set is a data-only change.
 
+## Weekend Home design system: "Who's Coming" (chosen 2026-12-15)
+
+Weekend Home is the fictional Staycation House sample (`/designs/staycation-house/`): a whole garden house rented to one group at a time, for families and barkada groups. Mood: warm, homey, playful, welcoming. Voice: warm, quick, a little cheeky. Its experiment is playful micro-interactions instead of cinematic motion. Status: built as six pages on 2026-12-15 with owner-approved fictional content (`docs/WEEKEND_HOME_CONTENT_CHECKLIST.md`). Tokens are `--wh-*`, scoped to `.weekend-document`; reference screenshots are in `artifacts/weekend-home/`.
+
+### Weekend Home design lab record (2026-12-15)
+
+Three Home page directions were built at `/lab/weekend-home/a|b|c/` with the same draft content and interim photos.
+
+| Direction | Typefaces | Palette | Character and signature moment |
+|---|---|---|---|
+| **A. Who's Coming** (chosen) | Caprasimo + DM Sans | Butter `#ffe9a8`, navy `#1c2340`, white, cobalt accent `#2447b8` | Bold and sunny, split hero. A guest counter: drawn people hop in, and the rate, beds and featured room update |
+| B. Open House | Gabarito + Literata | Mint `#ddebdc`, forest `#1e3b2f`, white, lamp `#ffcb4d`, brick accent `#b2401f` | Calm and curious, full-width living-room hero. A drawn cutaway house whose rooms light up and change the photo |
+| C. Weekend Prints | Young Serif + Schibsted Grotesk | Blush `#f9dcd3`, plum `#3b1f2b`, white, leaf `#2f5d45`, bougainvillea accent `#b8234a` | Tidy scrapbook. A stack of prints to flick through and a sticky "Your weekend" list that ticks itself |
+
+The owner chose A, and kept B's cutaway house as the room explorer on "The house" page, restyled in A's colours and fonts. Owner's reason: A's playful moment is also the most useful one. Assessment, not the owner's words: the counter answers a group's first questions (do we fit, and what does it cost), while C's ticking list was mostly decoration.
+
+Gabarito, Literata, Young Serif and Schibsted Grotesk were uninstalled on 2026-12-15 and the lab pages, layout, styles and screenshots were deleted once the real pages replaced them.
+
+### Weekend Home tokens and rules
+
+| Token | Value | Role |
+|---|---|---|
+| butter | `#ffe9a8` | Page surface, selected states, lit rooms |
+| navy | `#1c2340` | Text, drawn lines, footer, focus ring (12.81:1 on butter) |
+| white | `#ffffff` | Alternate sections and cards |
+| cobalt | `#2447b8` | The single accent, for actions only (white text 7.87:1; 6.55:1 on butter) |
+
+Type: Caprasimo 400 for the wordmark, headings and the guest count; DM Sans for everything else, including prices, because Caprasimo has no peso sign. Shape: pill buttons and 20px card corners (owner-approved in the brief), unlike the square-cornered Studio, NOIR and Tide House.
+
+Motion (owner's brief): micro-interactions of 150 to 350 ms with one small overshoot. Entrances are opt-in under `.motion-ok` and fail open; reduced motion shows the final state at once.
+
+Guest counter: places still free show as faint outlines, so the line always reads "up to twelve". The room that suits the group gets a "Made for your N" sticker. From 48rem the one-line summary is only announced to screen readers, because the chosen card is always in view.
+
+Lists: ticks mean included; house rules, booking terms and pet rules use neutral dots, because a tick beside "No smoking" reads as allowed.
+
+Photo rules (owner, 2026-12-15): the site reads as a house, not a pool villa. Lead with the exterior, living room and kitchen; the pool is a supporting scene and never the hero. The photographed property is never named or located.
+
+### Differences from the Tide House quality bar
+
+| Quality bar item | Weekend Home | Why (assessment, for the owner to confirm) |
+|---|---|---|
+| 1. Full-screen photo hero with a card | Split hero: text on solid butter, exterior photo beside it (above it on phones) | The exterior photo is portrait, and the owner allowed a split hero. Text still sits on a solid |
+| 3. Facts band peeks under the hero | The guest counter peeks (about 90px) | It is this site's version of the basics: group size, rate and beds |
+| 4. Long, calm motion with no bounce | Short springs with a small overshoot | Set by the owner's brief |
+
 ## 1. Design principles
 
 1. **Hospitality before technology.** Property imagery and useful guest information lead; interface chrome recedes.

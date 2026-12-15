@@ -179,7 +179,7 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 |---|---|---|---|---|---|
 | `SS-PH-001` | Modern apartment interior | Retired 2026-12-12: the Condo & Apartment card now previews NOIR Residence using `NOIR-PH-004`; file deleted | n/a | [The Prototype on Unsplash](https://unsplash.com/photos/a-modern-minimalist-apartment-with-dark-interior-raMejfP1E4o); Unsplash License; attribution optional | `retired` |
 | `SS-PH-002` | Tropical private villa | Resort & Villa card miniature, homepage pricing background, and (since 2026-12-14) the Tide House hero slot `tide-01` | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional; re-verified 2026-12-14 | `internal-use-approved` |
-| `SS-PH-003` | Cozy residential detail | Staycation House primary image and detail crop | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
+| `SS-PH-003` | Cozy residential detail | Homepage hero photograph (section 8); the Staycation House miniature uses `WEEKEND-PH-001` since 2026-12-15 | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
 | `SS-CSS-001` | Miniature preview compositions | Studio carousel and sample-design cards | Responsive HTML/CSS compositions | Project-authored; no third-party asset | `not-required` |
 
 #### File and usage records
@@ -252,6 +252,31 @@ The set is illustrative stock for a fictional sample, shot at several real resor
 None of the imported photos shows a person. All seven photos appear on the Tide House Gallery page, which lists credits with source links, as on NOIR.
 
 Where each photo is used is set in `tidePhotoSlots` in `src/data/demo/tide-house.ts` (2026-12-14): hero slides pool-cabana, garden-path, bedroom; scenes bedroom (rooms) and garden-path (guests); villa photos pool-loungers (Pool Villa), thatched-villas (Garden Villa), linen (Family Villa); closing CTA pool-cabana; page headers bedroom (The Villas), thatched-villas (Gallery), pool-cabana (Amenities & Rates), garden-path (Location), pool-loungers (Inquire); Location scene thatched-villas. The villa photos are stand-ins from different properties until a single-shoot set replaces them.
+
+### Weekend Home photography (interim)
+
+Owner approved as interim stock on 2026-12-15. Downloaded by the owner 2026-12-15. Creator of every photo: Alexander Davies (`@adelahaye2020`), Unsplash License. Files are in `src/assets/demo/weekend-home/`, resized to 2400 px on the long edge with embedded metadata removed.
+
+Owner rules: the photographed property is never named or located anywhere in this project. Weekend Home leads with the exterior, living room and kitchen; the pool is a supporting scene and never the hero. Source links stay in this register only: the Weekend Home gallery credits the photographer as plain text, because the Unsplash pages can name the property.
+
+| Asset ID | File | Description | Source | Use | Status |
+|---|---|---|---|---|---|
+| `WEEKEND-PH-001` | `weekend-exterior.webp` | House exterior: timber doors, steps, bougainvillea | [Unsplash JRoeGaBLiIk](https://unsplash.com/photos/JRoeGaBLiIk) | Home hero, Location header, showroom miniature, Gallery | `internal-use-approved` (interim) |
+| `WEEKEND-PH-002` | `weekend-living-room.webp` | Open-air living room | [Unsplash iS1TleKIWlo](https://unsplash.com/photos/iS1TleKIWlo) | Home highlight, The House header and explorer, Gallery; small seated figurines stand on the sideboard | `internal-use-approved` (interim) |
+| `WEEKEND-PH-003` | `weekend-kitchen.webp` | Kitchen counter and shelves | [Unsplash f5_9MxHnsVg](https://unsplash.com/photos/f5_9MxHnsVg) | Home highlight, Amenities & Rates header, explorer, Gallery | `internal-use-approved` (interim) |
+| `WEEKEND-PH-004` | `weekend-bedroom.webp` | Four-poster bed under a timber roof | [Unsplash 3jZd5h4nJDE](https://unsplash.com/photos/3jZd5h4nJDE) | Home highlight, Gallery header, explorer, Gallery | `internal-use-approved` (interim) |
+| `WEEKEND-PH-005` | `weekend-bedroom-view.webp` | View from the bed | [Unsplash bZiEqGxDtAw](https://unsplash.com/photos/bZiEqGxDtAw) | Gallery only | `internal-use-approved` (interim) |
+| `WEEKEND-PH-006` | `weekend-garden-shower.webp` | Outdoor shower | [Unsplash EL2cArqkB_Y](https://unsplash.com/photos/EL2cArqkB_Y) | Home garden section, explorer, Gallery | `internal-use-approved` (interim) |
+| `WEEKEND-PH-007` | `weekend-timber-doors.webp` | Timber and glass doors | [Unsplash YRxBqJ7ePd8](https://unsplash.com/photos/YRxBqJ7ePd8) | Inquire header, Gallery | `internal-use-approved` (interim) |
+| `WEEKEND-PH-008` | `weekend-bougainvillea.webp` | Bougainvillea detail | [Unsplash 6AISWTvHLcU](https://unsplash.com/photos/6AISWTvHLcU) | Location arrival photo, Gallery | `internal-use-approved` (interim) |
+| `WEEKEND-PH-009` | `weekend-pool.webp` | Garden pool, landscape | [Unsplash NY9w7XgwZbQ](https://unsplash.com/photos/NY9w7XgwZbQ) | Supporting scene only: Home garden inset, explorer, Gallery | `internal-use-approved` (interim) |
+| `WEEKEND-PH-010` | `weekend-pool-garden.webp` | Garden pool, portrait | [Unsplash bMRdb75bb2Q](https://unsplash.com/photos/bMRdb75bb2Q) | Not imported (second pool photo, not needed) | `not-imported` |
+
+Places are assigned in `weekendPhotoSlots` in `src/data/demo/weekend-home.ts`. None of these photos shows a person. The Unsplash License is not a property release, so replace the set before it represents any real business.
+
+### Weekend Home fonts
+
+Self-hosted, version 5.3.1, OFL-1.1, owner-approved 2026-12-15: `@fontsource/caprasimo` (headings) and `@fontsource-variable/dm-sans` (everything else). Four fonts trialled in the lab (Gabarito, Literata, Young Serif, Schibsted Grotesk) were uninstalled the same day.
 
 ### Studio homepage typefaces
 
