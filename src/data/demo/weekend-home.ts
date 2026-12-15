@@ -449,7 +449,7 @@ export const weekendHome = {
   },
 
   housePage: {
-    rooms: { heading: 'Pick a room, the light’s on', lead: 'Tap any room in the house, or step out to the garden.', duskLabel: 'Lights off' },
+    rooms: { heading: 'Pick a room, the light’s on', lead: 'Tap any room in the house, or step out to the garden.', duskLabel: 'Lights off', dayLabel: 'Lights on' },
     bedrooms: { heading: 'Four bedrooms, twelve sleepers', lead: 'All four are air-conditioned. Linen and towels are ready when you arrive.' },
   },
 

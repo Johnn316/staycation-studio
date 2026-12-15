@@ -197,10 +197,12 @@
 .wh-switch { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.25rem 1.25rem 0.25rem 0.5rem; border: 2px solid var(--wh-navy); border-radius: 99px; background: var(--wh-white); font-weight: 700; transition: background-color 200ms, color 200ms; }
 .wh-switch__track { display: block; width: 2.75rem; padding: 0.1875rem; border-radius: 99px; background: var(--wh-navy); transition: background-color 200ms; }
 .wh-switch__track span { display: block; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--wh-butter); transition: transform 260ms var(--wh-spring), box-shadow 200ms, background-color 200ms; }
-.wh-switch[aria-checked='true'] { background: var(--wh-navy); color: var(--wh-white); }
-.wh-switch[aria-checked='true'] .wh-switch__track { background: var(--wh-butter); }
+.wh-switch[aria-pressed='true'] { background: var(--wh-navy); color: var(--wh-white); }
+.wh-switch[aria-pressed='true'] .wh-switch__track { background: var(--wh-butter); }
+/* Holds the longer label's width, so the pill doesn't resize when the words change. */
+.wh-switch__label { min-width: 4.75rem; text-align: left; }
 /* The knob turns from a sun into a crescent. */
-.wh-switch[aria-checked='true'] .wh-switch__track span { background: transparent; box-shadow: inset -0.375rem -0.125rem 0 var(--wh-navy); transform: translateX(1.125rem); }
+.wh-switch[aria-pressed='true'] .wh-switch__track span { background: transparent; box-shadow: inset -0.375rem -0.125rem 0 var(--wh-navy); transform: translateX(1.125rem); }
 
 .wh-explorer { display: grid; gap: 1.5rem; }
 /* Any height beyond the drawing becomes more sky, so the scene always matches the card beside it. */

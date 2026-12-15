@@ -52,8 +52,8 @@ const bedrooms = JSON.stringify(weekendBedrooms.map(({ sleeps, place }) => ({ sl
           <strong data-count>{guests.start}</strong>
           <button type="button" class="wh-round" data-plus aria-label="One guest more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
         </div>
-        <button type="button" class="wh-switch" role="switch" aria-checked="false" data-dusk>
-          <span class="wh-switch__track" aria-hidden="true"><span></span></span>{content.duskLabel}
+        <button type="button" class="wh-switch" aria-pressed="false" data-dusk>
+          <span class="wh-switch__track" aria-hidden="true"><span></span></span><span class="wh-switch__label" data-dusk-label data-off={content.duskLabel} data-on={content.dayLabel}>{content.duskLabel}</span>
         </button>
       </div>
     </div>
@@ -151,6 +151,7 @@ const bedrooms = JSON.stringify(weekendBedrooms.map(({ sleeps, place }) => ({ sl
     const minus = root.querySelector<HTMLButtonElement>('[data-minus]');
     const plus = root.querySelector<HTMLButtonElement>('[data-plus]');
     const dusk = root.querySelector<HTMLButtonElement>('[data-dusk]');
+    const duskLabel = root.querySelector<HTMLElement>('[data-dusk-label]');
     if (!toolbar || !spots.length || spots.length !== panels.length || !tonight || !line || !count || !minus || !plus || !dusk) return;
 
     /* Rooms: one lit at a time. A toolbar, so Tab enters once and the arrow keys move between rooms. */
@@ -226,8 +227,10 @@ const bedrooms = JSON.stringify(weekendBedrooms.map(({ sleeps, place }) => ({ sl
     onReturn(restore);
 
     dusk.addEventListener('click', () => {
-      const on = dusk.getAttribute('aria-checked') !== 'true';
-      dusk.setAttribute('aria-checked', String(on));
+      const on = dusk.getAttribute('aria-pressed') !== 'true';
+      dusk.setAttribute('aria-pressed', String(on));
+      /* The label names what the next press does. */
+      if (duskLabel) duskLabel.textContent = (on ? duskLabel.dataset.on : duskLabel.dataset.off) ?? '';
       root.classList.toggle('is-dusk', on);
     });
 
