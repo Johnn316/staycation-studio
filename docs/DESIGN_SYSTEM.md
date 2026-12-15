@@ -189,7 +189,7 @@ Unchosen fonts (Bricolage Grotesque, Fraunces, Figtree) were uninstalled on 2026
 | sand | `#e2d6c0` | Labels and tags on bark (9.89:1) |
 | lagoon | `#1d6a70` | The single accent: primary buttons (limestone text 5.52:1) and focus ring |
 
-Type: Cormorant (light italic wordmark; 300 to 400 headings and values) and Karla for everything else; labels 14px, body 17px. Radius 2px. Rules: text never sits directly on a photo; it sits on a limestone card or a bark band, so contrast never depends on the image. The home header floats over the hero on a 0.75 bark band (limestone text at least 5.57:1 over any pixel). The hero fills the first screen below the sample bar.
+Type: Cormorant (light italic wordmark; 300 to 400 headings and values) and Karla for everything else; labels 14px, body 17px. Radius 2px. Rules: text never sits directly on a photo; it sits on a limestone card or a bark band, so contrast never depends on the image. The home header floats over the hero on a 0.75 bark band (limestone text at least 5.57:1 over any pixel). The hero fills the first screen below the sample bar except for a 64px peek of the facts band (`--tide-hero-peek`), which acts as a scroll cue.
 
 Motion: crossfades 2.6s and Ken Burns drift 10s on the hero (transform only); cards fade and rise over 1s, the hero card 1.4s after load; image reveals 1.4s; text staggers 900ms with 120ms steps; page changes are a 900ms crossfade. All motion is opt-in under `.motion-ok`, off under `prefers-reduced-motion`, and fails open.
 

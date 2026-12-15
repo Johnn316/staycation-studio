@@ -520,13 +520,15 @@ html.tide-document::view-transition-new(root) {
   line-height: 1.65;
 }
 
-/* ---------- Hero (home): full first screen, slideshow, card bottom-left ---------- */
+/* ---------- Hero (home): first screen with a peek of the facts band, slideshow, card bottom-left ---------- */
 .tide-hero {
   position: relative;
   display: grid;
   align-items: end;
-  /* Fill the first screen below the sample bar (offset set by script; 0 without JS). */
-  height: calc(100svh - var(--tide-top, 0px));
+  /* Fill the first screen below the sample bar (offset set by script; 0 without JS), minus a
+     fixed peek of the facts band: a scroll cue that is the same on every screen height. */
+  --tide-hero-peek: 4rem;
+  height: calc(100svh - var(--tide-top, 0px) - var(--tide-hero-peek));
   min-height: 30rem;
   overflow: hidden;
   isolation: isolate;
