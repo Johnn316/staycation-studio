@@ -1,6 +1,7 @@
 ---
 import { weekendBedrooms, weekendGroups, weekendHome } from '../../../data/demo/weekend-home';
 import WeekendBed from './WeekendBed.astro';
+import { hair, people } from './weekend-people';
 
 /*
  * The site's signature moment: change the number of guests and the drawn crowd, the rates, the beds
@@ -9,28 +10,6 @@ import WeekendBed from './WeekendBed.astro';
 const guests = weekendHome.guests;
 const startGroup = weekendGroups.find((group) => guests.start <= group.max) ?? weekendGroups[0];
 
-/* Twelve drawn guests: scale (kids are shorter), hair, top. */
-const hair = {
-  short: 'M15 18c0-13 18-13 18 0-5-4-13-4-18 0z',
-  long: 'M14 30c-3-26 23-26 20 0l-4-2c2-8 0-12-6-12s-8 4-6 12z',
-  bun: 'M15 18c0-13 18-13 18 0-5-4-13-4-18 0zM24 8a4 4 0 1 1 .1 0z',
-  cap: 'M14 16c0-12 20-12 20 0h7v2H14z',
-  curly: 'M14 20c-4-4 0-8 2-8 0-5 7-6 8-3 2-3 8-1 8 3 3 0 5 5 2 8-4-5-16-5-20 0z',
-} as const;
-const people: readonly { scale: number; hair: keyof typeof hair; top: 'plain' | 'navy' | 'butter' }[] = [
-  { scale: 1, hair: 'long', top: 'plain' },
-  { scale: 1.06, hair: 'short', top: 'navy' },
-  { scale: 0.68, hair: 'curly', top: 'plain' },
-  { scale: 0.6, hair: 'cap', top: 'navy' },
-  { scale: 0.92, hair: 'bun', top: 'butter' },
-  { scale: 0.98, hair: 'cap', top: 'plain' },
-  { scale: 1.04, hair: 'curly', top: 'navy' },
-  { scale: 0.96, hair: 'long', top: 'butter' },
-  { scale: 1.08, hair: 'short', top: 'plain' },
-  { scale: 0.94, hair: 'bun', top: 'navy' },
-  { scale: 0.72, hair: 'long', top: 'butter' },
-  { scale: 1.02, hair: 'curly', top: 'plain' },
-];
 ---
 
 <section id="guests" class="wh-guests" aria-labelledby="guests-title" data-weekend-guests data-min={guests.min} data-max={guests.max} data-start={guests.start}>
@@ -93,6 +72,8 @@ const people: readonly { scale: number; hair: keyof typeof hair; top: 'plain' | 
 </section>
 
 <script>
+  import { fillBeds, onReturn, readGroup, saveGroup } from './guest-group';
+
   document.querySelectorAll<HTMLElement>('[data-weekend-guests]').forEach((root) => {
     const minus = root.querySelector<HTMLButtonElement>('[data-minus]');
     const plus = root.querySelector<HTMLButtonElement>('[data-plus]');
@@ -103,7 +84,9 @@ const people: readonly { scale: number; hair: keyof typeof hair; top: 'plain' | 
 
     const min = Number(root.dataset.min);
     const max = Number(root.dataset.max);
-    let guests = Number(root.dataset.start);
+    const start = Number(root.dataset.start);
+    const beds = Array.from(root.querySelectorAll<HTMLElement>('[data-bed]'));
+    let guests = start;
     stepper.hidden = false;
     summary.hidden = false;
 
@@ -124,10 +107,9 @@ const people: readonly { scale: number; hair: keyof typeof hair; top: 'plain' | 
         group.querySelector('button')?.setAttribute('aria-pressed', String(group === current));
       });
 
-      let left = guests;
-      root.querySelectorAll<HTMLElement>('[data-bed]').forEach((bed) => {
-        const here = Math.min(left, Number(bed.dataset.bed));
-        left -= here;
+      const sleeping = fillBeds(guests, beds.map((bed) => Number(bed.dataset.bed)));
+      beds.forEach((bed, i) => {
+        const here = sleeping[i];
         bed.classList.toggle('is-empty', here === 0);
         const state = bed.querySelector('[data-state]');
         if (state) state.textContent = here ? `${here} sleeping here` : 'Spare, use it for bags';
@@ -142,11 +124,17 @@ const people: readonly { scale: number; hair: keyof typeof hair; top: 'plain' | 
     };
     const set = (next: number) => {
       guests = Math.min(max, Math.max(min, next));
+      saveGroup(guests);
+      render();
+    };
+    const restore = () => {
+      guests = readGroup(min, max, start);
       render();
     };
     minus.addEventListener('click', () => set(guests - 1));
     plus.addEventListener('click', () => set(guests + 1));
     root.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((button) => button.addEventListener('click', () => set(Number(button.dataset.set))));
-    render();
+    onReturn(restore);
+    restore();
   });
 </script>

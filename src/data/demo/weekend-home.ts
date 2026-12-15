@@ -189,7 +189,7 @@ const path = (id: SampleSitePageId) => getWeekendPage(id).path;
 /* ---------------------------------------------------------------- photo slots */
 
 export type WeekendGroupId = 'small' | 'barkada' | 'full';
-export type WeekendRoomId = 'living' | 'kitchen' | 'bedroom' | 'shower' | 'pool';
+export type WeekendRoomId = 'main' | 'family' | 'bunk' | 'living' | 'dining' | 'kitchen' | 'garden' | 'shower' | 'pool' | 'grill';
 
 /**
  * Where each photo appears. Rules: the pool is never a hero or page header; a photo appears at most
@@ -199,7 +199,8 @@ export const weekendPhotoSlots = {
   hero: 'exterior',
   highlights: { small: 'bedroom', barkada: 'kitchen', full: 'living-room' },
   garden: { main: 'garden-shower', inset: 'pool' },
-  rooms: { living: 'living-room', kitchen: 'kitchen', bedroom: 'bedroom', shower: 'garden-shower', pool: 'pool' },
+  /** Rooms without a photograph show their drawing instead; never stand in a photo of another room. */
+  rooms: { main: 'bedroom', living: 'living-room', kitchen: 'kitchen', shower: 'garden-shower', pool: 'pool' },
   pageHeaders: {
     property: 'living-room',
     gallery: 'bedroom',
@@ -212,7 +213,7 @@ export const weekendPhotoSlots = {
   hero: WeekendPhotoSlug;
   highlights: Record<WeekendGroupId, WeekendPhotoSlug>;
   garden: Record<'main' | 'inset', WeekendPhotoSlug>;
-  rooms: Record<WeekendRoomId, WeekendPhotoSlug>;
+  rooms: Partial<Record<WeekendRoomId, WeekendPhotoSlug>>;
   pageHeaders: Record<Exclude<SampleSitePageId, 'home'>, WeekendPhotoSlug>;
   arrival: WeekendPhotoSlug;
 };
@@ -295,28 +296,64 @@ export const weekendGroups = [
 
 /** Listed in the order the house fills up. */
 export const weekendBedrooms = [
-  { name: 'Main bedroom', beds: '1 queen bed', sleeps: 2 },
-  { name: 'Family room', beds: '2 double beds', sleeps: 4 },
-  { name: 'Bunk room', beds: '2 bunk beds', sleeps: 4 },
-  { name: 'Garden room', beds: '1 queen bed', sleeps: 2 },
+  { name: 'Main bedroom', beds: '1 queen bed', sleeps: 2, place: 'in the main bedroom' },
+  { name: 'Family room', beds: '2 double beds', sleeps: 4, place: 'in the family room' },
+  { name: 'Bunk room', beds: '2 bunk beds', sleeps: 4, place: 'in the bunks' },
+  { name: 'Garden room', beds: '1 queen bed', sleeps: 2, place: 'in the garden room' },
 ] as const;
 
 export interface WeekendRoom {
   id: WeekendRoomId;
-  /** Short label inside the drawn house. */
+  /** Label inside the drawn house. */
   tab: string;
   title: string;
   text: string;
   has: readonly string[];
+  /** Describes the drawing shown when the room has no photograph. */
+  drawingAlt: string;
 }
 
+/** Reading order of the drawn house: top floor, ground floor, garden. */
 export const weekendRooms = [
+  {
+    id: 'main',
+    tab: 'Main bedroom',
+    title: 'The main bedroom',
+    text: 'A four-poster with white curtains, tucked under the high timber roof.',
+    has: ['Queen bed, sleeps 2', 'Air-conditioning', 'TV'],
+    drawingAlt: 'Drawing of a four-poster bed with curtains',
+  },
+  {
+    id: 'family',
+    tab: 'Family room',
+    title: 'The family room',
+    text: 'Two double beds side by side, so the kids can stay close.',
+    has: ['2 double beds, sleeps 4', 'Air-conditioning'],
+    drawingAlt: 'Drawing of two double beds side by side',
+  },
+  {
+    id: 'bunk',
+    tab: 'Bunk room',
+    title: 'The bunk room',
+    text: 'Four bunks for the late talkers. Top ones go to whoever calls them first.',
+    has: ['2 bunk beds, sleeps 4', 'Air-conditioning'],
+    drawingAlt: 'Drawing of two bunk beds with ladders',
+  },
   {
     id: 'living',
     tab: 'Living',
     title: 'The living room',
     text: 'Open on one side to the garden, with fans overhead. This is where everyone ends up.',
-    has: ['Long corner sofa', 'Dining table right behind it', 'Wi-Fi'],
+    has: ['Long corner sofa', 'Ceiling fans', 'Wi-Fi'],
+    drawingAlt: 'Drawing of a long sofa under a ceiling fan',
+  },
+  {
+    id: 'dining',
+    tab: 'Dining',
+    title: 'The dining table',
+    text: 'Right behind the sofa, so dinner and the conversation carry on together.',
+    has: ['Dining table', 'Plates and glasses in the kitchen'],
+    drawingAlt: 'Drawing of a dining table with two chairs',
   },
   {
     id: 'kitchen',
@@ -324,13 +361,15 @@ export const weekendRooms = [
     title: 'The kitchen',
     text: 'Set up for people who actually cook. Bring your own food and take over.',
     has: ['Gas hob, fridge and rice cooker', 'Coffee maker and blender', 'Cookware, plates and glasses'],
+    drawingAlt: 'Drawing of a kitchen with a fridge, a hob and shelves',
   },
   {
-    id: 'bedroom',
-    tab: 'Bedroom',
-    title: 'The main bedroom',
-    text: 'A four-poster with white curtains, tucked under the high timber roof.',
-    has: ['Queen bed', 'Air-conditioning', 'TV'],
+    id: 'garden',
+    tab: 'Garden room',
+    title: 'The garden room',
+    text: 'A queen bed for two. The last room to fill up, so small groups get a spare.',
+    has: ['Queen bed, sleeps 2', 'Air-conditioning'],
+    drawingAlt: 'Drawing of a double bed beside glass doors',
   },
   {
     id: 'shower',
@@ -338,6 +377,7 @@ export const weekendRooms = [
     title: 'The garden shower',
     text: 'Open air, walled in by plants. Good after the garden, better after the kids.',
     has: ['Outdoors, in the garden', 'On top of the three bathrooms inside'],
+    drawingAlt: 'Drawing of an outdoor shower between plants',
   },
   {
     id: 'pool',
@@ -345,6 +385,15 @@ export const weekendRooms = [
     title: 'The garden pool',
     text: 'A small one along the lawn, for cooling off between meals.',
     has: ['Loungers beside it', 'No lifeguard, so please watch the children'],
+    drawingAlt: 'Drawing of a small pool with two loungers',
+  },
+  {
+    id: 'grill',
+    tab: 'Grill',
+    title: 'The charcoal grill',
+    text: 'Light it early. People start wandering over once they smell it.',
+    has: ['Charcoal grill, out in the garden', 'Cookware and plates in the kitchen'],
+    drawingAlt: 'Drawing of a charcoal grill with smoke rising',
   },
 ] as const satisfies readonly WeekendRoom[];
 
@@ -400,7 +449,7 @@ export const weekendHome = {
   },
 
   housePage: {
-    rooms: { heading: 'Pick a room, the light’s on', lead: 'Tap any room in the house, or step out to the garden.' },
+    rooms: { heading: 'Pick a room, the light’s on', lead: 'Tap any room in the house, or step out to the garden.', duskLabel: 'Lights off' },
     bedrooms: { heading: 'Four bedrooms, twelve sleepers', lead: 'All four are air-conditioned. Linen and towels are ready when you arrive.' },
   },
 

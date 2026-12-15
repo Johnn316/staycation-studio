@@ -1,49 +1,130 @@
 ---
 import { Image } from 'astro:assets';
-import { getWeekendPhoto, weekendHome, weekendPhotoSlots, weekendRooms, type WeekendRoomId } from '../../../data/demo/weekend-home';
+import { getWeekendPhoto, weekendBedrooms, weekendHome, weekendPhotoSlots, weekendRooms, type WeekendPhotoSlug, type WeekendRoomId } from '../../../data/demo/weekend-home';
+import { drawings, FLOOR, hangingLamp } from './room-drawings';
 
 /*
- * Room explorer: a drawn cutaway house whose rooms light up and change the photo beside it.
- * Tab semantics are added by the script; without it every room is simply listed below the drawing.
+ * Room explorer: a drawn cutaway house. Choosing a room turns its light on and changes the card beside it;
+ * the guests chosen on Home are asleep in the beds. The artwork is decorative, and a real button sits over
+ * each room. Without the script the buttons and controls stay hidden and every room is simply listed.
  */
 const content = weekendHome.housePage.rooms;
-const drawings: Record<WeekendRoomId, string> = {
-  living: 'M12 84V66q0-8 8-8h52q8 0 8 8v18M12 74h68M20 58V46q0-6 6-6h40q6 0 6 6v12M46 40v18M46 4v12M30 18h32',
-  kitchen: 'M8 84V54h76v30M32 54v30M58 54v30M10 28h72M18 28V16h10v12M36 28V18h8v10M54 28V14h12v14M62 54v-8h14v8M66 46v-5h6',
-  bedroom: 'M12 84V22h68v62M12 64h68v12H12zM18 64v-6q0-4 4-4h14q4 0 4 4v6M12 22q18 4 12 34M80 22q-18 4-12 34M46 4v8M34 12h24',
-  shower: 'M34 84V20h26M60 20v8M52 28h16M54 36v8M60 38v10M66 36v8M12 84q-4-24 8-36q8 14 0 36M80 84q-6-14 2-26q8 12 4 26',
-  pool: 'M6 66q7-7 14 0t14 0t14 0t14 0t14 0t12 0M10 78q7-6 14 0t14 0t14 0t14 0t14 0M60 54V34q0-6 7-6M74 54V34q0-6 7-6M60 42h14',
+const guests = weekendHome.guests;
+const first: WeekendRoomId = 'main';
+const photos: Partial<Record<WeekendRoomId, WeekendPhotoSlug>> = weekendPhotoSlots.rooms;
+
+/* Where each room sits in the 700 by 690 drawing, and where its light falls from (half: half the window's width; 0 outdoors). */
+const W = 700;
+const H = 690;
+const places: Record<WeekendRoomId, { x: number; y: number; w: number; h: number; light: { x: number; y: number; half: number } }> = {
+  main: { x: 30, y: 166, w: 213, h: 165, light: { x: 23, y: 49, half: 15 } },
+  family: { x: 243, y: 166, w: 214, h: 165, light: { x: 106, y: 22, half: 18 } },
+  bunk: { x: 457, y: 166, w: 213, h: 165, light: { x: 106, y: 48, half: 12 } },
+  living: { x: 30, y: 331, w: 148, h: 165, light: { x: 115, y: 37, half: 21 } },
+  dining: { x: 178, y: 331, w: 134, h: 165, light: { x: 116, y: 43, half: 14 } },
+  kitchen: { x: 312, y: 331, w: 145, h: 165, light: { x: 68, y: 42, half: 16 } },
+  garden: { x: 457, y: 331, w: 213, h: 165, light: { x: 168, y: 66, half: 25 } },
+  shower: { x: 30, y: 504, w: 200, h: 186, light: { x: 100, y: 76, half: 0 } },
+  pool: { x: 230, y: 504, w: 240, h: 186, light: { x: 120, y: 82, half: 0 } },
+  grill: { x: 470, y: 504, w: 200, h: 186, light: { x: 100, y: 76, half: 0 } },
 };
-const rooms = weekendRooms.map((room) => ({ ...room, photo: getWeekendPhoto(weekendPhotoSlots.rooms[room.id]), drawing: drawings[room.id] }));
+const rooms = weekendRooms.map((room) => {
+  const slug = photos[room.id];
+  return { ...room, place: places[room.id], outdoors: places[room.id].light.half === 0, photo: slug && getWeekendPhoto(slug) };
+});
+const indoors = rooms.filter((room) => !room.outdoors);
+const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(3)}%`;
+const bedrooms = JSON.stringify(weekendBedrooms.map(({ sleeps, place }) => ({ sleeps, place })));
 ---
 
-<section class="wh-section wh-section--white" aria-labelledby="rooms-title" data-weekend-rooms>
+<section class="wh-section wh-section--white" aria-labelledby="rooms-title" data-weekend-rooms data-min={guests.min} data-max={guests.max} data-start={guests.start} data-bedrooms={bedrooms}>
   <div class="wh-wrap">
-    <div class="wh-head" data-reveal>
+    <div class="wh-head wh-head--rooms" data-reveal>
       <h2 id="rooms-title">{content.heading}</h2>
       <p class="wh-lead">{content.lead}</p>
     </div>
+
+    <div class="wh-tonight" data-tonight hidden>
+      <p role="status" data-sleep-line></p>
+      <div class="wh-tonight__controls">
+        <div class="wh-stepper wh-stepper--quiet" role="group" aria-label="Number of guests">
+          <button type="button" class="wh-round" data-minus aria-label="One guest fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+          <strong data-count>{guests.start}</strong>
+          <button type="button" class="wh-round" data-plus aria-label="One guest more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
+        </div>
+        <button type="button" class="wh-switch" role="switch" aria-checked="false" data-dusk>
+          <span class="wh-switch__track" aria-hidden="true"><span></span></span>{content.duskLabel}
+        </button>
+      </div>
+    </div>
+
     <div class="wh-explorer">
-      <div class="wh-cutaway" data-reveal>
-        <svg class="wh-roof" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true">
-          <path class="wh-roof__shape" d="M3 90 60 8q4-5 12-5h156q8 0 12 5l57 82z" />
-          <path class="wh-roof__lines" d="M34 46h232M96 4 72 90M150 3v87M204 4l24 86" />
-        </svg>
-        <div class="wh-rooms" data-room-tabs aria-label="Rooms of the house">
-          {rooms.map((room, index) => (
-            <button type="button" class:list={['wh-room', `wh-room--${room.id}`, { 'is-lit': index === 0 }]} id={`room-tab-${room.id}`} aria-controls={`room-${room.id}`} data-room-tab>
-              <svg viewBox="0 0 92 88" aria-hidden="true"><path d={room.drawing} /></svg>
-              <span>{room.tab}</span>
-            </button>
-          ))}
+      <div class="wh-scene" data-reveal>
+        <div class="wh-scene__art" style={`aspect-ratio:${W}/${H}`}>
+          <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="wh-lamp"><stop offset="0" class="lamp" /><stop offset="0.45" class="lamp" stop-opacity="0.55" /><stop offset="1" class="lamp" stop-opacity="0" /></radialGradient>
+              <radialGradient id="wh-lantern"><stop offset="0" class="butter" /><stop offset="0.7" class="butter" /><stop offset="1" class="butter" stop-opacity="0" /></radialGradient>
+              <linearGradient id="wh-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="lamp" /><stop offset="1" class="lamp" stop-opacity="0.15" /></linearGradient>
+              <pattern id="wh-tiles" width="28" height="36" patternUnits="userSpaceOnUse" y="22"><path d="M0 0q0 15 14 15T28 0M-14 18q0 15 14 15t14-15q0 15 14 15t14-15" /></pattern>
+            </defs>
+
+            <g class="wh-sky-day" transform="translate(-10 -4)">
+              <path d="M70 22v-9M42 34l-6-7M98 34l6-7M30 62h-9M42 90l-6 7M98 90l6 7" />
+              <circle cx="70" cy="62" r="24" />
+              <path class="wh-cloud" d="M638 62h56q12 0 12-11t-13-11q-3-15-19-15-14 0-18 13-16-2-18 12 0 12 0 12z" />
+            </g>
+            <g class="wh-sky-dusk">
+              <path d="M62 32a28 28 0 1 0 14 44 30 30 0 0 1-14-44z" />
+              <path d="M116 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM612 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM664 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM26 120l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM572 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2zM668 18l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" />
+            </g>
+
+            <rect class="wh-lawn" x="-10" y="496" width="720" height="210" />
+            <path class="wh-grass" d="M10 520q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8M230 514q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8M456 522q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8M676 552q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8M10 632q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8M230 660q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8M456 646q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8M678 642q5 2 6 8 0-7 0-12 0 5 0 12 1-6 6-8" />
+
+            {indoors.map(({ id, place }) => <rect class="wh-cell wh-wall" data-cell={id} x={place.x} y={place.y} width={place.w} height={place.h} />)}
+            {rooms.map(({ id, place, outdoors }) => {
+              const x = place.x + place.light.x;
+              const y = place.y + place.light.y;
+              const half = place.light.half;
+              return (
+                <g class="wh-glow" data-cell={id}>
+                  <ellipse cx={x} cy={y} rx={outdoors ? place.w * 0.54 : 150} ry={outdoors ? 92 : 120} fill={outdoors ? 'url(#wh-lantern)' : 'url(#wh-lamp)'} />
+                  {!outdoors && <path d={`M${x - half} ${y + 14}H${x + half}L${x + half + 26} ${place.y + FLOOR}H${x - half - 26}z`} fill="url(#wh-beam)" />}
+                </g>
+              );
+            })}
+            <path class="wh-roof" d="M14 160 148 34q7-6 16-6h372q9 0 16 6l134 126z" />
+            <path d="M14 160 148 34q7-6 16-6h372q9 0 16 6l134 126z" fill="url(#wh-tiles)" />
+            {rooms.map(({ id, place }) => <g class="wh-cell wh-art" data-cell={id} transform={`translate(${place.x} ${place.y})`} set:html={drawings[id]} />)}
+
+            <path class="wh-frame wh-frame--thin" d={`M30 ${166 + FLOOR}h640M30 ${331 + FLOOR}h640`} />
+            <path class="wh-frame" d="M30 166v330M670 166v330M30 331h640M243 166v165M457 166v330M178 331v165M312 331v165M-10 496h720" />
+            <rect class="wh-eaves" x="6" y="156" width="688" height="12" rx="6" />
+          </svg>
+
+          <div class="wh-spots" role="toolbar" aria-label="Rooms of the house" data-spots hidden>
+            {rooms.map(({ id, tab, place }) => (
+              <button type="button" class="wh-spot" id={`spot-${id}`} data-spot={id} aria-controls={`room-${id}`} aria-pressed={id === first ? 'true' : 'false'} style={`left:${pct(place.x, W)};top:${pct(place.y, H)};width:${pct(place.w, W)};height:${pct(place.h, H)}`}>
+                <span>{tab}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
+
       <div class="wh-panels">
-        {rooms.map((room, index) => (
-          <div class:list={['wh-panel', { 'is-open': index === 0 }]} id={`room-${room.id}`} data-room-panel>
-            <div class="wh-panel__photo">
-              <Image src={room.photo.src} alt={room.photo.alt} widths={[480, 720, 1080]} sizes="(min-width: 64rem) 42vw, 100vw" format="webp" quality={75} loading="lazy" style={`object-position:${room.photo.focalPoint}`} />
-            </div>
+        {rooms.map((room) => (
+          <div class:list={['wh-panel', { 'is-open': room.id === first }]} id={`room-${room.id}`} data-panel={room.id}>
+            {room.photo ? (
+              <div class="wh-panel__photo">
+                <Image src={room.photo.src} alt={room.photo.alt} widths={[480, 720, 1080]} sizes="(min-width: 64rem) 42vw, 100vw" format="webp" quality={75} loading="lazy" style={`object-position:${room.photo.focalPoint}`} />
+              </div>
+            ) : (
+              <div class="wh-panel__photo wh-panel__photo--drawn">
+                <svg class="wh-art" viewBox={`-6 -8 ${room.place.w + 12} ${room.outdoors ? 152 : FLOOR + 9}`} preserveAspectRatio="xMidYMax meet" role="img" aria-label={room.drawingAlt} set:html={drawings[room.id] + (room.outdoors ? '' : hangingLamp(room.id === 'dining' ? null : room.place.w / 2))} />
+              </div>
+            )}
             <div class="wh-panel__text">
               <h3>{room.title}</h3>
               <p>{room.text}</p>
@@ -57,42 +138,103 @@ const rooms = weekendRooms.map((room) => ({ ...room, photo: getWeekendPhoto(week
 </section>
 
 <script>
+  import { fillBeds, onReturn, readGroup, saveGroup } from './guest-group';
+
   document.querySelectorAll<HTMLElement>('[data-weekend-rooms]').forEach((root) => {
-    const list = root.querySelector<HTMLElement>('[data-room-tabs]');
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-room-tab]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-room-panel]'));
-    if (!list || !tabs.length || tabs.length !== panels.length) return;
+    const toolbar = root.querySelector<HTMLElement>('[data-spots]');
+    const spots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-spot]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const cells = Array.from(root.querySelectorAll<SVGElement>('[data-cell]'));
+    const tonight = root.querySelector<HTMLElement>('[data-tonight]');
+    const line = root.querySelector<HTMLElement>('[data-sleep-line]');
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const minus = root.querySelector<HTMLButtonElement>('[data-minus]');
+    const plus = root.querySelector<HTMLButtonElement>('[data-plus]');
+    const dusk = root.querySelector<HTMLButtonElement>('[data-dusk]');
+    if (!toolbar || !spots.length || spots.length !== panels.length || !tonight || !line || !count || !minus || !plus || !dusk) return;
 
-    const open = (index: number, focus = false) => {
-      tabs.forEach((tab, i) => {
-        tab.setAttribute('aria-selected', String(i === index));
-        tab.tabIndex = i === index ? 0 : -1;
-        tab.classList.toggle('is-lit', i === index);
+    /* Rooms: one lit at a time. A toolbar, so Tab enters once and the arrow keys move between rooms. */
+    const light = (spot: HTMLButtonElement, focus = false) => {
+      const id = spot.dataset.spot;
+      spots.forEach((item) => {
+        item.setAttribute('aria-pressed', String(item === spot));
+        item.tabIndex = item === spot ? 0 : -1;
       });
-      panels.forEach((panel, i) => {
-        panel.classList.toggle('is-open', i === index);
-        panel.inert = i !== index;
+      cells.forEach((cell) => cell.classList.toggle('is-lit', cell.dataset.cell === id));
+      panels.forEach((panel) => {
+        panel.classList.toggle('is-open', panel.dataset.panel === id);
+        panel.inert = panel.dataset.panel !== id;
       });
-      if (focus) tabs[index].focus();
+      if (focus) spot.focus();
     };
-
-    list.setAttribute('role', 'tablist');
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('role', 'tab');
-      tab.addEventListener('click', () => open(i));
-      panels[i].setAttribute('role', 'tabpanel');
-      panels[i].setAttribute('aria-labelledby', tab.id);
-      panels[i].tabIndex = 0;
-    });
-    list.addEventListener('keydown', (event) => {
-      const now = tabs.findIndex((tab) => tab === document.activeElement);
-      const moves: Record<string, number> = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: tabs.length - 1 };
-      const next = moves[event.key];
-      if (next === undefined || now < 0) return;
+    /* Up and down go to the room that overlaps most on the next level. */
+    const vertical = (from: HTMLButtonElement, direction: 1 | -1) => {
+      const a = from.getBoundingClientRect();
+      const beyond = spots
+        .map((spot) => ({ spot, box: spot.getBoundingClientRect() }))
+        .filter(({ box }) => direction * (box.top - a.top) > 8)
+        .sort((x, y) => direction * (x.box.top - y.box.top));
+      const overlap = (box: DOMRect) => Math.min(a.right, box.right) - Math.max(a.left, box.left);
+      return beyond.filter(({ box }) => Math.abs(box.top - beyond[0].box.top) < 8).sort((x, y) => overlap(y.box) - overlap(x.box))[0]?.spot;
+    };
+    spots.forEach((spot) => spot.addEventListener('click', () => light(spot)));
+    toolbar.addEventListener('keydown', (event) => {
+      const now = spots.findIndex((spot) => spot === document.activeElement);
+      if (now < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+      const moves: Record<string, () => HTMLButtonElement | undefined> = {
+        ArrowRight: () => spots[(now + 1) % spots.length],
+        ArrowLeft: () => spots[(now - 1 + spots.length) % spots.length],
+        ArrowDown: () => vertical(spots[now], 1),
+        ArrowUp: () => vertical(spots[now], -1),
+        Home: () => spots[0],
+        End: () => spots[spots.length - 1],
+      };
+      const move = moves[event.key];
+      if (!move) return;
       event.preventDefault();
-      open((next + tabs.length) % tabs.length, true);
+      const next = move();
+      if (next) light(next, true);
     });
+
+    /* Guests: the group chosen on Home, put to bed. */
+    const bedrooms = JSON.parse(root.dataset.bedrooms ?? '[]') as { sleeps: number; place: string }[];
+    const min = Number(root.dataset.min);
+    const max = Number(root.dataset.max);
+    const start = Number(root.dataset.start);
+    let guests = start;
+    const render = () => {
+      count.textContent = String(guests);
+      const parts = fillBeds(guests, bedrooms.map((room) => room.sleeps)).flatMap((here, i) => (here ? [`${here} ${bedrooms[i].place}`] : []));
+      const last = parts.pop();
+      line.textContent = `Your ${guests}: ${parts.length ? `${parts.join(', ')} and ${last}` : last}.`;
+      root.querySelectorAll<SVGElement>('[data-sleeper]').forEach((person) => person.classList.toggle('is-here', Number(person.dataset.sleeper) < guests));
+      // aria-disabled (not disabled), so keyboard focus is never dropped at either limit.
+      minus.setAttribute('aria-disabled', String(guests <= min));
+      plus.setAttribute('aria-disabled', String(guests >= max));
+    };
+    const set = (next: number) => {
+      guests = Math.min(max, Math.max(min, next));
+      saveGroup(guests);
+      render();
+    };
+    const restore = () => {
+      guests = readGroup(min, max, start);
+      render();
+    };
+    minus.addEventListener('click', () => set(guests - 1));
+    plus.addEventListener('click', () => set(guests + 1));
+    onReturn(restore);
+
+    dusk.addEventListener('click', () => {
+      const on = dusk.getAttribute('aria-checked') !== 'true';
+      dusk.setAttribute('aria-checked', String(on));
+      root.classList.toggle('is-dusk', on);
+    });
+
+    restore();
+    light(spots.find((spot) => spot.getAttribute('aria-pressed') === 'true') ?? spots[0]);
+    toolbar.hidden = false;
+    tonight.hidden = false;
     root.classList.add('is-enhanced');
-    open(0);
   });
 </script>

@@ -179,40 +179,108 @@
 }
 
 /* ------------------------------------------------------------ room explorer */
-.wh-explorer { display: grid; gap: 2rem; }
-.wh-cutaway { display: flex; flex-direction: column; }
-.wh-roof { display: block; width: 100%; height: clamp(4.5rem, 12vw, 8.5rem); margin-bottom: -3px; overflow: visible; }
-.wh-roof path { fill: none; stroke: var(--wh-navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.wh-roof .wh-roof__lines { stroke-width: 1.5; }
-.wh-rooms { display: grid; grid-template-columns: repeat(6, 1fr); }
-.wh-room { display: grid; grid-column: span 2; gap: 0.25rem; min-width: 0; margin: 0 -1.5px; padding: 0.75rem 0.25rem 0.5rem; border: 3px solid var(--wh-navy); background: var(--wh-white); text-align: center; transition: background-color 140ms; }
-.wh-room span { font-weight: 700; line-height: 1.5; }
-.wh-room svg { width: min(100%, 7.5rem); margin-inline: auto; overflow: visible; transform-origin: 50% 100%; fill: none; stroke: var(--wh-navy); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms var(--wh-spring); }
-.wh-room:hover svg { transform: scale(1.06); }
-.wh-room:active svg { transform: scale(0.94); }
-.wh-room.is-lit { background: var(--wh-butter); }
-.wh-room.is-lit span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
-.wh-room:focus-visible { z-index: 1; }
-.wh-room--shower, .wh-room--pool { grid-column: span 3; margin-top: -3px; border-style: dashed; }
-[data-weekend-rooms]:not(.is-enhanced) .wh-room { pointer-events: none; }
-/* Wider screens: the garden sits beside the house, outside the roof. */
-@media (min-width: 40rem) {
-  .wh-roof { width: 60%; }
-  .wh-rooms { grid-template-columns: repeat(5, 1fr); border-bottom: 3px solid var(--wh-navy); }
-  .wh-room, .wh-room--shower, .wh-room--pool { grid-column: span 1; margin-block: 0 -3px; padding-top: 1.25rem; }
-  .wh-room--shower, .wh-room--pool { border-color: transparent transparent var(--wh-navy); border-style: solid; }
-}
-.wh-panels { display: grid; gap: 2rem; }
-.wh-panel { overflow: hidden; border-radius: var(--wh-radius); background: var(--wh-butter); }
-.wh-panel__photo { aspect-ratio: 4 / 3; overflow: hidden; }
+/*
+ * The drawing reads --line, --wall, --cloth, --paper and --pane from its nearest .wh-cell, so "lit" and
+ * "dusk" only change variables. --lamp is light, never text or a control.
+ */
+[data-weekend-rooms] { --lamp: #ffd057; --line: var(--wh-navy); --wall: var(--wh-white); --cloth: var(--wh-butter); --paper: var(--wh-white); --pane: #e3e7f5; --lawn: #fffaea; --roof: var(--wh-navy); --tile: rgb(255 233 168 / 0.38); }
+[data-weekend-rooms].is-dusk { --line: #cdd3ee; --wall: #2c3560; --cloth: #434e80; --paper: #36406f; --pane: #e9b848; --lawn: #222a4e; --roof: #11162c; --tile: rgb(205 211 238 / 0.3); }
+[data-weekend-rooms] :is(.wh-cell.is-lit, .wh-panel__photo--drawn) { --line: var(--wh-navy); --wall: var(--wh-butter); --cloth: #ffdc85; --paper: var(--wh-white); --pane: #fff6d6; }
+
+.wh-tonight { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.wh-tonight[hidden], .wh-spots[hidden] { display: none; }
+.wh-tonight > p { flex: 1 1 24rem; max-width: 44rem; font-size: 1.1875rem; font-weight: 600; text-wrap: pretty; }
+.wh-tonight__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.wh-stepper--quiet { gap: 0.25rem; }
+.wh-stepper--quiet .wh-round { width: 2.75rem; height: 2.75rem; border-color: var(--wh-navy); background: transparent; color: var(--wh-navy); }
+.wh-stepper--quiet strong { min-width: 1.6em; font-size: 1.75rem; text-align: center; vertical-align: baseline; }
+.wh-switch { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.25rem 1.25rem 0.25rem 0.5rem; border: 2px solid var(--wh-navy); border-radius: 99px; background: var(--wh-white); font-weight: 700; transition: background-color 200ms, color 200ms; }
+.wh-switch__track { display: block; width: 2.75rem; padding: 0.1875rem; border-radius: 99px; background: var(--wh-navy); transition: background-color 200ms; }
+.wh-switch__track span { display: block; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--wh-butter); transition: transform 260ms var(--wh-spring), box-shadow 200ms, background-color 200ms; }
+.wh-switch[aria-checked='true'] { background: var(--wh-navy); color: var(--wh-white); }
+.wh-switch[aria-checked='true'] .wh-switch__track { background: var(--wh-butter); }
+/* The knob turns from a sun into a crescent. */
+.wh-switch[aria-checked='true'] .wh-switch__track span { background: transparent; box-shadow: inset -0.375rem -0.125rem 0 var(--wh-navy); transform: translateX(1.125rem); }
+
+.wh-explorer { display: grid; gap: 1.5rem; }
+/* Any height beyond the drawing becomes more sky, so the scene always matches the card beside it. */
+.wh-scene { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; overflow: hidden; border-radius: var(--wh-radius); background: var(--wh-butter); }
+.wh-scene::before { position: absolute; inset: 0; background: linear-gradient(#1a2144, #4a4f86 72%); opacity: 0; transition: opacity 300ms; content: ''; }
+.is-dusk .wh-scene::before { opacity: 1; }
+.wh-scene__art { position: relative; width: 100%; }
+.wh-scene__art > svg { display: block; width: 100%; height: 100%; }
+.wh-art, .wh-frame, .wh-grass, .wh-sky-day { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 200ms; }
+.wh-art .c { fill: var(--cloth); }
+.wh-art .p { fill: var(--paper); }
+.wh-art .g { fill: var(--pane); }
+.wh-art .w { fill: color-mix(in srgb, var(--line) 14%, var(--paper)); }
+.wh-art .s { fill: var(--line); }
+.wh-art .t { fill: #1c2340; }
+.wh-art .face { fill: var(--face, var(--wh-white)); }
+/* In dark rooms the sleepers stay dark-haired, with moonlit faces. */
+.is-dusk .wh-cell:not(.is-lit) .wh-sleeper { --line: #11162c; --face: #b9c2e6; }
+.wh-art :is(.c, .p, .g, .w, .s) { transition: fill 200ms; }
+.wh-wall { fill: var(--wall); transition: fill 200ms; }
+.wh-lawn { fill: var(--lawn); transition: fill 300ms; }
+.wh-grass { opacity: 0.5; }
+.wh-frame { stroke-width: 4; }
+.wh-frame--thin { stroke-width: 2; }
+.wh-roof, .wh-eaves { fill: var(--roof); stroke: var(--line); stroke-width: 4; stroke-linejoin: round; transition: fill 300ms; }
+.wh-eaves { stroke-width: 2.5; }
+.wh-scene pattern path { fill: none; stroke: var(--tile); stroke-width: 2; }
+.wh-scene stop.lamp { stop-color: var(--lamp); }
+.wh-scene stop.butter { stop-color: var(--wh-butter); }
+.wh-sky-day circle, .wh-cloud { fill: var(--wh-white); }
+.wh-sky-day, .wh-sky-dusk { transition: opacity 300ms; }
+.wh-sky-dusk { fill: var(--wh-butter); opacity: 0; }
+.is-dusk .wh-sky-dusk { opacity: 1; }
+.is-dusk .wh-sky-day { opacity: 0; }
+.wh-glow { opacity: 0; transition: opacity 260ms; }
+.wh-glow.is-lit { opacity: 1; }
+
+/* Guests asleep: they pop up from under the blanket. */
+.wh-sleeper { opacity: 0; transform: translateY(10px); transition: transform 320ms var(--wh-spring), opacity 140ms; }
+.wh-sleeper.is-here { opacity: 1; transform: none; }
+
+/* One real button over each room. */
+.wh-spot { position: absolute; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 0.4%; border: 0; border-radius: 0.375rem; background: transparent; color: var(--line); transition: background-color 160ms; }
+.wh-spot span { padding: 0.0625rem 0.25rem; border-radius: 99px; font-size: 0.875rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; white-space: nowrap; transition: background-color 160ms, color 160ms; }
+/* By day the tint multiplies, so the lines stay crisp underneath. */
+[data-weekend-rooms]:not(.is-dusk) .wh-spot:hover { mix-blend-mode: multiply; }
+.wh-spot:hover { background: rgb(255 208 87 / 0.3); }
+.wh-spot:active { background: rgb(255 208 87 / 0.5); }
+[data-weekend-rooms] .wh-spot[aria-pressed='true'] { background: transparent; mix-blend-mode: normal; }
+.wh-spot[aria-pressed='true'] span { background: var(--wh-navy); color: var(--wh-white); }
+/* Two-tone ring: cobalt shows on light rooms, white on dark ones. */
+.wh-spot:focus-visible { z-index: 1; outline-color: var(--wh-cobalt); outline-offset: -6px; box-shadow: inset 0 0 0 3px var(--wh-white); }
+
+.wh-panels { display: grid; gap: 1.5rem; }
+.wh-panel { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--wh-radius); background: var(--wh-butter); }
+.wh-panel__photo { position: relative; flex: 1 1 auto; min-height: 13rem; aspect-ratio: 4 / 3; overflow: hidden; }
+.wh-panel__photo--drawn { border-bottom: 3px solid var(--wh-navy); background: radial-gradient(circle at 50% 35%, #fff6d6, #ffe08f 78%); }
+.wh-panel__photo > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wh-panel__photo--drawn > svg { overflow: visible; inset: auto 6% 0; width: 88%; height: 88%; }
 .wh-panel__text { padding: 1.5rem; }
 .wh-panel__text h3 { margin-bottom: 0.5rem; font-size: 1.75rem; }
+/* While the script loads only the first room shows, so the page does not jump. */
+.wh-js [data-weekend-rooms]:not(.is-enhanced) .wh-panel:not(.is-open) { display: none; }
 .is-enhanced .wh-panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.98); transition: opacity 160ms, visibility 160ms, transform 320ms var(--wh-spring); }
 .is-enhanced .wh-panel.is-open { opacity: 1; visibility: visible; transform: none; }
-@media (min-width: 64rem) {
-  .wh-explorer { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 4rem; }
-  .wh-panel__photo { aspect-ratio: 3 / 2; }
+@media (max-width: 47.99rem) {
+  .wh-head--rooms { margin-bottom: 1.5rem; }
+  .wh-tonight > p { flex-basis: 100%; min-height: 3.2em; font-size: 1.0625rem; }
+  .wh-tonight__controls { flex-wrap: nowrap; gap: 0.5rem; width: 100%; justify-content: space-between; }
+  .wh-tonight .wh-stepper strong { min-width: 1.3em; }
+  .wh-switch { gap: 0.5rem; padding-right: 0.875rem; white-space: nowrap; }
+  /* Edge to edge, so the rooms are as big as a phone allows. */
+  .wh-scene { margin-inline: calc(var(--wh-gutter) * -1); border-radius: 0; }
 }
+@media (min-width: 48rem) { .wh-spot { padding-bottom: 1.4%; } .wh-spot span { padding: 0.125rem 0.75rem; font-size: 1.0625rem; letter-spacing: 0; } }
+@media (min-width: 64rem) {
+  .wh-explorer { grid-template-columns: 1.2fr 1fr; gap: 2rem; }
+  .is-enhanced .wh-panel__photo { aspect-ratio: auto; }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) { .wh-spot span { padding-inline: 0.5rem; font-size: 0.9375rem; } }
 
 /* Drawn ticks, used for every plain list. */
 .wh-ticks { display: grid; gap: 0.5rem; margin-top: 1rem; }
