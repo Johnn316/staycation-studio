@@ -141,7 +141,7 @@ export const studioHome = {
     },
     {
       id: 'staycation-house',
-      availability: { status: 'coming-soon' },
+      availability: { status: 'live', href: '/designs/staycation-house/', siteName: 'Weekend Home' },
       category: 'Staycation House',
       title: 'Warm, useful, and easy to explore.',
       description:
@@ -150,12 +150,12 @@ export const studioHome = {
       variant: 'layered',
       preview: {
         brand: 'Weekend Home',
-        nav: ['Our home', 'Spaces', 'Inquire'],
-        eyebrow: 'Staycation house concept',
-        headline: 'Room for the whole weekend.',
-        supporting: 'A friendly guide to shared spaces, house information, and direct inquiries.',
-        facts: ['Spaces', 'House guide', 'Inquiries'],
-        action: 'Ask about your stay',
+        nav: ['The House', 'Gallery', 'Inquire'],
+        eyebrow: 'Whole garden house',
+        headline: 'Bring everyone.',
+        supporting: 'A whole garden house for up to 12 of your people. From ₱14,000 a night.',
+        facts: ['Up to 12 guests', '4 bedrooms', 'From ₱14,000'],
+        action: 'See who fits',
       },
     },
   ] satisfies readonly StudioDesignPreview[],

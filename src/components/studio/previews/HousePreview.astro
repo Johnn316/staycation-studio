@@ -1,6 +1,10 @@
 ---
+// Miniature of the Weekend Home home page (/designs/staycation-house/): butter split hero with the
+// house exterior, then the guest counter. Caprasimo's CSS covers two subsets, but unicode-range
+// means only the Latin file downloads.
+import '@fontsource/caprasimo/400.css';
 import { Image } from 'astro:assets';
-import houseImage from '../../../assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg';
+import { getWeekendPhoto, weekendPhotoSlots } from '../../../data/demo/weekend-home';
 import type { StudioDesignPreview } from '../../../data/studio/home';
 
 interface Props {
@@ -10,205 +14,117 @@ interface Props {
 }
 
 const { design, density, priority } = Astro.props;
-const primarySizes = density === 'hero'
-  ? '(max-width: 1023px) 52vw, 23vw'
-  : '(max-width: 767px) 52vw, (max-width: 1279px) 24vw, 15vw';
-const secondarySizes = density === 'hero'
-  ? '(max-width: 1023px) 34vw, 14vw'
-  : '(max-width: 767px) 34vw, 11vw';
+const photo = getWeekendPhoto(weekendPhotoSlots.hero);
+const imageSizes = density === 'hero'
+  ? '(max-width: 1023px) 50vw, 22vw'
+  : '(max-width: 767px) 50vw, (max-width: 1279px) 22vw, 14vw';
+/* Simplified guests: height and whether the top is filled. */
+const people = [
+  { height: 100, filled: false },
+  { height: 106, filled: true },
+  { height: 68, filled: false },
+  { height: 60, filled: true },
+  { height: 94, filled: false },
+  { height: 100, filled: true },
+];
 ---
 
-<div class="house-preview" data-density={density} aria-hidden="true">
-  <div class="home-disclosure"><span>Sample Design</span><span>Welcoming home / 03</span></div>
-  <header class="home-header">
-    <strong>{design.preview.brand}</strong>
+<div class="home-mini" data-density={density} aria-hidden="true">
+  <div class="home-mini__bar">Fictional sample · <u>Back to showroom</u></div>
+  <header class="home-mini__header">
+    <span class="home-mini__mark">{design.preview.brand}</span>
     <nav>{design.preview.nav.map((item) => <span>{item}</span>)}</nav>
-    <span class="home-menu">Menu</span>
+    <span class="home-mini__menu">Menu</span>
   </header>
-  <section class="home-journal">
-    <div class="home-image home-image-main">
-      <Image src={houseImage} alt="" widths={[320, 640, 960]} sizes={primarySizes} format="webp" quality={78} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
-      <span>Shared spaces</span>
+  <section class="home-mini__hero">
+    <div class="home-mini__copy">
+      <p class="home-mini__headline">{design.preview.headline}</p>
+      <p class="home-mini__lead">{design.preview.supporting}</p>
+      <span class="home-mini__button">{design.preview.action}</span>
     </div>
-    <div class="home-copy">
-      <p>{design.preview.eyebrow}</p>
-      <p class="preview-headline">{design.preview.headline}</p>
-      <span>{design.preview.supporting}</span>
-      <i>{design.preview.action} &rarr;</i>
+    <div class="home-mini__photo">
+      <Image src={photo.src} alt="" widths={[240, 400, 640]} sizes={imageSizes} format="webp" quality={80} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} style={`object-position:${photo.focalPoint}`} />
     </div>
-    <div class="home-facts">
-      {design.preview.facts.map((fact, index) => (
-        <span><i>{String(index + 1).padStart(2, '0')}</i>{fact}</span>
+  </section>
+  <section class="home-mini__guests">
+    <div>
+      <span class="home-mini__question">Who’s coming?</span>
+      <span class="home-mini__stepper"><i>−</i><b>6</b><i>+</i></span>
+    </div>
+    <div class="home-mini__people">
+      {people.map((person) => (
+        <svg viewBox="0 0 48 92" style={`height:${person.height}%`}>
+          <path d="M19 66v24M29 66v24M13 40 7 56M35 40l6 16" />
+          <path d="M14 68c-1-14-2-22 0-30 2-5 18-5 20 0 2 8 1 16 0 30z" class:list={[{ filled: person.filled }]} />
+          <circle cx="24" cy="21" r="10" />
+        </svg>
       ))}
     </div>
-    <div class="home-image home-image-detail">
-      <Image src={houseImage} alt="" widths={[160, 320, 480]} sizes={secondarySizes} format="webp" quality={74} loading="lazy" />
-    </div>
-    <p class="home-note">Made for weekends together.</p>
   </section>
 </div>
 
 <style>
-  .house-preview {
-    --home-paper: #f6eadf;
-    --home-surface: #fff8f0;
-    --home-ink: #4a3028;
-    --home-muted: #70594e;
-    --home-clay: #9a4d32;
-    --home-line: #b99178;
+  .home-mini {
+    --mini-butter: #ffe9a8;
+    --mini-navy: #1c2340;
+    --mini-cobalt: #2447b8;
+    --mini-display: 'Caprasimo', Georgia, serif;
     container-type: inline-size;
     display: grid;
     height: 100%;
     min-width: 0;
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     overflow: hidden;
-    background: var(--home-paper);
-    color: var(--home-ink);
-    font-family: "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
+    background: var(--mini-butter);
+    color: var(--mini-navy);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
-  .home-disclosure, .home-header, .home-facts { display: flex; }
-  .home-disclosure {
-    min-height: clamp(1.45rem, 6cqw, 2rem);
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--home-line);
-    padding-inline: clamp(0.65rem, 3cqw, 1.15rem);
-    background: #ead3bf;
-    color: var(--home-clay);
-    font-size: clamp(0.38rem, 1.2cqw, 0.52rem);
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .home-mini p { margin: 0; }
+  .home-mini__bar {
+    padding: clamp(0.2rem, 1cqw, 0.35rem);
+    background: #121212;
+    color: #f2f1ed;
+    font-size: clamp(0.34rem, 1.1cqw, 0.48rem);
+    text-align: center;
   }
-  .home-disclosure span:last-child { color: var(--home-muted); font-weight: 650; letter-spacing: 0.05em; }
-  .home-header {
-    min-height: clamp(2.15rem, 9cqw, 3.1rem);
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.7rem;
-    padding-inline: clamp(0.7rem, 3.5cqw, 1.35rem);
-    background: var(--home-surface);
-  }
-  .home-header strong { font-size: clamp(0.58rem, 2.3cqw, 0.9rem); font-weight: 650; letter-spacing: -0.025em; }
-  .home-header nav { display: flex; gap: clamp(0.5rem, 2.5cqw, 1rem); font-size: clamp(0.38rem, 1.2cqw, 0.52rem); font-weight: 650; }
-  .home-header nav span:last-child { border: 1px solid var(--home-clay); border-radius: 999px; padding: 0.22rem 0.48rem; color: var(--home-clay); }
-  .home-menu { display: none; font-size: 0.48rem; font-weight: 750; text-transform: uppercase; }
-  .home-journal {
-    position: relative;
-    display: grid;
-    min-height: 0;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(8, minmax(0, 1fr));
-    gap: clamp(0.28rem, 1.4cqw, 0.55rem);
-    padding: clamp(0.55rem, 2.7cqw, 1.1rem);
-  }
-  .home-image {
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-    border: 1px solid var(--home-line);
-    background: #d6a37e;
-  }
-  .home-image :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.86) sepia(0.08) contrast(0.98) brightness(1.02); }
-  .home-image-main { grid-column: 1 / 7; grid-row: 1 / 9; border-radius: clamp(0.7rem, 3cqw, 1.3rem) 0.18rem 0.18rem; }
-  .home-image-main :global(img) { object-position: 47% center; }
-  .home-image-main > span {
-    position: absolute;
-    bottom: clamp(0.35rem, 1.5cqw, 0.6rem);
-    left: clamp(0.35rem, 1.5cqw, 0.6rem);
-    border-radius: 999px;
-    background: var(--home-surface);
-    padding: 0.24rem 0.48rem;
-    color: var(--home-muted);
-    font-size: clamp(0.32rem, 1cqw, 0.44rem);
-    font-weight: 700;
-  }
-  .home-copy {
-    z-index: 1;
-    grid-column: 6 / 13;
-    grid-row: 1 / 5;
-    align-self: start;
-    border-left: clamp(0.25rem, 1cqw, 0.45rem) solid var(--home-clay);
-    background: var(--home-surface);
-    padding: clamp(0.5rem, 2.5cqw, 1rem);
-  }
-  .home-copy p {
-    margin: 0 0 clamp(0.3rem, 1.3cqw, 0.5rem);
-    color: var(--home-clay);
-    font-size: clamp(0.36rem, 1.15cqw, 0.5rem);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .home-copy .preview-headline {
-    max-width: 13ch;
-    margin: 0;
-    font-size: clamp(0.86rem, 4cqw, 1.8rem);
-    font-weight: 650;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
-  }
-  .home-copy > span {
-    display: block;
-    max-width: 30em;
-    margin-top: clamp(0.35rem, 1.5cqw, 0.6rem);
-    color: var(--home-muted);
-    font-size: clamp(0.38rem, 1.2cqw, 0.53rem);
-    line-height: 1.45;
-  }
-  .home-copy > i {
-    display: inline-block;
-    margin-top: clamp(0.35rem, 1.5cqw, 0.65rem);
-    border-bottom: 1px solid currentColor;
-    font-size: clamp(0.36rem, 1.15cqw, 0.5rem);
-    font-style: normal;
-    font-weight: 750;
-  }
-  .home-facts { z-index: 2; grid-column: 6 / 11; grid-row: 5 / 7; align-self: center; gap: 0.2rem; }
-  .home-facts > span {
+  .home-mini__header {
     display: flex;
-    min-width: 0;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    border: 1px solid var(--home-line);
-    border-radius: 0.45rem;
-    background: var(--home-paper);
-    padding: clamp(0.25rem, 1.2cqw, 0.45rem);
-    font-size: clamp(0.32rem, 1cqw, 0.44rem);
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(0.35rem, 2cqw, 0.75rem) clamp(0.6rem, 4cqw, 1.5rem);
+  }
+  .home-mini__mark { font-family: var(--mini-display); font-size: clamp(0.62rem, 2.8cqw, 1.1rem); line-height: 1.1; }
+  .home-mini__header nav { display: flex; gap: clamp(0.5rem, 2.6cqw, 1.1rem); font-size: clamp(0.36rem, 1.2cqw, 0.52rem); font-weight: 600; }
+  .home-mini__menu { display: none; padding: 0.1rem 0.4rem; border: 1px solid; border-radius: 99px; font-size: 0.45rem; font-weight: 700; }
+  .home-mini__hero { display: grid; min-height: 0; grid-template-columns: 1fr 1.05fr; }
+  .home-mini__copy { align-self: center; padding-inline: clamp(0.6rem, 4cqw, 1.5rem) 0.4rem; }
+  .home-mini__headline { font-family: var(--mini-display); font-size: clamp(1rem, 6.6cqw, 2.5rem); letter-spacing: -0.02em; line-height: 1.02; }
+  .home-mini__lead { margin-top: clamp(0.2rem, 1.4cqw, 0.5rem) !important; font-size: clamp(0.36rem, 1.3cqw, 0.56rem); line-height: 1.45; }
+  .home-mini__button {
+    display: inline-block;
+    margin-top: clamp(0.3rem, 2cqw, 0.8rem);
+    padding: clamp(0.2rem, 1cqw, 0.4rem) clamp(0.45rem, 2.2cqw, 0.9rem);
+    border-radius: 99px;
+    background: var(--mini-cobalt);
+    color: #fff;
+    font-size: clamp(0.36rem, 1.25cqw, 0.54rem);
     font-weight: 700;
   }
-  .home-facts i { margin-bottom: 0.12rem; color: var(--home-clay); font-size: 0.82em; font-style: normal; }
-  .home-image-detail {
-    grid-column: 9 / 13;
-    grid-row: 6 / 9;
-    border: 0.28rem solid var(--home-surface);
-    border-radius: 0.5rem;
-    transform: rotate(1.5deg);
-  }
-  .home-image-detail :global(img) { object-position: 74% 62%; }
-  .home-note {
-    align-self: end;
-    grid-column: 6 / 9;
-    grid-row: 7 / 9;
-    margin: 0 0 0.15rem;
-    color: var(--home-muted);
-    font-family: ui-serif, Georgia, serif;
-    font-size: clamp(0.46rem, 1.6cqw, 0.7rem);
-    font-style: italic;
-    line-height: 1.15;
-  }
-  [data-density='card'] .home-copy > span, [data-density='card'] .home-copy > i, [data-density='card'] .home-note { display: none; }
+  .home-mini__photo { position: relative; min-height: 0; overflow: hidden; border-top-left-radius: 16cqw; }
+  .home-mini__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .home-mini__guests { padding: clamp(0.35rem, 2cqw, 0.75rem) clamp(0.6rem, 4cqw, 1.5rem) 0; background: #fff; }
+  .home-mini__guests > div:first-child { display: flex; align-items: center; justify-content: space-between; }
+  .home-mini__question { font-family: var(--mini-display); font-size: clamp(0.66rem, 3.2cqw, 1.2rem); line-height: 1.2; }
+  .home-mini__stepper { display: flex; align-items: center; gap: clamp(0.25rem, 1.4cqw, 0.5rem); }
+  .home-mini__stepper i { display: grid; place-items: center; width: clamp(0.7rem, 3.4cqw, 1.3rem); aspect-ratio: 1; border-radius: 50%; background: var(--mini-cobalt); color: #fff; font-size: clamp(0.5rem, 2cqw, 0.8rem); font-style: normal; line-height: 1; }
+  .home-mini__stepper b { font-family: var(--mini-display); font-size: clamp(0.66rem, 3.2cqw, 1.2rem); font-weight: 400; }
+  .home-mini__people { display: flex; height: clamp(1.5rem, 9cqw, 3.4rem); align-items: end; gap: 3cqw; margin-top: clamp(0.3rem, 1.6cqw, 0.6rem); border-bottom: 2px solid var(--mini-navy); }
+  .home-mini__people svg { width: auto; flex: none; fill: #fff; stroke: var(--mini-navy); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .home-mini__people .filled { fill: var(--mini-navy); }
+  [data-density='card'] .home-mini__lead { display: none; }
   @container (max-width: 23rem) {
-    .home-disclosure span:last-child, .home-header nav, .home-copy > span, .home-copy > i, .home-note { display: none; }
-    .home-menu { display: inline; }
-    .home-journal { gap: 0.3rem; padding: 0.5rem; }
-    .home-image-main { grid-column: 1 / 8; }
-    .home-copy { grid-column: 6 / 13; padding: 0.45rem; }
-    .home-copy .preview-headline { font-size: clamp(0.78rem, 5.2cqw, 1.1rem); }
-    .home-facts { grid-column: 6 / 13; grid-row: 5 / 7; }
-    .home-facts > span { padding-inline: 0.2rem; }
-    .home-image-detail { grid-column: 8 / 13; grid-row: 7 / 9; }
+    .home-mini__header nav { display: none; }
+    .home-mini__menu { display: inline; }
+    .home-mini__lead { display: none; }
   }
 </style>
