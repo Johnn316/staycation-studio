@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import { getWeekendPhoto, weekendHome, weekendPhotoSlots, weekendRooms, type WeekendRoomId } from '../../../data/demo/weekend-home';
+
+/*
+ * Room explorer: a drawn cutaway house whose rooms light up and change the photo beside it.
+ * Tab semantics are added by the script; without it every room is simply listed below the drawing.
+ */
+const content = weekendHome.housePage.rooms;
+const drawings: Record<WeekendRoomId, string> = {
+  living: 'M12 84V66q0-8 8-8h52q8 0 8 8v18M12 74h68M20 58V46q0-6 6-6h40q6 0 6 6v12M46 40v18M46 4v12M30 18h32',
+  kitchen: 'M8 84V54h76v30M32 54v30M58 54v30M10 28h72M18 28V16h10v12M36 28V18h8v10M54 28V14h12v14M62 54v-8h14v8M66 46v-5h6',
+  bedroom: 'M12 84V22h68v62M12 64h68v12H12zM18 64v-6q0-4 4-4h14q4 0 4 4v6M12 22q18 4 12 34M80 22q-18 4-12 34M46 4v8M34 12h24',
+  shower: 'M34 84V20h26M60 20v8M52 28h16M54 36v8M60 38v10M66 36v8M12 84q-4-24 8-36q8 14 0 36M80 84q-6-14 2-26q8 12 4 26',
+  pool: 'M6 66q7-7 14 0t14 0t14 0t14 0t14 0t12 0M10 78q7-6 14 0t14 0t14 0t14 0t14 0M60 54V34q0-6 7-6M74 54V34q0-6 7-6M60 42h14',
+};
+const rooms = weekendRooms.map((room) => ({ ...room, photo: getWeekendPhoto(weekendPhotoSlots.rooms[room.id]), drawing: drawings[room.id] }));
+---
+
+<section class="wh-section wh-section--white" aria-labelledby="rooms-title" data-weekend-rooms>
+  <div class="wh-wrap">
+    <div class="wh-head" data-reveal>
+      <h2 id="rooms-title">{content.heading}</h2>
+      <p class="wh-lead">{content.lead}</p>
+    </div>
+    <div class="wh-explorer">
+      <div class="wh-cutaway" data-reveal>
+        <svg class="wh-roof" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true">
+          <path class="wh-roof__shape" d="M3 90 60 8q4-5 12-5h156q8 0 12 5l57 82z" />
+          <path class="wh-roof__lines" d="M34 46h232M96 4 72 90M150 3v87M204 4l24 86" />
+        </svg>
+        <div class="wh-rooms" data-room-tabs aria-label="Rooms of the house">
+          {rooms.map((room, index) => (
+            <button type="button" class:list={['wh-room', `wh-room--${room.id}`, { 'is-lit': index === 0 }]} id={`room-tab-${room.id}`} aria-controls={`room-${room.id}`} data-room-tab>
+              <svg viewBox="0 0 92 88" aria-hidden="true"><path d={room.drawing} /></svg>
+              <span>{room.tab}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="wh-panels">
+        {rooms.map((room, index) => (
+          <div class:list={['wh-panel', { 'is-open': index === 0 }]} id={`room-${room.id}`} data-room-panel>
+            <div class="wh-panel__photo">
+              <Image src={room.photo.src} alt={room.photo.alt} widths={[480, 720, 1080]} sizes="(min-width: 64rem) 42vw, 100vw" format="webp" quality={75} loading="lazy" style={`object-position:${room.photo.focalPoint}`} />
+            </div>
+            <div class="wh-panel__text">
+              <h3>{room.title}</h3>
+              <p>{room.text}</p>
+              <ul class="wh-ticks">{room.has.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-weekend-rooms]').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('[data-room-tabs]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-room-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-room-panel]'));
+    if (!list || !tabs.length || tabs.length !== panels.length) return;
+
+    const open = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        tab.classList.toggle('is-lit', i === index);
+      });
+      panels.forEach((panel, i) => {
+        panel.classList.toggle('is-open', i === index);
+        panel.inert = i !== index;
+      });
+      if (focus) tabs[index].focus();
+    };
+
+    list.setAttribute('role', 'tablist');
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('role', 'tab');
+      tab.addEventListener('click', () => open(i));
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', tab.id);
+      panels[i].tabIndex = 0;
+    });
+    list.addEventListener('keydown', (event) => {
+      const now = tabs.findIndex((tab) => tab === document.activeElement);
+      const moves: Record<string, number> = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: tabs.length - 1 };
+      const next = moves[event.key];
+      if (next === undefined || now < 0) return;
+      event.preventDefault();
+      open((next + tabs.length) % tabs.length, true);
+    });
+    root.classList.add('is-enhanced');
+    open(0);
+  });
+</script>

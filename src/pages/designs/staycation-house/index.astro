@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import WeekendCta from '../../../components/property/weekend/WeekendCta.astro';
+import WeekendGuests from '../../../components/property/weekend/WeekendGuests.astro';
+import WeekendPageLinks from '../../../components/property/weekend/WeekendPageLinks.astro';
+import WeekendReviews from '../../../components/property/weekend/WeekendReviews.astro';
+import { getWeekendPhoto, weekendGroups, weekendHome as content, weekendPhotoSlots as slots, weekendReviews } from '../../../data/demo/weekend-home';
+import WeekendLayout from '../../../layouts/WeekendLayout.astro';
+
+const hero = getWeekendPhoto(slots.hero);
+const shower = getWeekendPhoto(slots.garden.main);
+const pool = getWeekendPhoto(slots.garden.inset);
+const tiles = weekendGroups.map((group) => ({ group: group.id, ...group.highlight, photo: getWeekendPhoto(slots.highlights[group.id]) }));
+const start = content.guests.start;
+const startGroup = weekendGroups.find((group) => start <= group.max)?.id;
+---
+
+<WeekendLayout page="home">
+  <section class="wh-split wh-split--home" data-weekend-fit>
+    <div class="wh-split__text">
+      <h1>{content.hero.headline}</h1>
+      <p class="wh-lead">{content.hero.lead}</p>
+      <div class="wh-actions">
+        <a class="wh-btn" href={content.hero.primaryAction.href}>{content.hero.primaryAction.label}</a>
+        <a class="wh-link" href={content.hero.secondaryAction.href}>{content.hero.secondaryAction.label}</a>
+      </div>
+    </div>
+    <div class="wh-split__photo">
+      <Image src={hero.src} alt={hero.alt} widths={[480, 800, 1200, 1590]} sizes="(min-width: 48rem) 52vw, 100vw" format="webp" quality={76} loading="eager" fetchpriority="high" style={`object-position:${hero.focalPoint}`} />
+    </div>
+  </section>
+
+  <WeekendGuests />
+
+  <section class="wh-section" aria-labelledby="highlights-title">
+    <div class="wh-wrap">
+      <h2 id="highlights-title" data-reveal>{content.highlights.heading}</h2>
+      <ul class="wh-tiles">
+        {tiles.map((tile) => (
+          <li class:list={['wh-tile', { 'is-pick': tile.group === startGroup }]} data-highlight={tile.group} data-reveal>
+            <div class="wh-tile__photo">
+              <Image src={tile.photo.src} alt={tile.photo.alt} widths={[400, 640, 960]} sizes="(min-width: 48rem) 32vw, 100vw" format="webp" quality={74} loading="lazy" style={`object-position:${tile.photo.focalPoint}`} />
+              <p class="wh-pick">
+                <span data-highlight-label>Made for your {start}</span>
+                <svg class="wh-draw" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6c22-5 40 3 60-1s38-2 56 1" /></svg>
+              </p>
+            </div>
+            <div class="wh-tile__text">
+              <h3>{tile.title}</h3>
+              <p>{tile.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wh-section wh-section--white" aria-labelledby="garden-title">
+    <div class="wh-wrap wh-garden">
+      <div data-reveal>
+        <h2 id="garden-title">{content.garden.heading}</h2>
+        <p class="wh-lead">{content.garden.body}</p>
+      </div>
+      <div class="wh-garden__main" data-reveal>
+        <Image src={shower.src} alt={shower.alt} widths={[480, 800, 1200]} sizes="(min-width: 48rem) 48vw, 100vw" format="webp" quality={74} loading="lazy" style={`object-position:${shower.focalPoint}`} />
+      </div>
+      <div class="wh-garden__inset" data-reveal>
+        <Image src={pool.src} alt={pool.alt} widths={[320, 480, 800]} sizes="(min-width: 48rem) 45vw, 62vw" format="webp" quality={74} loading="lazy" style={`object-position:${pool.focalPoint}`} />
+      </div>
+    </div>
+  </section>
+
+  <WeekendReviews id="home-reviews" reviews={weekendReviews} />
+  <WeekendPageLinks currentPage="home" heading={content.homeLinks.heading} />
+  <WeekendCta />
+</WeekendLayout>

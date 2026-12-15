@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import WeekendCta from '../../../components/property/weekend/WeekendCta.astro';
+import WeekendPageHeader from '../../../components/property/weekend/WeekendPageHeader.astro';
+import WeekendPageLinks from '../../../components/property/weekend/WeekendPageLinks.astro';
+import { getWeekendPhoto, weekendHome as content, weekendPhotoSlots as slots } from '../../../data/demo/weekend-home';
+import WeekendLayout from '../../../layouts/WeekendLayout.astro';
+
+const header = content.pageHeaders.location;
+const location = content.location;
+const photo = getWeekendPhoto(slots.arrival);
+---
+
+<WeekendLayout page="location">
+  <WeekendPageHeader title={header.title} intro={header.intro} photo={getWeekendPhoto(slots.pageHeaders.location)} />
+
+  <section class="wh-section wh-section--white" aria-labelledby="arrival-title">
+    <div class="wh-wrap wh-arrive">
+      <div class="wh-arrive__photo" data-reveal>
+        <Image src={photo.src} alt={photo.alt} widths={[480, 720, 1080]} sizes="(min-width: 48rem) 40vw, 100vw" format="webp" quality={75} loading="lazy" style={`object-position:${photo.focalPoint}`} />
+      </div>
+      <div data-reveal>
+        <h2 id="arrival-title">{location.arrival.title}</h2>
+        <ol class="wh-steps">
+          {location.arrival.items.map((item) => <li><h3>{item.title}</h3><p>{item.text}</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wh-section" aria-labelledby="area-title">
+    <div class="wh-wrap wh-intro" data-reveal>
+      <h2 id="area-title">{location.heading}</h2>
+      <p class="wh-lead">{location.body}</p>
+    </div>
+  </section>
+
+  <WeekendPageLinks currentPage="location" heading={content.homeLinks.innerHeading} />
+  <WeekendCta />
+</WeekendLayout>

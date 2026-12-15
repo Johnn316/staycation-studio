@@ -1,0 +1,42 @@
+---
+import WeekendBed from '../../../components/property/weekend/WeekendBed.astro';
+import WeekendPageHeader from '../../../components/property/weekend/WeekendPageHeader.astro';
+import WeekendPageLinks from '../../../components/property/weekend/WeekendPageLinks.astro';
+import WeekendReviews from '../../../components/property/weekend/WeekendReviews.astro';
+import WeekendRooms from '../../../components/property/weekend/WeekendRooms.astro';
+import { getWeekendPhoto, weekendBedrooms, weekendHome as content, weekendPhotoSlots as slots, weekendReviews } from '../../../data/demo/weekend-home';
+import WeekendLayout from '../../../layouts/WeekendLayout.astro';
+
+const header = content.pageHeaders.property;
+const bedrooms = content.housePage.bedrooms;
+---
+
+<WeekendLayout page="property">
+  <WeekendPageHeader title={header.title} intro={header.intro} photo={getWeekendPhoto(slots.pageHeaders.property)} />
+
+  <WeekendRooms />
+
+  <section class="wh-section" aria-labelledby="bedrooms-title">
+    <div class="wh-wrap">
+      <div class="wh-head" data-reveal>
+        <h2 id="bedrooms-title">{bedrooms.heading}</h2>
+        <p class="wh-lead">{bedrooms.lead}</p>
+      </div>
+      <ul class="wh-beds" data-reveal>
+        {weekendBedrooms.map((room) => (
+          <li class="wh-bed">
+            <WeekendBed />
+            <div>
+              <h3>{room.name}</h3>
+              <p>{room.beds}</p>
+              <p class="wh-bed__state">Sleeps {room.sleeps}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <WeekendPageLinks currentPage="property" heading={content.homeLinks.innerHeading} />
+  <WeekendReviews id="house-reviews" reviews={weekendReviews} />
+</WeekendLayout>

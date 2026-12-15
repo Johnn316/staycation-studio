@@ -1,0 +1,57 @@
+---
+import type { SampleSitePageId } from '../../../data/demo/sample-site';
+import type { WeekendPage } from '../../../data/demo/weekend-home';
+
+interface Props {
+  name: string;
+  pages: readonly WeekendPage[];
+  currentPage: SampleSitePageId;
+}
+
+const { name, pages, currentPage } = Astro.props;
+const home = pages[0];
+const navPages = pages.filter((page) => page.id !== 'home');
+---
+
+<header class="wh-header">
+  <a class="wh-mark" href={home.path} aria-current={currentPage === 'home' ? 'page' : undefined}>
+    {name}
+    <svg class="wh-draw" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C40 2 70 10 104 6s62-3 93 0" /></svg>
+  </a>
+
+  <nav class="wh-nav" aria-label={name}>
+    <ul>
+      {navPages.map((page) => (
+        <li><a href={page.path} aria-current={page.id === currentPage ? 'page' : undefined}>{page.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <details class="wh-menu" data-weekend-menu>
+    <summary>Menu</summary>
+    <nav aria-label={`${name}, mobile`}>
+      <ul>
+        {pages.map((page) => (
+          <li><a href={page.path} aria-current={page.id === currentPage ? 'page' : undefined}>{page.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-weekend-menu]').forEach((menu) => {
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector<HTMLElement>('summary')?.focus();
+    });
+    // Close when focus or a tap moves elsewhere.
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false;
+    });
+  });
+</script>

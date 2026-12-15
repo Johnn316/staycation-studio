@@ -1,0 +1,31 @@
+---
+import { sampleSiteFrame } from '../../../data/demo/sample-site';
+import type { WeekendPage } from '../../../data/demo/weekend-home';
+
+interface Props {
+  name: string;
+  pages: readonly WeekendPage[];
+  addressNote: string;
+}
+
+const { name, pages, addressNote } = Astro.props;
+---
+
+<footer class="wh-footer">
+  <div class="wh-footer__main">
+    <div>
+      <a class="wh-footer__mark" href={pages[0].path}>{name}</a>
+      <p>{sampleSiteFrame.notice}. Not a bookable property.</p>
+      <p>{addressNote}</p>
+    </div>
+    <nav aria-label={`${name}, footer`}>
+      <ul>
+        {pages.map((page) => <li><a href={page.path}>{page.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="wh-footer__meta">
+    <a href={sampleSiteFrame.showroomHref}>{sampleSiteFrame.showroomLabel}</a>
+    <p>Sample designed &amp; developed by John 316.</p>
+  </div>
+</footer>

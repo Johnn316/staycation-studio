@@ -1,0 +1,23 @@
+---
+import WeekendCta from '../../../components/property/weekend/WeekendCta.astro';
+import WeekendGallery from '../../../components/property/weekend/WeekendGallery.astro';
+import WeekendPageHeader from '../../../components/property/weekend/WeekendPageHeader.astro';
+import WeekendPageLinks from '../../../components/property/weekend/WeekendPageLinks.astro';
+import { getWeekendPhoto, weekendHome as content, weekendPhotos, weekendPhotoSlots as slots } from '../../../data/demo/weekend-home';
+import WeekendLayout from '../../../layouts/WeekendLayout.astro';
+
+const header = content.pageHeaders.gallery;
+---
+
+<WeekendLayout page="gallery">
+  <WeekendPageHeader title={header.title} intro={header.intro} photo={getWeekendPhoto(slots.pageHeaders.gallery)} />
+
+  <section class="wh-section wh-section--white" aria-label="Photographs">
+    <div class="wh-wrap">
+      <WeekendGallery name={content.name} photos={weekendPhotos} />
+    </div>
+  </section>
+
+  <WeekendCta />
+  <WeekendPageLinks currentPage="gallery" heading={content.homeLinks.innerHeading} />
+</WeekendLayout>

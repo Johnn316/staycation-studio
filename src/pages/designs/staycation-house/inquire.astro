@@ -1,0 +1,46 @@
+---
+import WeekendCta from '../../../components/property/weekend/WeekendCta.astro';
+import WeekendPageHeader from '../../../components/property/weekend/WeekendPageHeader.astro';
+import { getWeekendPhoto, weekendHome as content, weekendPhotoSlots as slots } from '../../../data/demo/weekend-home';
+import WeekendLayout from '../../../layouts/WeekendLayout.astro';
+
+const header = content.pageHeaders.inquire;
+const inquiry = content.inquiry;
+---
+
+<WeekendLayout page="inquire">
+  <WeekendPageHeader title={header.title} intro={header.intro} photo={getWeekendPhoto(slots.pageHeaders.inquire)} />
+
+  <section class="wh-section wh-section--white" aria-labelledby="faq-title">
+    <div class="wh-wrap wh-links">
+      <h2 id="faq-title" data-reveal>{content.faqHeading}</h2>
+      <div class="wh-faq">
+        {content.faq.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wh-section" aria-labelledby="inquiry-title">
+    <div class="wh-wrap">
+      <h2 id="inquiry-title" data-reveal>{inquiry.heading}</h2>
+      <div class="wh-cards">
+        <div class="wh-card" data-reveal>
+          <h3>{inquiry.checklistTitle}</h3>
+          <ul class="wh-ticks">{inquiry.checklist.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div class="wh-card wh-channels" data-reveal>
+          <h3>{inquiry.channelsLabel}</h3>
+          <ul>{inquiry.channels.map((channel) => <li>{channel}</li>)}</ul>
+          <p>{inquiry.channelNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wh-section--white"><WeekendCta /></div>
+</WeekendLayout>

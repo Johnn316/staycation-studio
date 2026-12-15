@@ -1,0 +1,115 @@
+---
+import '@fontsource/caprasimo/400.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '../styles/weekend.css';
+import SampleSiteBar from '../components/property/sample-site/SampleSiteBar.astro';
+import WeekendFooter from '../components/property/weekend/WeekendFooter.astro';
+import WeekendHeader from '../components/property/weekend/WeekendHeader.astro';
+import type { SampleSitePageId } from '../data/demo/sample-site';
+import { getWeekendPage, weekendHome, weekendPages } from '../data/demo/weekend-home';
+
+interface Props {
+  page: SampleSitePageId;
+}
+
+const { page: pageId } = Astro.props;
+const page = getWeekendPage(pageId);
+---
+
+<!doctype html>
+<html lang="en" class="weekend-document">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={page.description} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="icon" type="image/svg+xml" href="/studio-mark.svg" />
+    <title>{page.title}</title>
+    <script is:inline>
+      // Motion is opt-in: content is fully visible unless this class is set.
+      // A failsafe removes it if the motion script never finishes starting.
+      (function () {
+        var root = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        root.classList.add('motion-ok');
+        setTimeout(function () {
+          if (!window.__weekendMotionReady) root.classList.remove('motion-ok');
+        }, 3000);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="wh-skip" href="#main-content">Skip to main content</a>
+    <SampleSiteBar />
+    <WeekendHeader name={weekendHome.name} pages={weekendPages} currentPage={pageId} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <WeekendFooter name={weekendHome.name} pages={weekendPages} addressNote={weekendHome.addressNote} />
+
+    <script>
+      const root = document.documentElement;
+
+      // The home hero fills the first screen below the sample bar and header, minus a peek of the next section.
+      const hero = document.querySelector<HTMLElement>('[data-weekend-fit]');
+      if (hero) {
+        const fit = () => hero.style.setProperty('--wh-top', `${hero.offsetTop}px`);
+        fit();
+        window.addEventListener('resize', fit, { passive: true });
+        document.fonts.ready.then(fit);
+      }
+
+      const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const revealAll = () => targets.forEach((el) => el.classList.add('is-in'));
+
+      if (root.classList.contains('motion-ok')) {
+        const pending = new Set(targets);
+        const reveal = (el: HTMLElement) => {
+          el.classList.add('is-in');
+          pending.delete(el);
+          observer.unobserve(el);
+        };
+        const observer = new IntersectionObserver(
+          (entries) => entries.forEach((entry) => entry.isIntersecting && reveal(entry.target as HTMLElement)),
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+        );
+        const inOrAboveView = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight;
+
+        // Anything on screen at load is revealed after one frame instead of waiting for the observer.
+        requestAnimationFrame(() => pending.forEach((el) => (inOrAboveView(el) ? reveal(el) : observer.observe(el))));
+
+        // If the observer misses something, anything scrolled to or past is revealed anyway.
+        let waiting = false;
+        const onScroll = () => {
+          if (!pending.size) return window.removeEventListener('scroll', onScroll);
+          if (waiting) return;
+          waiting = true;
+          window.setTimeout(() => {
+            waiting = false;
+            pending.forEach((el) => inOrAboveView(el) && reveal(el));
+          }, 300);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // Keyboard users never land on something still hidden.
+        document.addEventListener('focusin', (event) => {
+          const el = (event.target as Element).closest<HTMLElement>('[data-reveal]');
+          if (el && pending.has(el)) reveal(el);
+        });
+      } else {
+        revealAll();
+      }
+      // Set last: if anything above threw, the head failsafe removes .motion-ok and shows everything.
+      (window as Window & { __weekendMotionReady?: boolean }).__weekendMotionReady = true;
+
+      // If the visitor switches reduced motion on mid-visit, stop everything.
+      window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+        if (event.matches) {
+          root.classList.remove('motion-ok');
+          revealAll();
+        }
+      });
+    </script>
+  </body>
+</html>

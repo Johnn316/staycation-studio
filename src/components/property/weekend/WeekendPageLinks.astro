@@ -1,0 +1,33 @@
+---
+import type { SampleSitePageId } from '../../../data/demo/sample-site';
+import { getWeekendPage, weekendHome } from '../../../data/demo/weekend-home';
+
+interface Props {
+  currentPage: SampleSitePageId;
+  heading: string;
+}
+
+/* Rows rather than cards, so four or five links never leave an orphan. */
+const { currentPage, heading } = Astro.props;
+const links = weekendHome.homeLinks.items.filter((item) => item.id !== currentPage);
+---
+
+<section class="wh-section wh-section--white" aria-labelledby="links-title">
+  <div class="wh-wrap wh-links">
+    <h2 id="links-title" data-reveal>{heading}</h2>
+    <ul>
+      {links.map((item) => {
+        const page = getWeekendPage(item.id);
+        return (
+          <li>
+            <a href={page.path}>
+              <span class="wh-links__label">{page.label}</span>
+              <span class="wh-links__summary">{item.summary}</span>
+              <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 14c12-5 25-5 40-2M34 4c3 4 6 6 10 8-5 1-8 4-10 8" /></svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

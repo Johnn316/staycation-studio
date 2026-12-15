@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { WeekendPhotoAsset } from '../../../data/demo/weekend-home';
+
+interface Props {
+  title: string;
+  intro: string;
+  photo: WeekendPhotoAsset;
+}
+
+/* Inner-page opener: a shorter version of the home split hero. Holds the page's only h1. */
+const { title, intro, photo } = Astro.props;
+---
+
+<section class="wh-split wh-split--page">
+  <div class="wh-split__text">
+    <h1>{title}</h1>
+    <p class="wh-lead">{intro}</p>
+  </div>
+  <div class="wh-split__photo">
+    <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1200, 1590]} sizes="(min-width: 48rem) 52vw, 100vw" format="webp" quality={76} loading="eager" fetchpriority="high" style={`object-position:${photo.focalPoint}`} />
+  </div>
+</section>

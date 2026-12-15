@@ -1,0 +1,77 @@
+---
+import WeekendCta from '../../../components/property/weekend/WeekendCta.astro';
+import WeekendPageHeader from '../../../components/property/weekend/WeekendPageHeader.astro';
+import WeekendPageLinks from '../../../components/property/weekend/WeekendPageLinks.astro';
+import { getWeekendPhoto, weekendGroups, weekendHome as content, weekendPhotoSlots as slots } from '../../../data/demo/weekend-home';
+import WeekendLayout from '../../../layouts/WeekendLayout.astro';
+
+const header = content.pageHeaders['amenities-rates'];
+const [groupColumn, weekdayColumn, weekendColumn] = content.rates.columns;
+const [inside, garden] = content.amenities;
+---
+
+<WeekendLayout page="amenities-rates">
+  <WeekendPageHeader title={header.title} intro={header.intro} photo={getWeekendPhoto(slots.pageHeaders['amenities-rates'])} />
+
+  <section class="wh-section wh-section--white" aria-labelledby="rates-title">
+    <div class="wh-wrap">
+      <h2 id="rates-title">{content.rates.heading}</h2>
+      <p class="wh-lead">{content.rates.lead}</p>
+      <table class="wh-rates">
+        <caption class="wh-sr-only">Sample nightly rates by group size</caption>
+        <thead>
+          <tr><th scope="col">{groupColumn}</th><th scope="col">{weekdayColumn}</th><th scope="col">{weekendColumn}</th></tr>
+        </thead>
+        <tbody>
+          {weekendGroups.map((group) => (
+            <tr>
+              <th scope="row">{group.label}<span>{group.range}</span></th>
+              <td data-label={weekdayColumn}>{group.rates.weekday}</td>
+              <td data-label={weekendColumn}>{group.rates.weekend}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="wh-small wh-rates__note">{content.ratesNote}</p>
+      <dl class="wh-extras">
+        {content.rates.extras.map((extra) => <div><dt>{extra.label}</dt><dd>{extra.value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wh-section" aria-labelledby="amenities-title">
+    <div class="wh-wrap">
+      <h2 id="amenities-title" data-reveal>{content.amenitiesHeading}</h2>
+      <div class="wh-cards">
+        <div class="wh-card wh-card--wide" data-reveal>
+          <h3>{inside.title}</h3>
+          <ul class="wh-ticks">{inside.items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div class="wh-card" data-reveal>
+          <h3>{garden.title}</h3>
+          <ul class="wh-ticks">{garden.items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wh-section wh-section--white" aria-label="House rules, booking terms and pets">
+    <div class="wh-wrap wh-terms">
+      <div>
+        <h2>{content.houseRules.title}</h2>
+        <ul class="wh-dots">{content.houseRules.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{content.booking.title}</h2>
+        <ul class="wh-dots">{content.booking.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div class="wh-card">
+        <h2>{content.pets.title}</h2>
+        <ul class="wh-dots">{content.pets.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <WeekendCta />
+  <WeekendPageLinks currentPage="amenities-rates" heading={content.homeLinks.innerHeading} />
+</WeekendLayout>

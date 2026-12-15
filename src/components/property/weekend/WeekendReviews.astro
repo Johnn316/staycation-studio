@@ -1,0 +1,51 @@
+---
+import type { SampleReviewSet } from '../../../data/demo/sample-site';
+
+interface Props {
+  id: string;
+  reviews: SampleReviewSet;
+}
+
+/* Testimonials template on a white card. Behaviour comes from the shared review carousel. */
+const { id, reviews } = Astro.props;
+const count = reviews.items.length;
+---
+
+<section class="wh-reviews" aria-roledescription="carousel" aria-labelledby={`${id}-title`} data-review-carousel data-interval="9000">
+  <div class="wh-reviews__card" data-reveal>
+    <h2 id={`${id}-title`} class="wh-sr-only">{reviews.heading}</h2>
+    <p class="wh-tag">{reviews.label}</p>
+    <div class="wh-reviews__view" data-review-viewport>
+      {reviews.items.map((review, index) => (
+        <figure class:list={['wh-review', `wh-review--${review.kind}`, { 'is-active': index === 0 }]} data-review-slide role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${count}`}>
+          {review.ratingNote && (
+            <p class="wh-review__rating">
+              <span aria-hidden="true">
+                {Array.from({ length: 5 }, () => (
+                  <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z" /></svg>
+                ))}
+              </span>
+              {review.ratingNote}
+            </p>
+          )}
+          <blockquote><p>{review.quote}</p></blockquote>
+          <figcaption>{review.source}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="wh-reviews__controls" data-review-controls hidden>
+      <button type="button" class="wh-round" data-review-prev aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <span data-review-counter>1 / {count}</span>
+      <button type="button" class="wh-round" data-review-next aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      <button type="button" class="wh-round wh-round--pause" data-review-toggle aria-label="Pause reviews" hidden>
+        <svg class="wh-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+        <svg class="wh-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initReviewCarousels } from '../sample-site/review-carousel';
+  initReviewCarousels();
+</script>

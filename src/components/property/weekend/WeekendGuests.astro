@@ -1,0 +1,152 @@
+---
+import { weekendBedrooms, weekendGroups, weekendHome } from '../../../data/demo/weekend-home';
+import WeekendBed from './WeekendBed.astro';
+
+/*
+ * The site's signature moment: change the number of guests and the drawn crowd, the rates, the beds
+ * and the highlighted room on the page follow. Without the script every rate and bedroom is still listed.
+ */
+const guests = weekendHome.guests;
+const startGroup = weekendGroups.find((group) => guests.start <= group.max) ?? weekendGroups[0];
+
+/* Twelve drawn guests: scale (kids are shorter), hair, top. */
+const hair = {
+  short: 'M15 18c0-13 18-13 18 0-5-4-13-4-18 0z',
+  long: 'M14 30c-3-26 23-26 20 0l-4-2c2-8 0-12-6-12s-8 4-6 12z',
+  bun: 'M15 18c0-13 18-13 18 0-5-4-13-4-18 0zM24 8a4 4 0 1 1 .1 0z',
+  cap: 'M14 16c0-12 20-12 20 0h7v2H14z',
+  curly: 'M14 20c-4-4 0-8 2-8 0-5 7-6 8-3 2-3 8-1 8 3 3 0 5 5 2 8-4-5-16-5-20 0z',
+} as const;
+const people: readonly { scale: number; hair: keyof typeof hair; top: 'plain' | 'navy' | 'butter' }[] = [
+  { scale: 1, hair: 'long', top: 'plain' },
+  { scale: 1.06, hair: 'short', top: 'navy' },
+  { scale: 0.68, hair: 'curly', top: 'plain' },
+  { scale: 0.6, hair: 'cap', top: 'navy' },
+  { scale: 0.92, hair: 'bun', top: 'butter' },
+  { scale: 0.98, hair: 'cap', top: 'plain' },
+  { scale: 1.04, hair: 'curly', top: 'navy' },
+  { scale: 0.96, hair: 'long', top: 'butter' },
+  { scale: 1.08, hair: 'short', top: 'plain' },
+  { scale: 0.94, hair: 'bun', top: 'navy' },
+  { scale: 0.72, hair: 'long', top: 'butter' },
+  { scale: 1.02, hair: 'curly', top: 'plain' },
+];
+---
+
+<section id="guests" class="wh-guests" aria-labelledby="guests-title" data-weekend-guests data-min={guests.min} data-max={guests.max} data-start={guests.start}>
+  <div class="wh-wrap">
+    <div class="wh-guests__top">
+      <h2 id="guests-title">{guests.heading}</h2>
+      <div class="wh-stepper" role="group" aria-label="Number of guests" data-stepper hidden>
+        <button type="button" class="wh-round" data-minus aria-label="One guest fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+        <p><strong data-count>{guests.start}</strong> guests</p>
+        <button type="button" class="wh-round" data-plus aria-label="One guest more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg></button>
+      </div>
+    </div>
+
+    <div class="wh-people" aria-hidden="true">
+      {people.map((person, index) => (
+        <svg class:list={['wh-person', `wh-person--${person.top}`, { 'is-here': index < guests.start }]} viewBox="0 0 48 92" data-person style={`--s:${person.scale}`}>
+          <path d="M19 66v22M29 66v22M15 89h5M28 89h5" />
+          <path d="M13 40 7 56M35 40l6 16" />
+          <path class="wh-person__top" d="M14 68c-1-14-2-22 0-30 2-5 18-5 20 0 2 8 1 16 0 30z" />
+          <circle class="wh-person__face" cx="24" cy="21" r="10" />
+          <path class="wh-person__hair" d={hair[person.hair]} />
+          <path d="M20.5 22v.1M27.5 22v.1M21 26c2 2 4 2 6 0" />
+        </svg>
+      ))}
+    </div>
+
+    <p class="wh-guests__summary" role="status" data-summary hidden></p>
+
+    <ul class="wh-groups">
+      {weekendGroups.map((group) => (
+        <li class:list={['wh-group', { 'is-on': group.id === startGroup.id }]} data-group={group.id} data-group-max={group.max} data-weekday={group.rates.weekday} data-weekend={group.rates.weekend}>
+          <button type="button" data-set={group.typical} aria-pressed={group.id === startGroup.id ? 'true' : 'false'}>
+            <span class="wh-group__name">{group.label}</span>
+            <span>{group.range}</span>
+            <span class="wh-group__rates">
+              <span><strong>{group.rates.weekday}</strong> {guests.weekdayLabel}</span>
+              <span><strong>{group.rates.weekend}</strong> {guests.weekendLabel}</span>
+            </span>
+            <span>{group.note}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="wh-small wh-guests__note">{weekendHome.ratesNote} {guests.note}</p>
+
+    <h3 class="wh-guests__beds">{guests.bedsHeading}</h3>
+    <ul class="wh-beds">
+      {weekendBedrooms.map((room) => (
+        <li class="wh-bed" data-bed={room.sleeps}>
+          <WeekendBed />
+          <div>
+            <h4>{room.name}</h4>
+            <p>{room.beds}</p>
+            <p class="wh-bed__state" data-state>Sleeps {room.sleeps}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-weekend-guests]').forEach((root) => {
+    const minus = root.querySelector<HTMLButtonElement>('[data-minus]');
+    const plus = root.querySelector<HTMLButtonElement>('[data-plus]');
+    const stepper = root.querySelector<HTMLElement>('[data-stepper]');
+    const summary = root.querySelector<HTMLElement>('[data-summary]');
+    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-group]'));
+    if (!minus || !plus || !stepper || !summary || !groups.length) return;
+
+    const min = Number(root.dataset.min);
+    const max = Number(root.dataset.max);
+    let guests = Number(root.dataset.start);
+    stepper.hidden = false;
+    summary.hidden = false;
+
+    const render = () => {
+      const current = groups.find((group) => guests <= Number(group.dataset.groupMax)) ?? groups[groups.length - 1];
+      const count = root.querySelector('[data-count]');
+      if (count) count.textContent = String(guests);
+      summary.textContent = `For ${guests}: ${current.dataset.weekday} a night, or ${current.dataset.weekend} on Fridays, Saturdays and holidays.`;
+
+      root.querySelectorAll('[data-person]').forEach((person, index) => person.classList.toggle('is-here', index < guests));
+
+      // aria-disabled (not disabled), so keyboard focus is never dropped at either limit.
+      minus.setAttribute('aria-disabled', String(guests <= min));
+      plus.setAttribute('aria-disabled', String(guests >= max));
+
+      groups.forEach((group) => {
+        group.classList.toggle('is-on', group === current);
+        group.querySelector('button')?.setAttribute('aria-pressed', String(group === current));
+      });
+
+      let left = guests;
+      root.querySelectorAll<HTMLElement>('[data-bed]').forEach((bed) => {
+        const here = Math.min(left, Number(bed.dataset.bed));
+        left -= here;
+        bed.classList.toggle('is-empty', here === 0);
+        const state = bed.querySelector('[data-state]');
+        if (state) state.textContent = here ? `${here} sleeping here` : 'Spare, use it for bags';
+      });
+
+      // Highlights elsewhere on the page.
+      document.querySelectorAll<HTMLElement>('[data-highlight]').forEach((tile) => {
+        tile.classList.toggle('is-pick', tile.dataset.highlight === current.dataset.group);
+        const label = tile.querySelector('[data-highlight-label]');
+        if (label) label.textContent = `Made for your ${guests}`;
+      });
+    };
+    const set = (next: number) => {
+      guests = Math.min(max, Math.max(min, next));
+      render();
+    };
+    minus.addEventListener('click', () => set(guests - 1));
+    plus.addEventListener('click', () => set(guests + 1));
+    root.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((button) => button.addEventListener('click', () => set(Number(button.dataset.set))));
+    render();
+  });
+</script>
