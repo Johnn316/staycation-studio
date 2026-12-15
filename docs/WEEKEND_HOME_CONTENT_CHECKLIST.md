@@ -47,6 +47,8 @@ The owner approved the drafted fact sheet in conversation on 2026-12-15 with one
 
 Interpretation notes:
 - The guest counter on Home fills the bedrooms in a fixed order (main, family, bunk, garden). This is an illustration, not a room assignment policy.
+- The drawn cutaway house on The House is an illustration, not a floor plan. The fact sheet does not state the number of floors, and no copy claims one.
+- Room cards for the family, bunk and garden rooms, the dining table and the grill show drawings, because no photograph of them exists.
 - The storm rule is worded as "you can move your booking for free"; no refund is promised.
 
 ## Item status
