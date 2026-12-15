@@ -5,7 +5,7 @@ description: Build (or rebuild the look of) one of Staycation Studio's fictional
 
 # New sample site
 
-Each sample is a complete standalone website for a fictional property, with its own brand, header, nav, footer and six pages. The Studio homepage is the showroom that links into them. NOIR Residence (`/designs/condo-apartment/`) is the reference implementation: copy its structure, never its look.
+Each sample is a complete standalone website for a fictional property, with its own brand, header, nav, footer and six pages. The Studio homepage is the showroom that links into them. Tide House (`/designs/resort-villa/`) is the quality standard and the reference implementation: copy its structure and finish, never its look (see "Quality bar").
 
 Binding rules live in `AGENTS.md`; read it first. This skill only adds the sample-site process. Key gates from AGENTS.md that apply here: no new dependencies (including font packages) without explicit approval, no invented facts without an approved fictional fact sheet, no commits unless asked, and verify at 375, 768, 1024 and 1440.
 
@@ -18,6 +18,39 @@ Binding rules live in `AGENTS.md`; read it first. This skill only adds the sampl
 | Staycation House | Weekend Home | `/designs/staycation-house/` | `src/data/demo/weekend-home.ts` | `src/components/property/weekend/` | `src/styles/weekend.css` | `src/layouts/WeekendLayout.astro` |
 
 Shared by all samples (do not fork): `src/data/demo/sample-site.ts` (page ids, `SampleSitePage` type, sample frame copy) and `src/components/property/sample-site/SampleSiteBar.astro`.
+
+## Quality bar: Tide House
+
+Owner decision, 2026-12-15: Tide House (`/designs/resort-villa/`) is the quality standard for every future site, sample or client. Match its **principles and finish, never its look**: each site still needs its own typefaces, palette, voice and section rhythm. A site is not done until every line below is true, or the owner has approved the exception.
+
+1. **Photo first, text on solid.** Home opens with a full-screen photo and a solid card holding the `h1`, one line of plain facts, one primary action and one quiet link. Text never sits on a raw photo, anywhere; a header floating over a photo gets a scrim measured against a white pixel (4.5:1 or better).
+2. **Photo and solid sections alternate.** Never two full-bleed photos back to back. Before adding a section, check what sits above and below it.
+3. **The basics come early.** In the first screen a visitor learns what it is, how many units and roughly where. The facts band (units, "from" price, max guests) follows the hero directly; size the hero so the band shows in the first screen at 1440x900 and 360x780. Unit types with "from" prices are the first solid content section. (Tide House's hero fills the first screen, so its band starts just below the fold; new sites should do better.)
+4. **Slow, deliberate motion that fails open.** Few effects, long and calm, no bounce. Set the pace in the brief: Tide House uses 0.9 to 1.4 s reveals and a 1.6 to 2.6 s crossfade; NOIR stays at 320 ms. Content is visible by default and hidden only under a class the head script adds; anything on screen at load, scrolled past or focused is revealed; a failsafe removes the class if the script never finishes. Under `prefers-reduced-motion` everything shows its final state at once. Anything that auto-advances has a pause control.
+5. **Honest testimonials.** The labelled template in "Testimonials" below; real, permitted reviews on client sites.
+6. **Photos live in the data file.** Records plus named slots (`tidePhotos`, `tidePhotoSlots`), so a new photo set is a data-only change. No photo appears more than twice on a page, and full-screen slots take wide or room photos, not close-ups.
+7. **The review loop.** Build, run `/design-critique` on Home at 360 and 1440, fix, then re-critique. Repeat until only issues that need the owner (usually photography) are left, and report those plainly.
+
+### Lessons learned (NOIR and Tide House)
+
+Design:
+- One accent colour, used for actions only. Labels, prices and decoration use the neutrals.
+- No text-only inner headers. Every inner page opens with a relevant photo; NOIR's had to be added afterwards.
+- Use a single-shoot photo set. Stock from several properties makes one resort look like three, and no layout hides it. Brief: 3 unit exteriors, 2 wide views, 1 bedroom, 2 details.
+- Look at the photo, not its filename: "thatched-villas" is mostly a modern white villa.
+- Placeholder or secondary content must weigh less than the page's one real action.
+- A control looks the same everywhere on a site (one pause button style, one position).
+- Don't underline what isn't a link; use a tag for labels such as "sample".
+- Count grid items against columns at every breakpoint so no row ends with an orphan.
+
+Build:
+- Never put `clip-path` on the element an IntersectionObserver watches: fully clipped, it never counts as intersecting and stays hidden. Clip the `img` inside it.
+- Test reveals in real time with real scrolling. Screenshots that force the final state hide this kind of bug.
+- Wrap reset selectors in `:where()`, or they override component styles.
+- Subtract the sample bar's height from a full-screen hero, or its card falls below the fold on phones.
+- Stack crossfading slides in one grid cell so the height never jumps, and make inactive slides `inert`.
+- In a lightbox, load the current photo and its neighbours eagerly, or it opens blank.
+- Delete superseded screenshots before committing.
 
 ## Process
 
@@ -44,7 +77,7 @@ Propose: site name, wordmark idea (typographic, no invented logo), voice in two 
 
 - Source licensed photos only (Unsplash or owner-supplied). Never scrape booking platforms or competitor listings.
 - Register every photo in `docs/ASSET_REGISTER.md` before use: ID (`TIDE-PH-001` style), source URL, creator, licence, download date, usage, and focal point.
-- Photo records live in the site's data file using the NOIR `NoirPhotoAsset` shape (id, src, alt, caption, credit, sourceUrl, focalPoint, contentStatus). Alt text describes what is visible, not marketing claims.
+- Photo records live in the site's data file using the `TidePhotoAsset` shape (id, slug, src, alt, caption, credit, sourceUrl, focalPoint, contentStatus), and a slots object assigns them to places on the site. Alt text describes what is visible, not marketing claims.
 
 ### 4. Fact sheet and data
 
@@ -71,7 +104,7 @@ Testimonials (owner rule, 2026-12-15):
 - Header: wordmark links to the site's home; nav lists the inner pages with `aria-current="page"` and a visible current-page marker; the mobile menu closes on Escape and returns focus.
 - Footer: wordmark, the fictional notice from `sampleSiteFrame`, links to all six pages, and the "Back to showroom" link.
 - Site tokens are scoped to the site's root class (like `.noir-document`) so they never leak into the Studio or other samples. Focus rings must be visible on both light and dark sections (do not rely on `currentColor` next to filled buttons).
-- Motion: one considered moment at most, reveals of 320 ms or less, everything off under `prefers-reduced-motion`. Carousels need pause controls and never auto-advance faster than every 8 s. (Tide House is a recorded owner exception with rich, slow motion; see `docs/DESIGN_SYSTEM.md`.)
+- Motion: follow quality bar item 4, at the pace agreed in the brief. Animate `transform` and `opacity` (plus `clip-path` for image wipes), native CSS and browser APIs first. Carousels need pause controls and never auto-advance faster than every 8 s.
 
 ### 6. Pages
 
@@ -95,6 +128,7 @@ Every inner page starts with a page header containing the page's single `h1`.
 
 ### 8. QA
 
+- Every item in "Quality bar: Tide House" is met, and the review loop has been run; list what is still failing.
 - `npm run build` passes and lists all six routes.
 - Screenshots of every page at 360 and 1440 (disable smooth scroll and force instant scrolling first, or lazy images render blank). Check 375, 768 and 1024 as well.
 - No horizontal overflow, no clipped text, no text under 14 px outside miniature previews, AA contrast measured, keyboard path through header, menu, gallery, testimonials carousel and FAQ, reduced motion respected, no console errors.

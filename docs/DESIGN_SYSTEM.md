@@ -193,7 +193,9 @@ Type: Cormorant (light italic wordmark; 300 to 400 headings and values) and Karl
 
 Motion: crossfades 2.6s and Ken Burns drift 10s on the hero (transform only); cards fade and rise over 1s, the hero card 1.4s after load; image reveals 1.4s; text staggers 900ms with 120ms steps; page changes are a 900ms crossfade. All motion is opt-in under `.motion-ok`, off under `prefers-reduced-motion`, and fails open.
 
-Motion exception (owner's brief, 2026-12-14): the sample-site rule of "one considered moment at most, reveals of 320 ms or less" does not apply to Tide House. Its rich, slow motion is the point of this sample. The release-1 limits in section 1 (no parallax, scroll scrubbing, auto-rotation or staggered reveals) still apply to the Studio and other samples. What still holds here: transform and opacity only, the hero slideshow has a pause control and stops on focus, off-screen and hidden tabs, and reduced motion shows the final state at once.
+Quality standard (owner decision, 2026-12-15): Tide House is the quality bar for all future sites; the principles are in `.claude/skills/new-sample-site/SKILL.md`, "Quality bar: Tide House". Its look stays its own.
+
+Motion (owner's brief, 2026-12-14): rich, slow motion is the point of this sample. Since 2026-12-15 each new site sets its own pace in its brief, following the quality bar, instead of a fixed 320 ms cap. The release-1 limits in section 1 (no parallax, scroll scrubbing, auto-rotation or staggered reveals) still apply to the Studio homepage and NOIR. What still holds here: transform and opacity only, the hero slideshow has a pause control and stops on focus, off-screen and hidden tabs, and reduced motion shows the final state at once.
 
 Build (2026-12-14): `src/styles/tide.css` (tokens scoped to `html.tide-document`), `src/layouts/TideLayout.astro`, components in `src/components/property/tide/`, content and photo slots in `src/data/demo/tide-house.ts`. Page structure:
 - Every page opens with a full-bleed photo under the floating header: the hero slideshow on Home, a photo page header with the page's single `h1` on a card elsewhere.

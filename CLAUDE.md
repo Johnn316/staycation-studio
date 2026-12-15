@@ -23,7 +23,7 @@ Astro 7.4 (static output), React 19 via @astrojs/react (installed, **not used ye
 - `src/styles/global.css`: Tailwind `@theme` primitives (`studio-*` colours, `font-studio-*`, `text-studio-*` type scale), the `.studio-document` semantic layer, and `studio-*` component classes. It still holds the orphaned `amihan-*` tokens. Studio fonts (Newsreader, Hanken Grotesk via `@fontsource-variable`) are imported in `StudioLayout` only. `src/styles/noir.css`: NOIR tokens and styles; NOIR fonts (Instrument Serif, Instrument Sans) are imported in `NoirLayout`.
 - `src/assets/`: Unsplash photos, all recorded in `docs/ASSET_REGISTER.md`.
 - `docs/`: planning docs. `artifacts/`: Codex screenshot and validation evidence per batch (not part of the build).
-- `.claude/skills/new-sample-site/`: the process for building (or running a design lab for) a sample site. Use it for Tide House and Weekend Home.
+- `.claude/skills/new-sample-site/`: the process for building (or running a design lab for) a sample site. Use it for Weekend Home and every later site. Its "Quality bar: Tide House" section is the owner's standard for all future sites (2026-12-15).
 - `.agents/skills/`: Codex design skills. Per AGENTS.md, do not run their scripts unless asked.
 - `StaycationStudio-Planning.zip`: an older snapshot of 5 docs plus AGENTS.md. `docs/` supersedes it. It is gitignored.
 
