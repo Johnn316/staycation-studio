@@ -167,28 +167,25 @@ The first internal layout can use the following without creating false media:
 
 These substitutions support review of spacing, grid, hierarchy, responsive behavior, contrast, and focus. They do not satisfy final photography, alt-text, focal-point, social-preview, or image-performance acceptance.
 
-## 8. Studio homepage preview assets
+## 8. Studio homepage assets
 
-### Batch B.1 miniature-preview photography
+### Batch B.1 Studio photography
 
-The Studio homepage's Condo & Apartment, Resort & Villa, and Staycation House miniature previews use three locally stored photographs from individual Unsplash photo pages. Each source page identified the contributor and explicitly marked the file free to use under the Unsplash License when reviewed on 2026-11-11.
+Three photographs were originally sourced for the Studio homepage's miniature previews (removed 2026-12-20, along with `SS-PH-003`); only `SS-PH-002` remains in use, as the pricing background. They came from individual Unsplash photo pages. Each source page identified the contributor and explicitly marked the file free to use under the Unsplash License when reviewed on 2026-11-11.
 
 The [Unsplash License](https://unsplash.com/license) permits downloading, copying, modifying, distributing, and commercial use without permission or required attribution. It prohibits selling an image without significant modification and compiling images to reproduce a competing image service. Attribution is appreciated but not required. The license does not independently clear recognizable people, trademarks/logos, or copyrighted artwork; the selected pixels were reviewed and contain no recognizable people or visible brand marks. These records document licensing review, not a claim that the depicted locations are Staycation Studio clients or a single real property.
 
 | Asset ID | Category | Intended placement | Required crops/aspect ratios | Source / license | Status |
 |---|---|---|---|---|---|
 | `SS-PH-001` | Modern apartment interior | Retired 2026-12-12: the Condo & Apartment card now previews NOIR Residence using `NOIR-PH-004`; file deleted | n/a | [The Prototype on Unsplash](https://unsplash.com/photos/a-modern-minimalist-apartment-with-dark-interior-raMejfP1E4o); Unsplash License; attribution optional | `retired` |
-| `SS-PH-002` | Tropical private villa | Resort & Villa card miniature, homepage pricing background, and (since 2026-12-14) the Tide House hero slot `tide-01` | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional; re-verified 2026-12-14 | `internal-use-approved` |
-| `SS-PH-003` | Cozy residential detail | Unused since 2026-12-20: the homepage hero now shows device mockups (`SS-SC-*`). Previously the homepage hero photograph; the file is kept until the owner decides whether to delete it | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
-| `SS-CSS-001` | Miniature preview compositions | Unused since 2026-12-20 (replaced by the showcase blocks); components kept until the owner decides. Previously the Studio carousel and sample-design cards | Responsive HTML/CSS compositions | Project-authored; no third-party asset | `not-required` |
+| `SS-PH-002` | Tropical private villa | Homepage pricing background and (since 2026-12-14) the Tide House hero slot `tide-01` | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional; re-verified 2026-12-14 | `internal-use-approved` |
 
 #### File and usage records
 
 | Asset ID | Creator | Local filename | Acquired | Intended use | Attribution requirement |
 |---|---|---|---|---|---|
 | `SS-PH-001` | The Prototype (`@theprototype`) | Deleted 2026-12-12 (was `src/assets/studio/previews/condo-apartment-the-prototype-unsplash.jpg`) | 2026-11-11 | Retired; previously the fictional Urban Stay preview | Not required; source retained in this register |
-| `SS-PH-002` | Marc Wieland (`@mawiswiss`) | `src/assets/demo/tide-house/tide-pool-cabana.webp` (2400x1600 WebP master; replaced the 1800x1200 `src/assets/studio/previews/resort-villa-marc-wieland-unsplash.jpg` on 2026-12-14 so Studio and Tide House share one file) | 2026-11-11; full-size original re-downloaded 2026-12-14 | Studio Resort & Villa preview and Tide House hero; fictional sample; does not represent a client property | Not required; source retained in this register |
-| `SS-PH-003` | Taylor Friehl (`@taylor_friehl`) | `src/assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Weekend Home sample; does not represent a client property | Not required; source retained in this register |
+| `SS-PH-002` | Marc Wieland (`@mawiswiss`) | `src/assets/demo/tide-house/tide-pool-cabana.webp` (2400x1600 WebP master; replaced the 1800x1200 `src/assets/studio/previews/resort-villa-marc-wieland-unsplash.jpg` on 2026-12-14 so Studio and Tide House share one file) | 2026-11-11; full-size original re-downloaded 2026-12-14 | Studio homepage pricing background and Tide House hero; fictional sample; does not represent a client property | Not required; source retained in this register |
 
 Implementation uses Astro's local asset pipeline to create responsive WebP variants with intrinsic dimensions. The `SAMPLE DESIGN` disclosure remains visible. Promotion beyond controlled Studio portfolio presentation still requires owner visual approval.
 
@@ -326,20 +323,19 @@ Chosen 2026-12-14 with Tide House's "Immersive" direction (see "Tide House desig
 
 Lab-only typefaces installed 2026-12-14 for the Tide House lab and uninstalled the same day after the decision: Bricolage Grotesque (`@fontsource-variable/bricolage-grotesque` 5.3.2), Fraunces (`@fontsource-variable/fraunces` 5.3.2) and Figtree (`@fontsource-variable/figtree` 5.3.1), all SIL OFL 1.1.
 
-### Large homepage use of Studio preview photographs
+### Large homepage use of Studio photographs
 
-Since 2026-12-12 the homepage also shows two section 8 photographs at full size, not only inside the miniature previews:
+The homepage shows one section 8 photograph at full size:
 
 | ID | Homepage use | Alt text |
 |---|---|---|
-| `SS-PH-003` | Hero photograph, captioned with the "Staycation House" sample name | "Sofa with cushions and a knitted throw in a softly lit living room" |
 | `SS-PH-002` | Decorative background behind the pricing panel | Empty (`alt=""`); decorative |
 
 This remains Studio marketing use of Unsplash-licensed stock and does not depict a client property. No NOIR photography is used outside the NOIR sample.
 
 ## 9. Current approval ledger
 
-No Casa Amihan photographic asset is currently approved. The separate Studio miniature-preview assets in section 8 are internally cleared for the documented use.
+No Casa Amihan photographic asset is currently approved. The separate Studio assets in section 8 are internally cleared for the documented use.
 
 | Review item | Reviewer | Date | Status | Notes |
 |---|---|---|---|---|

@@ -15,16 +15,6 @@ export interface StudioDesignPreview {
   title: string;
   description: string;
   fit: string;
-  variant: 'structured' | 'open' | 'layered';
-  preview: {
-    brand: string;
-    nav: readonly [string, string, string];
-    eyebrow: string;
-    headline: string;
-    supporting: string;
-    facts: readonly [string, string, string];
-    action: string;
-  };
 }
 
 export interface StudioProcessStep {
@@ -109,16 +99,6 @@ export const studioHome = {
       description:
         'A focused concept for compact rentals that need essential details, building information, and inquiry options organized quickly.',
       fit: 'Best suited to condo units, serviced apartments, and urban rentals.',
-      variant: 'structured',
-      preview: {
-        brand: 'Noir Residence',
-        nav: ['The Residence', 'Gallery', 'Inquire'],
-        eyebrow: 'One-bedroom city residence',
-        headline: 'A quiet residence above the city.',
-        supporting: 'A 42 sqm one-bedroom on a high floor, with city views and a work desk.',
-        facts: ['Up to 3 guests', '42 sqm', 'City view'],
-        action: 'View the residence',
-      },
     },
     {
       id: 'resort-villa',
@@ -128,16 +108,6 @@ export const studioHome = {
       description:
         'A photo-first concept where full-screen images lead and the details sit on calm cards, for properties guests choose by how they feel.',
       fit: 'Best suited to private resorts, villas, and destination properties.',
-      variant: 'open',
-      preview: {
-        brand: 'Tide House',
-        nav: ['The Villas', 'Gallery', 'Inquire'],
-        eyebrow: 'Private pool villas',
-        headline: 'Slow days by the water.',
-        supporting: 'Three private pool villas on a quiet stretch of the Philippine coast.',
-        facts: ['3 pool villas', 'From ₱9,000', 'Up to 6 guests'],
-        action: 'Explore the villas',
-      },
     },
     {
       id: 'staycation-house',
@@ -147,16 +117,6 @@ export const studioHome = {
       description:
         'A welcoming concept for homes that need flexible sections for spaces, guest information, house rules, and direct inquiries.',
       fit: 'Best suited to vacation homes, family stays, and group properties.',
-      variant: 'layered',
-      preview: {
-        brand: 'Weekend Home',
-        nav: ['The House', 'Gallery', 'Inquire'],
-        eyebrow: 'Whole garden house',
-        headline: 'Bring everyone.',
-        supporting: 'A whole garden house for up to 12 of your people. From ₱14,000 a night.',
-        facts: ['Up to 12 guests', '4 bedrooms', 'From ₱14,000'],
-        action: 'See who fits',
-      },
     },
   ] satisfies readonly StudioDesignPreview[],
   process: [
