@@ -179,8 +179,8 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 |---|---|---|---|---|---|
 | `SS-PH-001` | Modern apartment interior | Retired 2026-12-12: the Condo & Apartment card now previews NOIR Residence using `NOIR-PH-004`; file deleted | n/a | [The Prototype on Unsplash](https://unsplash.com/photos/a-modern-minimalist-apartment-with-dark-interior-raMejfP1E4o); Unsplash License; attribution optional | `retired` |
 | `SS-PH-002` | Tropical private villa | Resort & Villa card miniature, homepage pricing background, and (since 2026-12-14) the Tide House hero slot `tide-01` | Responsive landscape and editorial crop | [Marc Wieland on Unsplash](https://unsplash.com/photos/tropical-villa-with-a-private-pool-and-outdoor-seating-DcRVVXSs_5w); Unsplash License; attribution optional; re-verified 2026-12-14 | `internal-use-approved` |
-| `SS-PH-003` | Cozy residential detail | Homepage hero photograph (section 8); the Staycation House miniature uses `WEEKEND-PH-001` since 2026-12-15 | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
-| `SS-CSS-001` | Miniature preview compositions | Studio carousel and sample-design cards | Responsive HTML/CSS compositions | Project-authored; no third-party asset | `not-required` |
+| `SS-PH-003` | Cozy residential detail | Unused since 2026-12-20: the homepage hero now shows device mockups (`SS-SC-*`). Previously the homepage hero photograph; the file is kept until the owner decides whether to delete it | Responsive portrait/residential and compact crops | [Taylor Friehl on Unsplash](https://unsplash.com/photos/cozy-living-room-with-plush-sofa-and-blankets-WQnYTGw_xtQ); Unsplash License; attribution optional | `internal-use-approved` |
+| `SS-CSS-001` | Miniature preview compositions | Unused since 2026-12-20 (replaced by the showcase blocks); components kept until the owner decides. Previously the Studio carousel and sample-design cards | Responsive HTML/CSS compositions | Project-authored; no third-party asset | `not-required` |
 
 #### File and usage records
 
@@ -191,6 +191,21 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 | `SS-PH-003` | Taylor Friehl (`@taylor_friehl`) | `src/assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg` | 2026-11-11 | Cropped visual concept for the fictional Weekend Home sample; does not represent a client property | Not required; source retained in this register |
 
 Implementation uses Astro's local asset pipeline to create responsive WebP variants with intrinsic dimensions. The `SAMPLE DESIGN` disclosure remains visible. Promotion beyond controlled Studio portfolio presentation still requires owner visual approval.
+
+### Homepage showroom screenshots (added 2026-12-20)
+
+Screenshots of this project's own fictional sample sites, captured with Playwright from the local build on 2026-12-17 and converted to WebP masters. They contain the samples' own registered photographs (`NOIR-PH-*`, `TIDE-PH-*`, `WEEKEND-PH-*`; see those sections for sources and licences) and the visible "Fictional sample by Staycation Studio" bar. Re-capture them whenever a sample's home page changes. No new third-party asset.
+
+| Asset ID | File (`src/assets/studio/showroom/`) | Shows | Use | Status |
+|---|---|---|---|---|
+| `SS-SC-001` | `noir-desktop.webp` (1440x900) | NOIR Residence home, first screen | Hero laptop | `project-authored` |
+| `SS-SC-002` | `noir-phone.webp` (390x844) | NOIR Residence home at phone width | Hero phone, NOIR showcase block | `project-authored` |
+| `SS-SC-003` | `noir-residence.webp` (1440x900) | NOIR Residence "The Residence" page | NOIR showcase block (signature feature) | `project-authored` |
+| `SS-SC-004` | `tide-desktop.webp` (1440x900) | Tide House home: pool photo and limestone card | Hero laptop, Tide House showcase block | `project-authored` |
+| `SS-SC-005` | `tide-phone.webp` (390x844) | Tide House home at phone width | Hero phone, Tide House showcase block | `project-authored` |
+| `SS-SC-006` | `weekend-desktop.webp` (1440x900) | Weekend Home home, first screen | Hero laptop | `project-authored` |
+| `SS-SC-007` | `weekend-phone.webp` (390x844) | Weekend Home home at phone width | Hero phone, Weekend Home showcase block | `project-authored` |
+| `SS-SC-008` | `weekend-rooms-dusk.webp` (1326x695) | Weekend Home room explorer at dusk, family room lit | Weekend Home showcase block (signature feature) | `project-authored` |
 
 ### NOIR Residence photography
 

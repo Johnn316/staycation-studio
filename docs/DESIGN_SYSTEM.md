@@ -12,7 +12,7 @@ Source of truth in code: `src/styles/global.css` (`@theme` primitives, `.studio-
 
 ### Character
 
-Refined editorial: a confident serif voice on warm paper, one deep green, one brass accent, real photography, and square-edged surfaces. One bold moment per section (the display headline, the oversized developer name, the pricing photograph); everything around it stays quiet.
+Refined editorial: a confident serif voice on warm paper, one deep green, one brass accent, real photography, and square-edged surfaces. One bold moment per section (the display headline beside the device showcase, each sample's screenshots, the pricing photograph); everything around it stays quiet. Since the showroom redesign (2026-12-20) the page *shows* the three samples instead of describing them: the samples supply the colour, the Studio keeps its own palette and type.
 
 ### Typefaces
 
@@ -54,24 +54,26 @@ Tailwind utilities `text-studio-*` carry size and line height together.
 | Token | Size | Line height | Used for |
 |---|---|---:|---|
 | `display` | `clamp(3rem, 6.4vw, 5.75rem)` | 0.98 | Hero headline (h1) |
-| `feature` | `clamp(4rem, 10vw, 8.5rem)` | 0.9 | Developer name (italic) |
-| `heading` | `clamp(2.125rem, 3.6vw, 3.25rem)` | 1.06 | Section headings (h2), mobile step numerals |
+| `feature` | `clamp(4rem, 10vw, 8.5rem)` | 0.9 | Unused since 2026-12-20 (the developer name now uses `heading`, italic) |
+| `heading` | `clamp(2.125rem, 3.6vw, 3.25rem)` | 1.06 | Section headings (h2), sample names in the showcase, developer name (italic), mobile step numerals |
 | `numeral` | `3rem` | 1 | Step numerals from 768 px |
-| `title` | `1.75rem` | 1.2 | Card and step titles (h3) |
-| `subtitle` | `1.3125rem` | 1.35 | FAQ questions |
+| `title` | `1.75rem` | 1.2 | Step titles (h3), developer heading |
+| `subtitle` | `1.3125rem` | 1.35 | FAQ questions, signature-feature names, feature-grid titles |
 | `lead` | `clamp(1.25rem, 1.6vw, 1.4rem)` | 1.5 | Hero introduction (serif) |
 | `body` | `1.0625rem` (17 px) | 1.65 | Body copy |
 | `small` | `0.9375rem` (15 px) | 1.55 | Labels, notes, captions, footer |
 
-Nothing on the page renders below 14 px outside the miniature design previews.
+Nothing on the page renders below 14 px. (Text inside the device screenshots is part of an image and is not counted.)
 
 ### Layout rules
 
 - Container `min(100% - 2.5rem, 78rem)`, widening to `min(100% - 4rem, 78rem)` from 768 px. Section padding 4.5rem, 7rem from 1024 px.
 - **Header:** 5.25rem bar on paper with a bottom rule. Desktop navigation from 1024 px; below that, the existing `<details>` menu (Escape closes it and returns focus).
-- **Hero:** single column on mobile; from 1024 px a `1.15fr / 0.85fr` split with copy left and the `SS-PH-003` photograph right (4:5.2, max 44rem). Between 768 and 1023 px the photo is cropped to 3:2 so it does not fill a whole screen. Photo is eager-loaded with `fetchpriority="high"`.
-- **Developer:** full-bleed pine band; the name is the feature type, set beside the heading and description (two columns from 1024 px, bottom-aligned).
-- **Designs:** centred intro (max 46rem) above a 1 / 2 / 3-column grid (3 from 1280 px). In the two-column range an odd last card is centred, never left with half a row empty.
+- **Hero (device showcase, 2026-12-20):** headline and copy on the left, a laptop with a phone leaning on it on the right (`0.85fr / 1.15fr` from 1024 px). Both screens show real screenshots of a sample's home page (`SS-SC-*`), rotating NOIR → Tide House → Weekend Home. Below 1024 px the order is headline, devices, then the rest of the copy, so a sample is on the first screen at 360 px. The first slide's screenshots are eager-loaded with `fetchpriority="high"`. Each slide has a caption (site name, category, "View sample").
+- **Hero selector:** one joined control group in the Studio button style: three sample buttons and a square pause button, 54 px high, pine outline, 2 px outer radius. It spans the stage, so its right edge lines up with the devices. The chosen sample (`aria-pressed="true"`) gets a tint fill and a 4 px pine bar along its bottom edge, not a pine fill, so "Explore Designs" stays the one primary action on screen (ink on tint 14.5:1, pine bar on tint 10.7:1). Equal 3 + 1 columns at every width; names may wrap to two lines below 768 px and stay on one line above.
+- **Feature grid ("What every site includes"):** tint section after the samples; six items with one line icon each (24 px grid, 1.5 stroke, brass), 1 / 2 / 3 columns (2 from 640 px, 3 from 1024 px), so no row is ever half empty. Copy is a draft awaiting owner approval (`studioIncludes.status`).
+- **Developer:** full-bleed pine band. A 4:5 photo slot (max 22rem) sits beside the name (italic, `heading`), heading, description and a proof-line slot. Both slots are dashed boxes with a visible "To fill in" tag until the owner supplies a photo and a true proof line (`studioDeveloperSlots`).
+- **Designs (showcase blocks):** centred intro (max 46rem), then one large block per sample: a browser window with the screenshot that shows its signature feature, a phone beside it, and the copy (category, name, title, description, signature-feature callout with a brass rule, fit, "View sample" primary button). From 1024 px media and copy split `1.25fr / 0.75fr`, alternating sides; blocks are 8rem apart (5rem on mobile).
 - **Process:** tint section; sticky intro beside a numbered list (numbers are a real sequence). Steps are separated by rules; the numeral column is 3.25rem on mobile, 4.5rem from 768 px.
 - **Pricing:** the `SS-PH-002` photograph (decorative, `alt=""`) fills the section from 1024 px with a paper panel (max 38rem) over it; on mobile the photo sits above and the panel overlaps it by 5rem.
 - **FAQ:** heading beside a list with an ink top rule; serif questions, brass `+` that rotates 45° when open (transition only without reduced motion).
@@ -84,7 +86,8 @@ Nothing on the page renders below 14 px outside the miniature design previews.
 - **Buttons:** 54 px minimum height, 16 px / 600, padding 0.875rem 1.75rem, sized to content. Primary is filled pine (hover pine-deep); secondary is pine outline (hover fills). One primary action per view.
 - **Labels:** brass, 15 px / 600, sentence case, one per section above the heading.
 - **Focus:** 3 px outline offset 4 px, coloured from `--studio-accent` (not `currentColor`, which made it invisible beside filled buttons).
-- **Motion:** 160 ms ease-out (`--studio-motion`) on colour changes and the FAQ marker only; disabled under `prefers-reduced-motion`. No entrance animations. The former auto-advancing hero carousel was removed.
+- **Motion:** 160 ms ease-out (`--studio-motion`) on colour changes, arrow nudges and the FAQ marker. The hero rotation is the one slow moment: a 1.6 s crossfade (`--studio-fade`) every 9 s, with the phone rising 1.25rem over 1.8 s as each sample arrives. It stops while the stage is hovered or focused, stays on a sample once the visitor picks one, has a pause button, and never autoplays under `prefers-reduced-motion` (crossfade becomes instant). Inactive slides are `inert`. Without JavaScript only the first sample shows and the selector is hidden. No entrance animations.
+- **Device mockups:** laptop and phone frames in ink (`--studio-device`) with a rule-strong base and one soft shadow (`--studio-device-shadow`). The phone is 30% of the stage width below 768 px (23% above), so its screenshot still reads at 360 px.
 
 ### Design lab record (2026-12-12)
 
@@ -103,6 +106,20 @@ The owner chose A. The rationale below was recorded at selection and is an asses
 - B read as a hotel brand in its own right, which competes with the client demos it is meant to frame. C's black-and-mango contrast leaned toward the generic startup look AGENTS.md asks the Studio to avoid.
 
 Lab fixes carried into A: brass darkened to `#845820` for AA contrast. The lab screenshots were not kept; this table is the record.
+
+### Showroom redesign lab record (2026-12-20)
+
+Goal: make the homepage *show* the three samples instead of describing them. Three hero directions were built at `/lab/showroom/a/`, `/b/` and `/c/`, all with the same copy, the same showcase blocks (variants of each), the feature grid and the developer slots, then deleted once a direction was chosen.
+
+| Direction | Hero | Motion |
+|---|---|---|
+| **A. Device showcase** (chosen) | Headline beside a laptop and phone showing real screenshots of each sample | Slow 9 s crossfade with a gentle phone rise; pause control |
+| B. Takeover | Full-screen hero flooded in each sample's own palette, photo and display face (Instrument Serif, Cormorant, Caprasimo), with the Studio headline on a fixed paper card | 9 s crossfade, slow photo zoom, background colour fade, progress bar under the current sample |
+| C. Try it here | Tabs and a laptop/phone toggle over a live, scaled iframe of the real sample site | None on its own; short fades on switching |
+
+The owner chose A. Owner's reasons (2026-12-20): instant "this person builds websites" clarity, credible, and fast. Assessment: device frames read as finished work at a glance; B's takeover made the Studio look like one of its own samples and loaded three extra display faces; C loaded a whole second site and placed the preview below the fold at 1440 px.
+
+Changes made while locking A: the selector became one joined control group in the Studio button style (the critique then moved its selected state from a pine fill to tint plus a pine bar, and stretched it to the stage width); the Tide House block shows the Tide House hero (pool and card) instead of the villas page; the phone mockup was enlarged on small screens.
 
 ## NOIR Residence design system: "After dark" (chosen 2026-12-14)
 

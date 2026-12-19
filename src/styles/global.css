@@ -100,6 +100,12 @@
   --studio-control-height: 3.375rem;
   --studio-section-space: 4.5rem;
   --studio-motion: 160ms ease-out;
+
+  /* Showroom: device mockups and the slow hero rotation (crossfade). */
+  --studio-device: var(--color-studio-ink);
+  --studio-device-base: var(--color-studio-rule-strong);
+  --studio-device-shadow: 0 1.5rem 3rem -1.5rem rgb(26 31 28 / 0.45);
+  --studio-fade: 1.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (min-width: 64rem) {

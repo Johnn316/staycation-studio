@@ -1,74 +1,97 @@
 ---
 import { Image } from 'astro:assets';
-import DesignPreview from '../components/studio/DesignPreview.astro';
+import ShowroomDevices from '../components/studio/ShowroomDevices.astro';
+import ShowroomSamples from '../components/studio/ShowroomSamples.astro';
 import StudioFooter from '../components/studio/StudioFooter.astro';
 import StudioHeader from '../components/studio/StudioHeader.astro';
+import StudioIncludes from '../components/studio/StudioIncludes.astro';
 import StudioSocialLinks from '../components/studio/StudioSocialLinks.astro';
+import { showroomLabels, showroomSamples, studioDeveloperSlots as slots } from '../data/studio/showroom';
 import { studioHome as content } from '../data/studio/home';
 import StudioLayout from '../layouts/StudioLayout.astro';
-import houseImage from '../assets/studio/previews/staycation-house-taylor-friehl-unsplash.jpg';
 import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
 
-const houseDesign = content.designs.find((design) => design.id === 'staycation-house');
+const hero = content.hero;
+const categoryOf = (id: string) => content.designs.find((design) => design.id === id)?.category ?? '';
 ---
 
 <StudioLayout title={content.pageTitle} description={content.description}>
   <StudioHeader name={content.name} navigation={content.navigation} />
 
   <main id="main-content">
-    <section class="home-hero studio-container">
-      <div class="min-w-0">
-        <p class="studio-label">{content.hero.eyebrow}</p>
-        <h1 class="studio-display mt-5">{content.hero.headline}</h1>
-        <p class="studio-lead mt-7">{content.hero.description}</p>
-        <p class="mt-4 max-w-[34rem] font-semibold">{content.hero.supporting}</p>
-        <div class="mt-9 grid gap-3 sm:w-fit sm:grid-cols-2 md:flex md:w-auto md:flex-wrap">
-          <a class="studio-button-primary" href={content.hero.primaryAction.href}>
-            {content.hero.primaryAction.label}
-          </a>
-          <a class="studio-button-secondary" href={content.hero.secondaryAction.href}>
-            {content.hero.secondaryAction.label}
-          </a>
+    <section class="home-hero studio-container" aria-labelledby="hero-title">
+      <div class="home-hero__head">
+        <p class="studio-label">{hero.eyebrow}</p>
+        <h1 id="hero-title" class="studio-display mt-5">{hero.headline}</h1>
+      </div>
+      <div class="home-hero__body">
+        <p class="studio-lead">{hero.description}</p>
+        <p class="mt-4 max-w-[34rem] font-semibold">{hero.supporting}</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="studio-button-primary" href={hero.primaryAction.href}>{hero.primaryAction.label}</a>
+          <a class="studio-button-secondary" href={hero.secondaryAction.href}>{hero.secondaryAction.label}</a>
         </div>
-        <p class="home-signature mt-7">{content.hero.signature}</p>
+        <p class="home-signature mt-7">{hero.signature}</p>
       </div>
 
-      <figure class="home-hero__media">
-        <Image
-          src={houseImage}
-          alt="Sofa with cushions and a knitted throw in a softly lit living room"
-          widths={[480, 720, 960, 1200]}
-          sizes="(min-width: 1024px) 44vw, 100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-        {houseDesign && <figcaption>{houseDesign.category}</figcaption>}
-      </figure>
-    </section>
-
-    <section id="designs" class="studio-section studio-section--rule">
-      <div class="studio-container">
-        <div class="home-centered">
-          <p class="studio-label">{content.designsIntro.label}</p>
-          <h2 class="studio-heading mt-3">{content.designsIntro.headline}</h2>
-          <p class="studio-body mt-5">{content.designsIntro.body}</p>
+      <div
+        class="home-stage"
+        data-rotator
+        data-label-pause={showroomLabels.pause}
+        data-label-play={showroomLabels.play}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={showroomLabels.carousel}
+      >
+        <div class="home-stage__slides">
+          {
+            showroomSamples.map((sample, i) => (
+              <div class="home-slide" data-slide={sample.key} data-label={sample.siteName} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${showroomSamples.length}: ${sample.siteName}`}>
+                <ShowroomDevices sample={sample} eager={i === 0} />
+                <p class="home-slide__caption">
+                  <span><strong>{sample.siteName}</strong> · {categoryOf(sample.id)}</span>
+                  <a class="home-slide__link" href={sample.href}>
+                    {showroomLabels.view}<span class="sr-only">: {sample.siteName}</span>
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.6" /></svg>
+                  </a>
+                </p>
+              </div>
+            ))
+          }
         </div>
-
-        <div class="home-designs mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 xl:mt-18 xl:grid-cols-3" role="region" aria-label="Sample designs">
-          {content.designs.map((design) => <DesignPreview design={design} />)}
+        <div class="home-selector" data-rotator-controls>
+          {showroomSamples.map((sample, i) => (
+            <button type="button" class="home-selector__button" data-goto={i} aria-pressed={i === 0 ? 'true' : 'false'}>{sample.siteName}</button>
+          ))}
+          <button type="button" class="home-selector__button home-selector__pause" data-pause aria-label={showroomLabels.pause}>
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.25v10H4.5zM9.25 3h2.25v10H9.25z" fill="currentColor" /></svg>
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor" /></svg>
+          </button>
+          <p class="sr-only" aria-live="polite" data-rotator-status></p>
         </div>
       </div>
     </section>
 
-    <section id="developer" class="home-developer">
+    <ShowroomSamples />
+
+    <StudioIncludes />
+
+    <section id="developer" class="home-developer" aria-labelledby="developer-title">
       <div class="studio-container home-developer__grid">
+        <div class="home-developer__photo" role="img" aria-label={`Placeholder: ${slots.photoNote}`}>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="18" r="8" /><path d="M9 41c2-8 8-12 15-12s13 4 15 12" /></svg>
+          <span class="home-tag">{slots.tag}</span>
+          <span class="home-developer__note">{slots.photoNote}</span>
+        </div>
         <div>
           <p class="studio-label home-on-band-label">{content.developer.eyebrow}</p>
-          <p class="studio-feature mt-4">{content.developer.name}</p>
-        </div>
-        <div>
-          <h2 class="studio-heading home-on-band-heading">{content.developer.headline}</h2>
+          <p class="home-developer__name mt-4">{content.developer.name}</p>
+          <h2 id="developer-title" class="home-developer__heading">{content.developer.headline}</h2>
           <p class="mt-5 max-w-[34rem]">{content.developer.description}</p>
+          <div class="home-developer__proof">
+            <span class="home-tag">{slots.tag}</span>
+            <span class="home-developer__note">{slots.proofNote}</span>
+          </div>
           <div class="mt-5">
             <StudioSocialLinks profiles={content.developer.socialProfiles} />
           </div>
@@ -166,12 +189,20 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
 </StudioLayout>
 
 <style>
-  /* Hero: copy left, photograph right from 1024px. */
+  /*
+   * Hero: phones get headline, then the devices, then the rest, so a sample is on the first screen.
+   * From 1024 px: headline and copy on the left, the rotating devices on the right.
+   */
   .home-hero {
     display: grid;
-    gap: 3rem;
-    padding-block: 3.5rem 4.5rem;
+    grid-template-areas: 'head' 'stage' 'body';
+    gap: 2rem;
+    padding-block: 2.5rem 4.5rem;
   }
+
+  .home-hero__head { grid-area: head; min-width: 0; }
+  .home-hero__body { grid-area: body; min-width: 0; }
+  .home-stage { grid-area: stage; min-width: 0; }
 
   .home-signature {
     color: var(--studio-text-muted);
@@ -180,48 +211,145 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
     font-style: italic;
   }
 
-  .home-hero__media {
-    margin: 0;
-  }
+  /* Slides share one grid cell, so the stage never changes height. */
+  .home-stage__slides { display: grid; }
+  .home-slide { grid-area: 1 / 1; min-width: 0; }
 
-  .home-hero__media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: var(--studio-radius);
-  }
-
-  .home-hero__media figcaption {
-    margin-top: 0.75rem;
+  .home-slide__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin-top: 1rem;
     color: var(--studio-text-muted);
-    font-family: var(--font-studio-serif);
     font-size: var(--text-studio-small);
-    font-style: italic;
   }
 
-  @media (min-width: 48rem) and (max-width: 63.99rem) {
-    .home-hero__media img {
-      aspect-ratio: 3 / 2;
-    }
+  .home-slide__caption strong { color: var(--studio-text); font-weight: 600; }
+
+  .home-slide__link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--studio-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  .home-slide__link:hover { text-decoration-thickness: 2px; }
+  .home-slide__link svg { width: 1.125rem; height: 1.125rem; }
+
+  /* Rotation states (set by showroom-rotator.ts). Without JS only the first slide and no controls show. */
+  .home-stage:not(.is-ready) .home-slide + .home-slide,
+  .home-stage:not(.is-ready) .home-selector { display: none; }
+
+  .home-stage.is-ready .home-slide {
+    opacity: 0;
+    transition: opacity var(--studio-fade), visibility 0s linear 1.6s;
+    visibility: hidden;
+  }
+
+  .home-stage.is-ready .home-slide.is-current {
+    opacity: 1;
+    transition: opacity var(--studio-fade), visibility 0s;
+    visibility: visible;
+  }
+
+  /*
+   * Selector: one joined control group in the Studio button style (54 px, pine outline, 2 px radius),
+   * spanning the stage so its right edge lines up with the devices. The chosen sample is marked with a
+   * tint and a pine bar, not a pine fill, so "Explore Designs" stays the one primary action on screen.
+   */
+  .home-selector {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--studio-control-height);
+    margin-top: 1.25rem;
+  }
+
+  .home-selector__button {
+    display: inline-flex;
+    min-width: 0;
+    min-height: var(--studio-control-height);
+    align-items: center;
+    justify-content: center;
+    margin-left: -1px;
+    border: 1px solid var(--studio-accent);
+    background: var(--studio-background);
+    padding: 0.5rem 0.75rem;
+    color: var(--studio-accent);
+    font: inherit;
+    font-size: var(--text-studio-small);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .home-selector__button:first-child {
+    margin-left: 0;
+    border-radius: var(--studio-radius) 0 0 var(--studio-radius);
+  }
+
+  .home-selector__pause { border-radius: 0 var(--studio-radius) var(--studio-radius) 0; }
+  .home-selector__button:hover { background: var(--studio-surface-tint); }
+
+  .home-selector__button[aria-pressed='true'] {
+    background: var(--studio-surface-tint);
+    box-shadow: inset 0 -4px 0 var(--studio-accent);
+    color: var(--studio-text);
+  }
+
+  /* Keep the focus ring above the neighbouring segment's border. */
+  .home-selector__button:focus-visible { position: relative; z-index: 1; outline-offset: 3px; }
+
+  .home-selector__pause { padding: 0; }
+  .home-selector__pause svg { width: 1rem; height: 1rem; }
+  .home-selector__pause[data-state='playing'] .i-play,
+  .home-selector__pause[data-state='paused'] .i-pause { display: none; }
+
+  @media (min-width: 48rem) {
+    .home-selector { grid-template-columns: repeat(3, minmax(0, 1fr)) var(--studio-control-height); }
+    .home-selector__button { padding-inline: 0.75rem; font-size: 1rem; white-space: nowrap; }
+    .home-selector__pause { padding: 0; }
   }
 
   @media (min-width: 64rem) {
     .home-hero {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      align-items: center;
-      gap: 5rem;
-      padding-block: 5rem 6.5rem;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      grid-template-areas: 'head stage' 'body stage';
+      grid-template-rows: auto 1fr;
+      column-gap: 4.5rem;
+      row-gap: 1.75rem;
+      padding-block: 4.5rem 6rem;
     }
 
-    .home-hero__media img {
-      max-height: 44rem;
-      aspect-ratio: 4 / 5.2;
-    }
+    .home-hero .studio-display { font-size: clamp(3rem, 5.2vw, 5rem); }
+    .home-stage { align-self: center; }
   }
 
-  /* Developer: full-bleed pine band, name set as the feature. */
+  /* The phone rises slightly as each sample arrives: slow, no bounce. */
+  @media (prefers-reduced-motion: no-preference) {
+    .home-stage.is-ready .home-slide :global(.showroom-phone) {
+      transition: translate 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      translate: 0 1.25rem;
+    }
+
+    .home-stage.is-ready .home-slide.is-current :global(.showroom-phone) { translate: 0 0; }
+    .home-selector__button { transition: background-color var(--studio-motion), color var(--studio-motion); }
+    .home-slide__link svg { transition: translate var(--studio-motion); }
+    .home-slide__link:hover svg { translate: 0.25rem 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-stage.is-ready .home-slide,
+    .home-stage.is-ready .home-slide.is-current { transition: none; }
+  }
+
+  /* Developer: pine band with marked slots for a photo and a proof line (owner fills in later). */
   .home-developer {
     background: var(--studio-band);
     color: var(--studio-on-band-muted);
@@ -230,75 +358,77 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
     --studio-accent: var(--studio-on-band-strong);
   }
 
-  .home-developer .studio-feature {
-    color: var(--studio-on-band);
-  }
-
-  .home-on-band-label {
-    color: var(--studio-on-band-highlight);
-  }
-
-  .home-on-band-heading {
-    color: var(--studio-on-band-strong);
-  }
+  .home-on-band-label { color: var(--studio-on-band-highlight); }
 
   .home-developer__grid {
     display: grid;
+    align-items: center;
     gap: 2.5rem;
   }
 
-  @media (min-width: 64rem) {
-    .home-developer {
-      padding-block: 6.5rem;
-    }
-
-    .home-developer__grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: end;
-      gap: 5rem;
-    }
-  }
-
-  /* Designs: centred introduction above the grid. */
-  .home-centered {
+  .home-developer__photo {
     display: grid;
-    max-width: 46rem;
+    max-width: 22rem;
+    aspect-ratio: 4 / 5;
+    place-content: center;
     justify-items: center;
-    margin-inline: auto;
+    gap: 0.75rem;
+    border: 2px dashed var(--studio-on-band-muted);
+    border-radius: var(--studio-radius);
+    background: var(--studio-band-deep);
+    padding: 1.5rem;
     text-align: center;
   }
 
-  /* Below 768px: a horizontal snap row with the next card peeking in. */
-  @media (max-width: 47.99rem) {
-    .home-designs {
-      grid-auto-columns: 82%;
-      grid-auto-flow: column;
-      gap: 1rem;
-      margin-inline: -1.25rem;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      padding: 0 1.25rem 1rem;
-      scroll-padding-inline: 1.25rem;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: thin;
-    }
+  .home-developer__photo svg { width: 3rem; height: 3rem; color: var(--studio-on-band-highlight); }
+  .home-developer__note { color: var(--studio-on-band); }
 
-    .home-designs > :global(*) {
-      scroll-snap-align: start;
-    }
-
-    .home-designs:focus-visible {
-      outline-offset: -3px;
-    }
+  .home-tag {
+    display: inline-flex;
+    border: 1px solid currentColor;
+    border-radius: var(--studio-radius);
+    padding: 0.125rem 0.5rem;
+    color: var(--studio-on-band-highlight);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
   }
 
-  /* Two-column range: centre an odd last card instead of leaving half the row empty. */
-  @media (min-width: 48rem) and (max-width: 79.99rem) {
-    .home-designs > :global(:last-child:nth-child(odd)) {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: calc(50% - 1.25rem);
-    }
+  .home-developer__name {
+    color: var(--studio-on-band);
+    font-family: var(--font-studio-serif);
+    font-size: var(--text-studio-heading);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .home-developer__heading {
+    margin-top: 1rem;
+    color: var(--studio-on-band-strong);
+    font-family: var(--font-studio-serif);
+    font-size: var(--text-studio-title);
+    font-weight: 450;
+    line-height: var(--text-studio-title--line-height);
+  }
+
+  .home-developer__proof {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    border: 2px dashed var(--studio-on-band-muted);
+    border-radius: var(--studio-radius);
+    padding: 1rem 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .home-developer__grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 3.5rem; }
+    .home-developer__photo { max-width: none; }
+  }
+
+  @media (min-width: 64rem) {
+    .home-developer { padding-block: 6.5rem; }
+    .home-developer__grid { grid-template-columns: minmax(0, 22rem) minmax(0, 40rem); gap: 5rem; }
   }
 
   /* Process: sticky introduction beside numbered steps. */
@@ -463,15 +593,6 @@ const houseDesign = content.designs.find((design) => design.id === 'staycation-h
 </style>
 
 <script>
-  // The swipe row has no focusable content, so make it a tab stop only while it scrolls,
-  // letting keyboard users scroll it with the arrow keys.
-  const row = document.querySelector<HTMLElement>('.home-designs');
-  const narrow = window.matchMedia('(max-width: 47.99rem)');
-  const syncFocusable = () => {
-    if (!row) return;
-    if (narrow.matches) row.tabIndex = 0;
-    else row.removeAttribute('tabindex');
-  };
-  syncFocusable();
-  narrow.addEventListener('change', syncFocusable);
+  import { startRotators } from '../components/studio/showroom-rotator';
+  startRotators();
 </script>
