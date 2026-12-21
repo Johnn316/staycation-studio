@@ -189,6 +189,14 @@ The [Unsplash License](https://unsplash.com/license) permits downloading, copyin
 
 Implementation uses Astro's local asset pipeline to create responsive WebP variants with intrinsic dimensions. The `SAMPLE DESIGN` disclosure remains visible. Promotion beyond controlled Studio portfolio presentation still requires owner visual approval.
 
+### Developer portrait (added 2026-12-21)
+
+| Asset ID | Category | Local filename | Source / rights | Acquired | Use | Alt text | Status |
+|---|---|---|---|---|---|---|---|
+| `SS-PH-004` | Portrait of the developer | `src/assets/studio/developer-john-316.webp` (320x400 WebP with transparency, 20 KB) | Owner-supplied photo of John 316 (the owner); the owner's own image, supplied for use on the Studio site. Background removed by the owner. Cropped to 4:5 from a 613x407 PNG; never upscaled | 2026-12-21 | Homepage "Meet the developer" band, shown at 200x250 CSS px on a linen panel | "John 316, the developer, in a pink polo shirt" | `owner-supplied-approved` |
+
+The original PNG was deleted from `_incoming-photos/` after optimisation. Ask the owner for a larger original before showing the portrait bigger than 200 px wide.
+
 ### Homepage showroom screenshots (added 2026-12-20)
 
 Screenshots of this project's own fictional sample sites, captured with Playwright from the local build on 2026-12-17 and converted to WebP masters. They contain the samples' own registered photographs (`NOIR-PH-*`, `TIDE-PH-*`, `WEEKEND-PH-*`; see those sections for sources and licences) and the visible "Fictional sample by Staycation Studio" bar. Re-capture them whenever a sample's home page changes. No new third-party asset.

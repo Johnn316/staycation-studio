@@ -14,6 +14,7 @@ import tidePhone from '../../assets/studio/showroom/tide-phone.webp';
 import weekendDesktop from '../../assets/studio/showroom/weekend-desktop.webp';
 import weekendPhone from '../../assets/studio/showroom/weekend-phone.webp';
 import weekendRooms from '../../assets/studio/showroom/weekend-rooms-dusk.webp';
+import developerPhoto from '../../assets/studio/developer-john-316.webp';
 
 export type ShowroomContentStatus = 'approved' | 'draft';
 
@@ -102,9 +103,14 @@ export const studioIncludes = {
   ],
 } as const;
 
-/** Placeholders the owner fills in later; rendered with a visible "To fill in" tag. Not publishable as is. */
+/** Owner-supplied portrait (SS-PH-004): 320x400 cut-out, shown at 200x250 CSS px so it stays sharp. */
+export const studioDeveloperPhoto = {
+  src: developerPhoto,
+  alt: 'John 316, the developer, in a pink polo shirt',
+} as const;
+
+/** Placeholder the owner fills in later; rendered with a visible "To fill in" tag. Not publishable as is. */
 export const studioDeveloperSlots = {
-  photoNote: 'Photo of John 316',
   proofNote: 'Proof line: one short, true sentence, e.g. what you have built or for whom.',
   tag: 'To fill in',
 } as const;

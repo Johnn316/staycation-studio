@@ -6,7 +6,7 @@ import StudioFooter from '../components/studio/StudioFooter.astro';
 import StudioHeader from '../components/studio/StudioHeader.astro';
 import StudioIncludes from '../components/studio/StudioIncludes.astro';
 import StudioSocialLinks from '../components/studio/StudioSocialLinks.astro';
-import { showroomLabels, showroomSamples, studioDeveloperSlots as slots } from '../data/studio/showroom';
+import { showroomLabels, showroomSamples, studioDeveloperPhoto, studioDeveloperSlots as slots } from '../data/studio/showroom';
 import { studioHome as content } from '../data/studio/home';
 import StudioLayout from '../layouts/StudioLayout.astro';
 import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
@@ -78,11 +78,9 @@ const categoryOf = (id: string) => content.designs.find((design) => design.id ==
 
     <section id="developer" class="home-developer" aria-labelledby="developer-title">
       <div class="studio-container home-developer__grid">
-        <div class="home-developer__photo" role="img" aria-label={`Placeholder: ${slots.photoNote}`}>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="18" r="8" /><path d="M9 41c2-8 8-12 15-12s13 4 15 12" /></svg>
-          <span class="home-tag">{slots.tag}</span>
-          <span class="home-developer__note">{slots.photoNote}</span>
-        </div>
+        <figure class="home-developer__photo">
+          <Image src={studioDeveloperPhoto.src} alt={studioDeveloperPhoto.alt} widths={[200, 320]} sizes="12.5rem" loading="lazy" />
+        </figure>
         <div>
           <p class="studio-label home-on-band-label">{content.developer.eyebrow}</p>
           <p class="home-developer__name mt-4">{content.developer.name}</p>
@@ -366,21 +364,19 @@ const categoryOf = (id: string) => content.designs.find((design) => design.id ==
     gap: 2.5rem;
   }
 
+  /*
+   * The portrait is a 320x400 cut-out, so it is shown no wider than 12.5rem (1.6 source pixels per CSS
+   * pixel) to stay sharp. It stands on a linen panel, bottom-aligned, so the cut-out edge reads as intended.
+   */
   .home-developer__photo {
-    display: grid;
-    max-width: 22rem;
-    aspect-ratio: 4 / 5;
-    place-content: center;
-    justify-items: center;
-    gap: 0.75rem;
-    border: 2px dashed var(--studio-on-band-muted);
+    width: 12.5rem;
+    margin: 0;
+    overflow: hidden;
     border-radius: var(--studio-radius);
-    background: var(--studio-band-deep);
-    padding: 1.5rem;
-    text-align: center;
+    background: var(--studio-on-band);
   }
 
-  .home-developer__photo svg { width: 3rem; height: 3rem; color: var(--studio-on-band-highlight); }
+  .home-developer__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
   .home-developer__note { color: var(--studio-on-band); }
 
   .home-tag {
@@ -422,13 +418,12 @@ const categoryOf = (id: string) => content.designs.find((design) => design.id ==
   }
 
   @media (min-width: 48rem) {
-    .home-developer__grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 3.5rem; }
-    .home-developer__photo { max-width: none; }
+    .home-developer__grid { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 3.5rem; }
   }
 
   @media (min-width: 64rem) {
     .home-developer { padding-block: 6.5rem; }
-    .home-developer__grid { grid-template-columns: minmax(0, 22rem) minmax(0, 40rem); gap: 5rem; }
+    .home-developer__grid { grid-template-columns: 12.5rem minmax(0, 40rem); gap: 4.5rem; }
   }
 
   /* Process: sticky introduction beside numbered steps. */
