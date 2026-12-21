@@ -1,8 +1,9 @@
 ---
 /*
- * The showroom gallery: each sample as a flat, full-page screenshot on its own colour mat, like hung work.
- * Hover (pointer) or keyboard focus scrolls slowly through the whole home page; on touch a card peeks once
- * as it comes into view and a tap opens the sample. Reduced motion: nothing moves.
+ * The showroom gallery ("tinted stage"): each sample's full-page screenshot rises out of a soft wash of its
+ * own colour, like a window. Hover (pointer) or keyboard focus lifts the window slightly, holds on the hero
+ * for 0.8 s, then scrolls slowly through the whole home page; on touch a card peeks once as it comes into
+ * view and a tap opens the sample. Reduced motion: nothing moves or lifts.
  * The whole card is one link (stretched from the site name), so there is one tab stop per sample.
  */
 import { Image } from 'astro:assets';
@@ -34,7 +35,7 @@ const cards = showroomSamples.map((sample) => {
       {
         cards.map(({ sample, duration }) => (
           <article class={`work work--${sample.key} work--${sample.layout}`} data-work>
-            <div class="work__mat">
+            <div class="work__stage">
               <div class="work__window">
                 <Image
                   class="work__page"
@@ -94,39 +95,52 @@ const cards = showroomSamples.map((sample) => {
     .gallery__hint--touch { display: inline; }
   }
 
-  .gallery__grid { display: grid; gap: 3.5rem 2rem; margin-top: 3rem; }
+  .gallery__grid { display: grid; gap: 4rem 2.5rem; margin-top: 3rem; }
 
-  .work { position: relative; display: grid; gap: 1.25rem; min-width: 0; }
-  .work--noir { --mat: var(--studio-mat-noir); }
-  .work--tide { --mat: var(--studio-mat-tide); }
-  .work--weekend { --mat: var(--studio-mat-weekend); }
+  .work { position: relative; display: grid; gap: 1.5rem; min-width: 0; }
+  /* --wash: how strongly the sample colour tints the stage (butter needs more to read on paper). */
+  .work--noir { --mat: var(--studio-mat-noir); --wash: 48%; }
+  .work--tide { --mat: var(--studio-mat-tide); --wash: 34%; }
+  .work--weekend { --mat: var(--studio-mat-weekend); --wash: 85%; }
 
-  .work__mat { border-radius: var(--studio-radius); background: var(--mat); padding: clamp(0.75rem, 2.4vw, 2.5rem); }
+  /* The stage: no border, just the wash; the window touches its bottom edge. */
+  .work__stage {
+    overflow: hidden;
+    border-radius: var(--studio-radius-stage);
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 0%, color-mix(in oklab, var(--mat) var(--wash), transparent), transparent 75%),
+      linear-gradient(180deg, color-mix(in oklab, var(--mat) calc(var(--wash) * 0.7), var(--studio-background)), color-mix(in oklab, var(--mat) calc(var(--wash) * 0.3), var(--studio-background)));
+  }
 
   /* The window is a size container, so 100cqh is its height: the page slides up until its bottom shows. */
   .work__window {
     overflow: hidden;
     container-type: size;
     aspect-ratio: 16 / 10;
-    border-radius: 0.25rem;
+    border-radius: var(--studio-radius-window) var(--studio-radius-window) 0 0;
     background: var(--studio-surface);
     box-shadow: var(--studio-shot-shadow);
   }
 
   .work__page { display: block; width: 100%; height: auto; }
 
-  /* Caption: name and "View sample" on one line, tags underneath, on every card. */
-  .work__meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1.25rem; }
-  /* Subtitle size on phones so every site name fits on one line beside "View sample". */
-  .work__name { font-family: var(--font-studio-serif); font-size: var(--text-studio-subtitle); font-weight: 450; line-height: var(--text-studio-subtitle--line-height); }
+  /* Caption: name and "View sample" on one line, pill tags underneath, on every card. */
+  .work__meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem 1.25rem; }
+  /* Smaller on phones so every site name fits on one line beside "View sample". */
+  .work__name { font-family: var(--font-studio-serif); font-size: 1.375rem; font-weight: 450; line-height: 1.2; }
 
+  /* Phones: tighter tags so a short set stays on one row. */
   @media (min-width: 30rem) {
-    .work__name { font-size: var(--text-studio-title); line-height: var(--text-studio-title--line-height); }
+    .work__name { font-size: 2rem; }
+    .work__tags { gap: 0.5rem; }
+    .work__tags li { padding-inline: 0.875rem; font-size: var(--text-studio-small); }
   }
+
   .work__link { text-decoration: none; }
-  .work__link::after { position: absolute; inset: 0; content: ''; }
+  .work__link::after { position: absolute; z-index: 1; inset: 0; content: ''; }
   .work__link:focus-visible { outline: none; }
-  .work:has(.work__link:focus-visible) .work__mat { outline: 3px solid var(--studio-accent); outline-offset: 4px; }
+  .work:has(.work__link:focus-visible) .work__stage { outline: 3px solid var(--studio-accent); outline-offset: 4px; }
 
   .work__cta {
     display: inline-flex;
@@ -147,27 +161,33 @@ const cards = showroomSamples.map((sample) => {
 
   .work__tags li {
     border: 1px solid var(--studio-border-strong);
-    border-radius: var(--studio-radius);
-    padding: 0.125rem 0.5rem;
+    border-radius: var(--studio-radius-pill);
+    padding: 0.25rem 0.625rem;
     color: var(--studio-text-muted);
     font-size: 0.875rem;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.4;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /* Leaving: back to the hero and down onto the stage, quickly. */
     .work__page { transition: translate 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .work__window { transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-    /* Keyboard focus and (on pointer devices) hover scroll through the whole home page, slowly. */
+    /* Entering: the window lifts, holds on the hero for 0.8 s, then scrolls through the whole home page. */
+    .work:focus-within .work__window { translate: 0 -6px; box-shadow: var(--studio-shot-shadow-raised); }
+
     .work:focus-within .work__page {
       translate: 0 calc(-100% + 100cqh);
-      transition: translate var(--scroll-time, 12s) linear;
+      transition: translate var(--scroll-time, 12s) linear 0.8s;
     }
 
     @media (hover: hover) {
+      .work:hover .work__window { translate: 0 -6px; box-shadow: var(--studio-shot-shadow-raised); }
+
       .work:hover .work__page {
         translate: 0 calc(-100% + 100cqh);
-        transition: translate var(--scroll-time, 12s) linear;
+        transition: translate var(--scroll-time, 12s) linear 0.8s;
       }
 
       .work__cta svg { transition: translate var(--studio-motion); }
@@ -186,7 +206,7 @@ const cards = showroomSamples.map((sample) => {
 
   @media (min-width: 64rem) {
     .gallery__intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 5rem; }
-    .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4.5rem; margin-top: 4rem; }
+    .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem 2.5rem; margin-top: 4rem; }
     .work--wide { grid-column: 1 / -1; }
     .work--wide .work__window { aspect-ratio: 16 / 8; }
   }
