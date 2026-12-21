@@ -1,0 +1,9 @@
+{
+  // Static-assets-only Worker: no main script. Cloudflare serves the Astro build
+  // in ./dist and applies dist/_headers (copied from public/_headers).
+  "name": "staycation-studio",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist"
+  }
+}
