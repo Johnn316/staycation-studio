@@ -101,11 +101,14 @@
   --studio-section-space: 4.5rem;
   --studio-motion: 160ms ease-out;
 
-  /* Showroom: device mockups and the slow hero rotation (crossfade). */
-  --studio-device: var(--color-studio-ink);
-  --studio-device-base: var(--color-studio-rule-strong);
-  --studio-device-shadow: 0 1.5rem 3rem -1.5rem rgb(26 31 28 / 0.45);
-  --studio-fade: 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+  /*
+   * Showroom gallery: each sample's own colour, used only as the mat around its screenshot
+   * (decorative, never behind text): NOIR night, Tide House lagoon, Weekend Home butter.
+   */
+  --studio-mat-noir: #171816;
+  --studio-mat-tide: #1d6a70;
+  --studio-mat-weekend: #ffe9a8;
+  --studio-shot-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.5);
 }
 
 @media (min-width: 64rem) {

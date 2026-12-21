@@ -1,92 +1,69 @@
 /**
- * Homepage showroom content: the three sample sites as shown in the hero and the showcase blocks,
- * the "What every site includes" grid, and the developer-band placeholders.
- * Screenshots are of this project's own fictional sample sites (asset IDs SS-SC-001 to SS-SC-008).
- * Copy marked `draft` was written for the showroom redesign (2026-12-20) and awaits owner approval.
+ * Homepage showroom content: the three sample sites as shown in the gallery, the
+ * "What every site includes" grid, the developer portrait and the developer-band placeholder.
+ * Screenshots are full-page captures of this project's own fictional sample sites (SS-SC-009 to SS-SC-011).
+ * Copy marked `draft` awaits owner approval.
  */
 import type { ImageMetadata } from 'astro';
 import type { StudioDesignPreview } from './home';
-import noirDesktop from '../../assets/studio/showroom/noir-desktop.webp';
-import noirPhone from '../../assets/studio/showroom/noir-phone.webp';
-import noirResidence from '../../assets/studio/showroom/noir-residence.webp';
-import tideDesktop from '../../assets/studio/showroom/tide-desktop.webp';
-import tidePhone from '../../assets/studio/showroom/tide-phone.webp';
-import weekendDesktop from '../../assets/studio/showroom/weekend-desktop.webp';
-import weekendPhone from '../../assets/studio/showroom/weekend-phone.webp';
-import weekendRooms from '../../assets/studio/showroom/weekend-rooms-dusk.webp';
+import noirFull from '../../assets/studio/showroom/noir-full.webp';
+import tideFull from '../../assets/studio/showroom/tide-full.webp';
+import weekendFull from '../../assets/studio/showroom/weekend-full.webp';
 import developerPhoto from '../../assets/studio/developer-john-316.webp';
 
 export type ShowroomContentStatus = 'approved' | 'draft';
 
-export interface ShowroomScreenshot {
-  src: ImageMetadata;
-  alt: string;
-}
-
 export interface ShowroomSample {
-  /** Matches a design in studioHome.designs, which supplies the category and description. */
+  /** Matches a design in studioHome.designs. */
   id: StudioDesignPreview['id'];
+  /** Also picks the colour mat (`--studio-mat-<key>` in global.css). */
   key: 'noir' | 'tide' | 'weekend';
   siteName: string;
   href: `/designs/${string}/`;
-  desktop: ShowroomScreenshot;
-  phone: ShowroomScreenshot;
-  /** The screenshot in the showcase block: the view that best shows the signature feature. */
-  feature: ShowroomScreenshot;
-  signature: { name: string; body: string; status: ShowroomContentStatus };
+  /** Full-page capture of the sample's Home at 1440 px wide (reduced motion), stored at 1280 px wide. */
+  page: { src: ImageMetadata; alt: string };
+  tags: readonly [string, string, string];
+  /** `wide` spans the full gallery row from 1024 px. */
+  layout: 'wide' | 'half';
 }
 
+/** Gallery order: the photo-led site hangs wide first, the other two side by side. */
 export const showroomSamples: readonly ShowroomSample[] = [
-  {
-    id: 'condo-apartment',
-    key: 'noir',
-    siteName: 'NOIR Residence',
-    href: '/designs/condo-apartment/',
-    desktop: { src: noirDesktop, alt: 'NOIR Residence home page on a laptop' },
-    phone: { src: noirPhone, alt: 'NOIR Residence home page on a phone' },
-    feature: { src: noirResidence, alt: 'NOIR Residence page: dark charcoal layout with a black-and-white photo and champagne details' },
-    signature: {
-      name: 'Night-city minimal',
-      body: 'Charcoal surfaces, black-and-white photography and one champagne accent, so a compact city unit feels calm and considered.',
-      status: 'draft',
-    },
-  },
   {
     id: 'resort-villa',
     key: 'tide',
     siteName: 'Tide House',
     href: '/designs/resort-villa/',
-    desktop: { src: tideDesktop, alt: 'Tide House home page on a laptop' },
-    phone: { src: tidePhone, alt: 'Tide House home page on a phone' },
-    feature: { src: tideDesktop, alt: 'Tide House home page: a full-screen pool photo with the headline on a limestone card' },
-    signature: {
-      name: 'Cinematic scroll and page transitions',
-      body: 'Full-screen photos reveal slowly as guests scroll, and each page fades into the next, so browsing feels like walking the grounds.',
-      status: 'draft',
-    },
+    page: { src: tideFull, alt: 'Tide House home page, from top to bottom' },
+    tags: ['Resort & villa', 'Cinematic scroll', '6 pages'],
+    layout: 'wide',
+  },
+  {
+    id: 'condo-apartment',
+    key: 'noir',
+    siteName: 'NOIR Residence',
+    href: '/designs/condo-apartment/',
+    page: { src: noirFull, alt: 'NOIR Residence home page, from top to bottom' },
+    tags: ['Condo', 'Night-city minimal', '6 pages'],
+    layout: 'half',
   },
   {
     id: 'staycation-house',
     key: 'weekend',
     siteName: 'Weekend Home',
     href: '/designs/staycation-house/',
-    desktop: { src: weekendDesktop, alt: 'Weekend Home home page on a laptop' },
-    phone: { src: weekendPhone, alt: 'Weekend Home home page on a phone' },
-    feature: { src: weekendRooms, alt: 'Weekend Home room explorer at dusk: a drawn cutaway house with the family room lit' },
-    signature: {
-      name: 'Guest counter and light-up room explorer',
-      body: 'Guests set how many are coming, see the matching rate, then tap through a drawn house where each room lights up and shows who sleeps where.',
-      status: 'draft',
-    },
+    page: { src: weekendFull, alt: 'Weekend Home home page, from top to bottom' },
+    tags: ['Staycation house', 'Guest counter & room explorer', '6 pages'],
+    layout: 'half',
   },
 ];
 
 export const showroomLabels = {
-  carousel: 'The three sample sites',
-  signature: 'Signature feature',
+  status: 'draft' satisfies ShowroomContentStatus,
   view: 'View sample',
-  pause: 'Pause rotation',
-  play: 'Play rotation',
+  tags: 'Tags',
+  hoverHint: 'Hover or focus a site to scroll through its home page.',
+  touchHint: 'Tap a site to open it.',
 } as const;
 
 export const studioIncludes = {

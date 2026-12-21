@@ -1,0 +1,193 @@
+---
+/*
+ * The showroom gallery: each sample as a flat, full-page screenshot on its own colour mat, like hung work.
+ * Hover (pointer) or keyboard focus scrolls slowly through the whole home page; on touch a card peeks once
+ * as it comes into view and a tap opens the sample. Reduced motion: nothing moves.
+ * The whole card is one link (stretched from the site name), so there is one tab stop per sample.
+ */
+import { Image } from 'astro:assets';
+import { showroomLabels as labels, showroomSamples } from '../../data/studio/showroom';
+import { studioHome } from '../../data/studio/home';
+
+const intro = studioHome.designsIntro;
+// Scroll time grows with page length: about 3.5 s per screen of travel, 6 to 16 s.
+const cards = showroomSamples.map((sample) => {
+  const travel = sample.page.src.height / sample.page.src.width - 0.625;
+  return { sample, duration: Math.round(Math.min(16, Math.max(6, travel * 3.5)) * 10) / 10 };
+});
+---
+
+<section id="designs" class="gallery studio-section studio-section--rule" aria-labelledby="designs-title">
+  <div class="studio-container">
+    <div class="gallery__intro">
+      <div>
+        <p class="studio-label">{intro.label}</p>
+        <h2 id="designs-title" class="studio-heading mt-3">{intro.headline}</h2>
+      </div>
+      <div>
+        <p class="studio-body">{intro.body}</p>
+        <p class="gallery__hint mt-4"><span class="gallery__hint--hover">{labels.hoverHint}</span><span class="gallery__hint--touch">{labels.touchHint}</span></p>
+      </div>
+    </div>
+
+    <div class="gallery__grid">
+      {
+        cards.map(({ sample, duration }) => (
+          <article class={`work work--${sample.key} work--${sample.layout}`} data-work>
+            <div class="work__mat">
+              <div class="work__window">
+                <Image
+                  class="work__page"
+                  src={sample.page.src}
+                  alt={sample.page.alt}
+                  widths={[640, 960, 1280]}
+                  sizes={sample.layout === 'wide' ? '(min-width: 80rem) 1248px, 94vw' : '(min-width: 64rem) 46vw, 94vw'}
+                  loading="lazy"
+                  style={`--scroll-time: ${duration}s`}
+                />
+              </div>
+            </div>
+            <div class="work__meta">
+              <h3 class="work__name"><a class="work__link" href={sample.href}>{sample.siteName}</a></h3>
+              <span class="work__cta" aria-hidden="true">
+                {labels.view}
+                <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.6" /></svg>
+              </span>
+              <ul class="work__tags" aria-label={labels.tags}>
+                {sample.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Touch screens: one short peek down each card's page the first time it is mostly in view.
+  const touch = window.matchMedia('(hover: none)').matches;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (touch && !still && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-peek');
+          seen.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll('[data-work]').forEach((card) => seen.observe(card));
+  }
+</script>
+
+<style>
+  .gallery { scroll-margin-top: 1rem; }
+  .gallery__intro { display: grid; gap: 1.25rem; }
+  .gallery__hint { color: var(--studio-text-muted); font-size: var(--text-studio-small); }
+  .gallery__hint--touch { display: none; }
+
+  @media (hover: none) {
+    .gallery__hint--hover { display: none; }
+    .gallery__hint--touch { display: inline; }
+  }
+
+  .gallery__grid { display: grid; gap: 3.5rem 2rem; margin-top: 3rem; }
+
+  .work { position: relative; display: grid; gap: 1.25rem; min-width: 0; }
+  .work--noir { --mat: var(--studio-mat-noir); }
+  .work--tide { --mat: var(--studio-mat-tide); }
+  .work--weekend { --mat: var(--studio-mat-weekend); }
+
+  .work__mat { border-radius: var(--studio-radius); background: var(--mat); padding: clamp(0.75rem, 2.4vw, 2.5rem); }
+
+  /* The window is a size container, so 100cqh is its height: the page slides up until its bottom shows. */
+  .work__window {
+    overflow: hidden;
+    container-type: size;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.25rem;
+    background: var(--studio-surface);
+    box-shadow: var(--studio-shot-shadow);
+  }
+
+  .work__page { display: block; width: 100%; height: auto; }
+
+  /* Caption: name and "View sample" on one line, tags underneath, on every card. */
+  .work__meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1.25rem; }
+  /* Subtitle size on phones so every site name fits on one line beside "View sample". */
+  .work__name { font-family: var(--font-studio-serif); font-size: var(--text-studio-subtitle); font-weight: 450; line-height: var(--text-studio-subtitle--line-height); }
+
+  @media (min-width: 30rem) {
+    .work__name { font-size: var(--text-studio-title); line-height: var(--text-studio-title--line-height); }
+  }
+  .work__link { text-decoration: none; }
+  .work__link::after { position: absolute; inset: 0; content: ''; }
+  .work__link:focus-visible { outline: none; }
+  .work:has(.work__link:focus-visible) .work__mat { outline: 3px solid var(--studio-accent); outline-offset: 4px; }
+
+  .work__cta {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--studio-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  .work__cta svg { width: 1.125rem; height: 1.125rem; }
+  .work:hover .work__cta { text-decoration-thickness: 2px; }
+
+  .work__tags { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+
+  .work__tags li {
+    border: 1px solid var(--studio-border-strong);
+    border-radius: var(--studio-radius);
+    padding: 0.125rem 0.5rem;
+    color: var(--studio-text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .work__page { transition: translate 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* Keyboard focus and (on pointer devices) hover scroll through the whole home page, slowly. */
+    .work:focus-within .work__page {
+      translate: 0 calc(-100% + 100cqh);
+      transition: translate var(--scroll-time, 12s) linear;
+    }
+
+    @media (hover: hover) {
+      .work:hover .work__page {
+        translate: 0 calc(-100% + 100cqh);
+        transition: translate var(--scroll-time, 12s) linear;
+      }
+
+      .work__cta svg { transition: translate var(--studio-motion); }
+      .work:hover .work__cta svg { translate: 0.25rem 0; }
+    }
+
+    @media (hover: none) {
+      .work.is-peek .work__page { animation: work-peek 5s ease-in-out 0.3s 1; }
+    }
+  }
+
+  @keyframes work-peek {
+    0%, 100% { translate: 0 0; }
+    45%, 60% { translate: 0 calc((-100% + 100cqh) * 0.3); }
+  }
+
+  @media (min-width: 64rem) {
+    .gallery__intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 5rem; }
+    .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4.5rem; margin-top: 4rem; }
+    .work--wide { grid-column: 1 / -1; }
+    .work--wide .work__window { aspect-ratio: 16 / 8; }
+  }
+</style>

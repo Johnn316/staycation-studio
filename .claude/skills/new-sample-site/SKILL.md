@@ -124,7 +124,7 @@ Every inner page starts with a page header containing the page's single `h1`.
 ### 7. Showroom wiring
 
 - In `src/data/studio/home.ts`, set the design's `availability` to `{ status: 'live', href: '/designs/<slug>/', siteName: '<Site name>' }`. Until the site exists it stays `{ status: 'coming-soon' }`, which cannot link anywhere.
-- Add the site to `showroomSamples` in `src/data/studio/showroom.ts`, which feeds the homepage hero and showcase blocks: capture its home page at 1440x900 and 390x844 plus one screenshot that shows its signature feature, save them as WebP in `src/assets/studio/showroom/`, register them as `SS-SC-*` in `docs/ASSET_REGISTER.md`, and write its signature-feature name and line (status `draft` until the owner approves).
+- Add the site to `showroomSamples` in `src/data/studio/showroom.ts`, which feeds the homepage gallery: capture a full-page screenshot of its home page at 1440 px wide with `prefers-reduced-motion: reduce` (so reveals show their final state), wait for every `img.decode()` first, downscale to 1280 px wide WebP in `src/assets/studio/showroom/`, and register it as the next `SS-SC-*` in `docs/ASSET_REGISTER.md`. Give it three short tags (category, signature idea, page count), a `layout` (`wide` or `half`; keep the grid free of orphans), and a mat colour token `--studio-mat-<key>` in `global.css`. Tags are `draft` until the owner approves.
 
 ### 8. QA
 

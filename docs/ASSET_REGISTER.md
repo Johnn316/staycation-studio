@@ -197,20 +197,17 @@ Implementation uses Astro's local asset pipeline to create responsive WebP varia
 
 The original PNG was deleted from `_incoming-photos/` after optimisation. Ask the owner for a larger original before showing the portrait bigger than 200 px wide.
 
-### Homepage showroom screenshots (added 2026-12-20)
+### Homepage showroom screenshots (replaced 2026-12-21)
 
-Screenshots of this project's own fictional sample sites, captured with Playwright from the local build on 2026-12-17 and converted to WebP masters. They contain the samples' own registered photographs (`NOIR-PH-*`, `TIDE-PH-*`, `WEEKEND-PH-*`; see those sections for sources and licences) and the visible "Fictional sample by Staycation Studio" bar. Re-capture them whenever a sample's home page changes. No new third-party asset.
+Full-page screenshots of this project's own fictional sample sites, used by the homepage gallery (`ShowroomGallery`). Captured with Playwright from the local site on 2026-12-21 at 1440 px wide with reduced motion (so every reveal shows its final state) after all images had decoded, then downscaled to 1280 px wide WebP. They contain the samples' own registered photographs (`NOIR-PH-*`, `TIDE-PH-*`, `WEEKEND-PH-*`; see those sections for sources and licences) and the visible "Fictional sample by Staycation Studio" bar. Re-capture them whenever a sample's home page changes. No new third-party asset.
 
 | Asset ID | File (`src/assets/studio/showroom/`) | Shows | Use | Status |
 |---|---|---|---|---|
-| `SS-SC-001` | `noir-desktop.webp` (1440x900) | NOIR Residence home, first screen | Hero laptop | `project-authored` |
-| `SS-SC-002` | `noir-phone.webp` (390x844) | NOIR Residence home at phone width | Hero phone, NOIR showcase block | `project-authored` |
-| `SS-SC-003` | `noir-residence.webp` (1440x900) | NOIR Residence "The Residence" page | NOIR showcase block (signature feature) | `project-authored` |
-| `SS-SC-004` | `tide-desktop.webp` (1440x900) | Tide House home: pool photo and limestone card | Hero laptop, Tide House showcase block | `project-authored` |
-| `SS-SC-005` | `tide-phone.webp` (390x844) | Tide House home at phone width | Hero phone, Tide House showcase block | `project-authored` |
-| `SS-SC-006` | `weekend-desktop.webp` (1440x900) | Weekend Home home, first screen | Hero laptop | `project-authored` |
-| `SS-SC-007` | `weekend-phone.webp` (390x844) | Weekend Home home at phone width | Hero phone, Weekend Home showcase block | `project-authored` |
-| `SS-SC-008` | `weekend-rooms-dusk.webp` (1326x695) | Weekend Home room explorer at dusk, family room lit | Weekend Home showcase block (signature feature) | `project-authored` |
+| `SS-SC-009` | `noir-full.webp` (1280x3531) | NOIR Residence home, full page | Gallery card, scroll-through | `project-authored` |
+| `SS-SC-010` | `tide-full.webp` (1280x6398) | Tide House home, full page | Gallery card (full width), scroll-through | `project-authored` |
+| `SS-SC-011` | `weekend-full.webp` (1280x5075) | Weekend Home home, full page | Gallery card, scroll-through | `project-authored` |
+
+Retired 2026-12-21 and deleted with the device-showcase hero: `SS-SC-001` to `SS-SC-008` (`noir-desktop`, `noir-phone`, `noir-residence`, `tide-desktop`, `tide-phone`, `weekend-desktop`, `weekend-phone`, `weekend-rooms-dusk`, all `.webp`).
 
 ### NOIR Residence photography
 
