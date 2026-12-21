@@ -1,12 +1,13 @@
-# Cloudflare Pages response headers. Cloudflare reads this file from the build output.
-# The script-src hashes match this build's inline scripts. When an inline <script>
-# or <style> changes, re-hash and update this line, or that script is blocked in production.
+# Cloudflare response headers. Cloudflare reads this file from the build output.
+# The main Content-Security-Policy is a <meta> tag that Astro writes into every page
+# (security.csp in astro.config.mjs), with inline-script hashes regenerated on each
+# build. A meta CSP can't set frame-ancestors, so only that directive lives here.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-TzI50ztnUo3XrkE9tTiT9ks17GmBwzeO4GYetyROg8c=' 'sha256-Qy6QWlPaAhbKNn09KRDNz+QCZsZ/IXFQvx60jkemJPY=' 'sha256-YOvlZ7CWGywSGuCxkJsUfdUkiJp2QyxW/SA6ylMjgbQ=' 'sha256-7WB+G9zHHLAjSV6UsbSzO9j8v3uIDKQEok79jM59sq8=' 'sha256-9rAPoE28S60NKOZuDM9gB9LNPeHiOhs8B+6hAW7XVvo=' 'sha256-sJQUxzGy2w8OVh4S0ImauCb46ULemokA5PcVo2y4RTQ=' 'sha256-KsVz+gLnrXX7wLFmIvL7LKD/FvIxREmV1Orkmlg8iY4=' 'sha256-DFEPTGUy12axBpu8W4lHmCw7C9tjDUO7stQor35/0Jk=' 'sha256-C93R/d6yvoRYLmglygCLLwkVrYmVMOh0zXLbNvE/blI=' 'sha256-Ic0hUytpqHZAkjA1xb4nEPNZ9t2eEZUmZLYe2k3lMRc=' 'sha256-M3FgWaUhJDrNT/6SyStJl1hkdxo7NQ3uMhkFXhJs9fQ=' 'sha256-t1UHKaf/Q4+Chk+Bmx4Jo5sArKjvleWjHk1CPIdu7mA=' 'sha256-hN8Ua1/S3cg6b8Smkx+hMJ+C2zuO9Fi2ir7g+KtIawA=' 'sha256-gL2so2+K0mEe4KoQDE/CJu8GSUoXdAoGDtQhZHuj9cU=' 'sha256-G7qG1lTqFX3R6mUFhR7lX/NF0WZJg1pnk93qmIi2HFE=' 'sha256-ludeTNOGAOiIFEoDzIvk8alm9lLGmAf2qru4skBghNY='; style-src 'self' 'sha256-sp06X1XnqSfNJ/Vq/ISu8VM1w0MBJTBgQ6AR1jmxpic='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: frame-ancestors 'none'
 
 # Hashed build assets never change at the same URL, so cache them for a year.
 # HTML keeps Cloudflare's default (public, max-age=0, must-revalidate): always revalidated.
