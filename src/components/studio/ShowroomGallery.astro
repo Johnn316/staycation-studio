@@ -1,6 +1,6 @@
 ---
 /*
- * The showroom gallery ("tinted stage"): each sample's full-page screenshot rises out of a soft wash of its
+ * The showroom gallery ("tinted stage"): each sample's full-page screenshot rises out of a faint glow of its
  * own colour, like a window. Hover (pointer) or keyboard focus lifts the window slightly, holds on the hero
  * for 0.8 s, then scrolls slowly through the whole home page; on touch a card peeks once as it comes into
  * view and a tap opens the sample. Reduced motion: nothing moves or lifts.
@@ -98,19 +98,19 @@ const cards = showroomSamples.map((sample) => {
   .gallery__grid { display: grid; gap: 4rem 2.5rem; margin-top: 3rem; }
 
   .work { position: relative; display: grid; gap: 1.5rem; min-width: 0; }
-  /* --wash: how strongly the sample colour tints the stage (butter needs more to read on paper). */
-  .work--noir { --mat: var(--studio-mat-noir); --wash: 48%; }
-  .work--tide { --mat: var(--studio-mat-tide); --wash: 34%; }
-  .work--weekend { --mat: var(--studio-mat-weekend); --wash: 85%; }
+  /* --wash: how strongly the sample colour tints the glow (butter needs more to read on paper). */
+  .work--noir { --mat: var(--studio-mat-noir); --wash: 20%; }
+  .work--tide { --mat: var(--studio-mat-tide); --wash: 20%; }
+  .work--weekend { --mat: var(--studio-mat-weekend); --wash: 55%; }
 
-  /* The stage: no border, just the wash; the window touches its bottom edge. */
+  /* The stage: no border, a narrow margin and a faint glow rising from behind the window, which touches its bottom edge. */
   .work__stage {
     overflow: hidden;
     border-radius: var(--studio-radius-stage);
-    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 0;
+    padding: 1rem 1rem 0;
     background:
-      radial-gradient(ellipse 80% 70% at 50% 0%, color-mix(in oklab, var(--mat) var(--wash), transparent), transparent 75%),
-      linear-gradient(180deg, color-mix(in oklab, var(--mat) calc(var(--wash) * 0.7), var(--studio-background)), color-mix(in oklab, var(--mat) calc(var(--wash) * 0.3), var(--studio-background)));
+      radial-gradient(ellipse 75% 85% at 50% 100%, color-mix(in oklab, var(--mat) var(--wash), transparent), transparent 80%),
+      color-mix(in oklab, var(--mat) calc(var(--wash) * 0.35), var(--studio-background));
   }
 
   /* The window is a size container, so 100cqh is its height: the page slides up until its bottom shows. */
@@ -204,7 +204,12 @@ const cards = showroomSamples.map((sample) => {
     45%, 60% { translate: 0 calc((-100% + 100cqh) * 0.3); }
   }
 
+  @media (min-width: 48rem) {
+    .work__stage { padding: 1.25rem 1.25rem 0; }
+  }
+
   @media (min-width: 64rem) {
+    .work__stage { padding: 1.5rem 1.5rem 0; }
     .gallery__intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 5rem; }
     .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem 2.5rem; margin-top: 4rem; }
     .work--wide { grid-column: 1 / -1; }

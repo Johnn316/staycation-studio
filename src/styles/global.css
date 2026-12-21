@@ -102,15 +102,15 @@
   --studio-motion: 160ms ease-out;
 
   /*
-   * Showroom gallery ("tinted stage", 2026-12-21): each sample's own colour, used only as a soft wash
+   * Showroom gallery ("tinted stage", refined 2026-12-21): each sample's own colour, used only as a faint glow
    * behind its screenshot (decorative, never behind text): NOIR night, Tide House lagoon, Weekend Home butter.
    * The stage and window are the only rounded surfaces besides pill tags; buttons stay at --studio-radius.
    */
   --studio-mat-noir: #171816;
   --studio-mat-tide: #1d6a70;
   --studio-mat-weekend: #ffe9a8;
-  --studio-radius-stage: 18px;
-  --studio-radius-window: 12px;
+  --studio-radius-stage: 12px;
+  --studio-radius-window: 10px;
   --studio-radius-pill: 999px;
   --studio-shot-shadow: 0 -0.5rem 2.5rem -0.75rem rgb(26 31 28 / 0.28);
   --studio-shot-shadow-raised: 0 -0.75rem 3rem -0.75rem rgb(26 31 28 / 0.4);
