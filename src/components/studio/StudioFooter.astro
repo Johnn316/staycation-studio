@@ -23,8 +23,8 @@ const { name, developer, note, socialProfiles } = Astro.props;
       <p class="mt-3 max-w-lg">
         Personally designed and built static websites for Philippine staycation businesses.
       </p>
-      <p class="studio-footer__strong mt-3">Designed &amp; developed by {developer}.</p>
-      <div class="mt-3">
+      <div class="studio-footer__credit mt-3">
+        <p class="studio-footer__strong">Designed &amp; developed by {developer}.</p>
         <StudioSocialLinks profiles={socialProfiles} />
       </div>
     </div>
@@ -50,6 +50,8 @@ const { name, developer, note, socialProfiles } = Astro.props;
     --studio-mark-fill: var(--studio-on-band-highlight);
     --studio-mark-ink: var(--studio-band-deep);
   }
+
+  .studio-footer__credit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
 
   .studio-footer__strong {
     color: var(--studio-on-band-strong);

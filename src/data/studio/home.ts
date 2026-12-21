@@ -61,8 +61,11 @@ export const studioHome = {
     headline: 'Direct collaboration, from design through build.',
     description:
       'John 316 tailors your chosen sample to your property, organizes your photos and details, and builds a fast static website that you review before it goes live.',
+    /** Owner-approved 2026-12-21. */
+    proof: "Don't just take my word for it: my projects are public on GitHub.",
+    proofAction: 'View my GitHub',
     socialProfiles: [
-      { platform: 'GitHub', url: null },
+      { platform: 'GitHub', url: 'https://github.com/Johnn316' },
       { platform: 'LinkedIn', url: null },
     ] satisfies readonly StudioSocialProfile[],
   },

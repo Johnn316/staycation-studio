@@ -1,6 +1,6 @@
 /**
  * Homepage showroom content: the three sample sites as shown in the gallery, the
- * "What every site includes" grid, the developer portrait and the developer-band placeholder.
+ * "What every site includes" grid and the developer portrait.
  * Screenshots are captures of this project's own fictional sample sites: full pages for the gallery
  * (SS-SC-009 to SS-SC-011) and first screens for the hero (SS-SC-012 to SS-SC-014).
  * Copy marked `draft` awaits owner approval.
@@ -94,10 +94,6 @@ export const studioDeveloperPhoto = {
 } as const;
 
 /** Placeholder the owner fills in later; rendered with a visible "To fill in" tag. Not publishable as is. */
-export const studioDeveloperSlots = {
-  proofNote: 'Proof line: one short, true sentence, e.g. what you have built or for whom.',
-  tag: 'To fill in',
-} as const;
 
 /**
  * Hero "word swap": "Your <word> deserves its own website." Each property type brings its sample's hero

@@ -5,11 +5,12 @@ import ShowroomGallery from '../components/studio/ShowroomGallery.astro';
 import StudioFooter from '../components/studio/StudioFooter.astro';
 import StudioHeader from '../components/studio/StudioHeader.astro';
 import StudioIncludes from '../components/studio/StudioIncludes.astro';
-import StudioSocialLinks from '../components/studio/StudioSocialLinks.astro';
-import { studioDeveloperPhoto, studioDeveloperSlots as slots } from '../data/studio/showroom';
+import { studioDeveloperPhoto } from '../data/studio/showroom';
 import { studioHome as content } from '../data/studio/home';
 import StudioLayout from '../layouts/StudioLayout.astro';
 import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
+
+const github = content.developer.socialProfiles.find((profile) => profile.platform === 'GitHub')?.url ?? null;
 
 ---
 
@@ -34,11 +35,15 @@ import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
           <h2 id="developer-title" class="home-developer__heading">{content.developer.headline}</h2>
           <p class="mt-5 max-w-[34rem]">{content.developer.description}</p>
           <div class="home-developer__proof">
-            <span class="home-tag">{slots.tag}</span>
-            <span class="home-developer__note">{slots.proofNote}</span>
-          </div>
-          <div class="mt-5">
-            <StudioSocialLinks profiles={content.developer.socialProfiles} />
+            <p class="home-developer__proof-line">{content.developer.proof}</p>
+            {
+              github && (
+                <a class="studio-button-secondary" href={github} target="_blank" rel="noopener noreferrer">
+                  {content.developer.proofAction}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              )
+            }
           </div>
         </div>
       </div>
@@ -134,13 +139,15 @@ import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
 </StudioLayout>
 
 <style>
-  /* Developer: pine band with marked slots for a photo and a proof line (owner fills in later). */
+  /* Developer: pine band with the owner's photo, a proof line and a link to their GitHub. */
   .home-developer {
     background: var(--studio-band);
     color: var(--studio-on-band-muted);
     padding-block: 4.5rem;
     scroll-margin-top: 1rem;
     --studio-accent: var(--studio-on-band-strong);
+    /* Hovered outline buttons fill with the (white) accent, so their text turns pine. */
+    --studio-on-accent: var(--studio-band);
   }
 
   .home-on-band-label { color: var(--studio-on-band-highlight); }
@@ -164,18 +171,7 @@ import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
   }
 
   .home-developer__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
-  .home-developer__note { color: var(--studio-on-band); }
-
-  .home-tag {
-    display: inline-flex;
-    border: 1px solid currentColor;
-    border-radius: var(--studio-radius);
-    padding: 0.125rem 0.5rem;
-    color: var(--studio-on-band-highlight);
-    font-size: 0.875rem;
-    font-weight: 700;
-    line-height: 1.5;
-  }
+  .home-developer__proof-line { max-width: 34rem; color: var(--studio-on-band); font-family: var(--font-studio-serif); font-size: var(--text-studio-subtitle); font-style: italic; line-height: var(--text-studio-subtitle--line-height); }
 
   .home-developer__name {
     color: var(--studio-on-band);
@@ -197,11 +193,10 @@ import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
   .home-developer__proof {
     display: grid;
     justify-items: start;
-    gap: 0.5rem;
+    gap: 1.25rem;
     margin-top: 1.75rem;
-    border: 2px dashed var(--studio-on-band-muted);
-    border-radius: var(--studio-radius);
-    padding: 1rem 1.25rem;
+    border-top: 1px solid color-mix(in oklab, var(--studio-on-band-muted) 35%, transparent);
+    padding-top: 1.75rem;
   }
 
   @media (min-width: 48rem) {

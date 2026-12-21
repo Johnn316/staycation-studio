@@ -30,7 +30,7 @@ const approvedProfiles = profiles.flatMap((profile) => {
     <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0" aria-label="Developer profiles">
       {approvedProfiles.map((profile) => (
         <li>
-          <a class="studio-text-link" href={profile.url} rel="me noreferrer" target="_blank">
+          <a class="studio-text-link" href={profile.url} rel="me noopener noreferrer" target="_blank">
             {profile.platform}
             <span class="sr-only"> (opens in a new tab)</span>
           </a>
