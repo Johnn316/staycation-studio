@@ -8,7 +8,7 @@ AGENTS.md (imported above) holds the binding rules. This file only summarizes cu
 A web-design service for Philippine staycation, condo-rental, and private-resort owners, presented by "John 316". The site sells customized, fully static property websites. Fictional sample sites show each design direction. A planned browser-only React configurator will produce a brief that visitors copy into Messenger.
 
 ## Stack
-Astro 7.4 (static output), React 19 via @astrojs/react (installed, **not used yet**), Tailwind CSS 4 via @tailwindcss/vite (CSS-first, no config file), strict TypeScript. Requires Node >= 22.23.4. Dev: `npm run dev` (or `npx astro dev --background` per AGENTS.md). Build: `npm run build`. No test or lint tooling is configured.
+Astro 7.4 (static output), React 19 via @astrojs/react (installed, **not used yet**), Tailwind CSS 4 via @tailwindcss/vite (CSS-first, no config file), strict TypeScript. Requires Node >= 22.23.4. Dev: `npm run dev` (or `npx astro dev --background` per AGENTS.md). Build: `npm run build`. Type check: `npm run check` (`astro check`, via the devDependencies `@astrojs/check` 0.9.12 and `typescript` 6.0.3; TypeScript 7 is outside `@astrojs/check`'s supported range). Run it with the build after any code change. Never run bare `npx tsc` in this project: it skips `.astro` files, and before TypeScript was installed locally it fetched an unrelated npm package named `tsc`. No test or lint tooling is configured.
 
 ## Structure
 - `src/pages/index.astro`: Studio homepage, the showroom (device-showcase hero, sample showcase blocks, "What every site includes", developer, process, pricing, FAQ, contact).
@@ -38,7 +38,7 @@ Studio homepage uses **Direction A, "refined editorial"** (adopted 2026-12-12; s
 - Tide House is built as six pages with owner-approved fictional content (approval recorded 2026-12-14 in `docs/TIDE_HOUSE_CONTENT_CHECKLIST.md`); "Immersive" design, photos assigned through `tidePhotoSlots`.
 - Weekend Home is built as six pages with owner-approved fictional content, including the pet policy (approval recorded 2026-12-15 in `docs/WEEKEND_HOME_CONTENT_CHECKLIST.md`); interim photos assigned through `weekendPhotoSlots`; reference screenshots in `artifacts/weekend-home/`.
 - Not started: `/designs/` index, Services/Process/About/FAQs/Contact pages, and the React configurator (`/customize/`).
-- `npm run build` passes (19 pages).
+- `npm run build` passes (19 pages); `npm run check` reports 0 errors, 0 warnings, 0 hints (80 files).
 
 ## Known issues
 - `/designs/` returns 404 (no index page yet).

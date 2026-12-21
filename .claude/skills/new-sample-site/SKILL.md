@@ -129,6 +129,7 @@ Every inner page starts with a page header containing the page's single `h1`.
 ### 8. QA
 
 - Every item in "Quality bar: Tide House" is met, and the review loop has been run; list what is still failing.
+- `npm run check` (astro check) reports 0 errors and 0 warnings. Never run bare `npx tsc` in this project: it skips `.astro` files, and before TypeScript was installed locally it fetched an unrelated npm package named `tsc`.
 - `npm run build` passes and lists all six routes.
 - Screenshots of every page at 360 and 1440 (disable smooth scroll and force instant scrolling first, or lazy images render blank). Check 375, 768 and 1024 as well.
 - No horizontal overflow, no clipped text, no text under 14 px outside miniature previews, AA contrast measured, keyboard path through header, menu, gallery, testimonials carousel and FAQ, reduced motion respected, no console errors.
