@@ -207,6 +207,12 @@ Full-page screenshots of this project's own fictional sample sites, used by the 
 | `SS-SC-010` | `tide-full.webp` (1280x6398) | Tide House home, full page | Gallery card (full width), scroll-through | `project-authored` |
 | `SS-SC-011` | `weekend-full.webp` (1280x5075) | Weekend Home home, full page | Gallery card, scroll-through | `project-authored` |
 
+| `SS-SC-012` | `noir-hero.webp` (1200x750) | NOIR Residence home, first screen at 1440x900 | Homepage hero, floating screenshot (condo) | `project-authored` |
+| `SS-SC-013` | `tide-hero.webp` (1200x750) | Tide House home, first screen at 1440x900 | Homepage hero, floating screenshot (resort) | `project-authored` |
+| `SS-SC-014` | `weekend-hero.webp` (1200x750) | Weekend Home home, first screen at 1440x900 | Homepage hero, floating screenshot (house) | `project-authored` |
+
+`SS-SC-012` to `014` (added 2026-12-21) are first-screen captures at 1440x900 with reduced motion, downscaled to 1200 px wide WebP. The hero's backdrops reuse each sample's own registered hero photo (`NOIR-PH` bedroom, Tide House pool cabana, Weekend Home exterior); no new third-party asset.
+
 Retired 2026-12-21 and deleted with the device-showcase hero: `SS-SC-001` to `SS-SC-008` (`noir-desktop`, `noir-phone`, `noir-residence`, `tide-desktop`, `tide-phone`, `weekend-desktop`, `weekend-phone`, `weekend-rooms-dusk`, all `.webp`).
 
 ### NOIR Residence photography

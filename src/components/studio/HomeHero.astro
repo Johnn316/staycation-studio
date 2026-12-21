@@ -1,0 +1,263 @@
+---
+/*
+ * Homepage hero, "word swap" (2026-12-21): "Your condo / resort / house deserves its own website."
+ * Every 4 s the word, the backdrop (that sample's hero photo washed in its colour) and the floating
+ * screenshot of its Home move to the next sample. Visitors can pick their property type (which stops the
+ * rotation for good) or pause it; it also holds while anything in the hero has keyboard focus.
+ * Reduced motion: no auto-rotation, instant changes, the picker still works. No JS: the first sample, still.
+ * Screen readers get the stable headline; the swapping word is decorative.
+ */
+import { Image } from 'astro:assets';
+import { showroomHeroLabels as labels, showroomHeroSamples as samples } from '../../data/studio/showroom';
+import { studioHome } from '../../data/studio/home';
+
+const hero = studioHome.hero;
+const first = samples[0]!;
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero data-active="0">
+  <div class="hero__backdrops" aria-hidden="true">
+    {
+      samples.map((sample, i) => (
+        <div class={`hero__backdrop hero__backdrop--${sample.key}`} data-index={i}>
+          <Image src={sample.photo} alt="" widths={[960, 1600, 2400]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="hero__inner studio-container">
+    <div class="hero__show">
+      <div class="hero__shots" aria-hidden="true">
+        {
+          samples.map((sample, i) => (
+            <div class="hero__shot" data-index={i}>
+              <Image src={sample.shot} alt="" widths={[640, 960, 1200]} sizes="(min-width: 64rem) 52vw, 92vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="hero__controls" data-hero-controls hidden>
+        <div class="hero__picker" role="group" aria-label={labels.selector}>
+          {
+            samples.map((sample, i) => (
+              <button class="hero__pick" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-pick={i} data-href={sample.href} data-site={sample.siteName}>{sample.label}</button>
+            ))
+          }
+        </div>
+        <button class="hero__pause" type="button" aria-pressed="false" data-hero-pause data-pause={labels.pause} data-play={labels.play}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10" /><path class="i-play" d="M7 5l8 5-8 5z" /></svg>
+          <span class="hero__pause-text" data-hero-pause-label>{labels.pause}</span>
+        </button>
+      </div>
+
+      <p class="hero__site">
+        <span class="text-[var(--studio-text-muted)]">{labels.shown}</span>
+        <a href={first.href} data-hero-site>{first.siteName}</a>
+      </p>
+    </div>
+
+    <div class="hero__card">
+      <p class="studio-label">{hero.eyebrow}</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="sr-only">{hero.headline}</span>
+        <span aria-hidden="true">
+          Your{' '}
+          <span class="hero__words">
+            {samples.map((sample, i) => <span class={`hero__word hero__word--${sample.key}`} data-index={i}>{sample.word}</span>)}
+          </span>{' '}
+          deserves its own website.
+        </span>
+      </h1>
+      <p class="hero__lead">{hero.description}</p>
+      <p class="hero__more">{hero.supporting} <span class="hero__signature">{hero.signature}</span></p>
+      <div class="hero__actions">
+        <a class="studio-button-primary" href={hero.primaryAction.href}>{hero.primaryAction.label}</a>
+        <a class="studio-button-secondary" href={hero.secondaryAction.href}>{hero.secondaryAction.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Everything the script needs comes from data attributes, so no content module ships to the browser.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const controls = hero?.querySelector<HTMLElement>('[data-hero-controls]');
+  const pause = hero?.querySelector<HTMLButtonElement>('[data-hero-pause]');
+  const pauseLabel = hero?.querySelector('[data-hero-pause-label]');
+  const site = hero?.querySelector<HTMLAnchorElement>('[data-hero-site]');
+  const picks = hero ? [...hero.querySelectorAll<HTMLButtonElement>('[data-pick]')] : [];
+
+  if (hero && controls && pause && site) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
+    let paused = still;
+    let held = false;
+
+    const show = (index: number) => {
+      const pick = picks[index];
+      if (!pick) return;
+      active = index;
+      hero.dataset.active = String(index);
+      picks.forEach((p, i) => p.setAttribute('aria-pressed', String(i === index)));
+      site.href = pick.dataset.href ?? site.href;
+      site.textContent = pick.dataset.site ?? site.textContent;
+    };
+
+    const setPaused = (value: boolean) => {
+      paused = value;
+      pause.setAttribute('aria-pressed', String(value));
+      if (pauseLabel) pauseLabel.textContent = (value ? pause.dataset.play : pause.dataset.pause) ?? '';
+    };
+
+    controls.hidden = false;
+    if (still) pause.hidden = true;
+    else hero.classList.add('is-live');
+
+    window.setInterval(() => {
+      if (paused || held || document.hidden) return;
+      show((active + 1) % picks.length);
+    }, 4000);
+
+    // Choosing a property type is a decision: show it and stop rotating (Play resumes).
+    picks.forEach((pick, i) => pick.addEventListener('click', () => { show(i); if (!still) setPaused(true); }));
+    pause.addEventListener('click', () => setPaused(!paused));
+    hero.addEventListener('focusin', () => { held = true; });
+    hero.addEventListener('focusout', () => { held = false; });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    min-height: calc(100svh - 5.25rem - 1px);
+    background: var(--studio-band);
+  }
+
+  /* Backdrops: the sample's hero photo washed with its own colour, decorative. Only the active one shows. */
+  .hero__backdrops, .hero__backdrop { position: absolute; inset: 0; }
+  .hero__backdrop { opacity: 0; }
+  .hero__backdrop img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__backdrop::after { position: absolute; inset: 0; content: ''; background: linear-gradient(100deg, color-mix(in oklab, var(--mat) 82%, transparent) 0%, color-mix(in oklab, var(--mat) 30%, transparent) 55%, transparent 100%); }
+  .hero__backdrop--noir { --mat: var(--studio-mat-noir); }
+  .hero__backdrop--tide { --mat: var(--studio-mat-tide); }
+  .hero__backdrop--weekend { --mat: var(--studio-mat-weekend); }
+
+  .hero[data-active='0'] [data-index='0'], .hero[data-active='1'] [data-index='1'], .hero[data-active='2'] [data-index='2'] { opacity: 1; }
+
+  /* Phones: screenshot and controls first (the visual is on the first screen), then the copy card. */
+  .hero__inner { position: relative; z-index: 1; display: grid; align-content: start; gap: 1.25rem; padding-block: 1.25rem 0; }
+  .hero__show { display: grid; justify-items: start; gap: 0.75rem; }
+
+  .hero__shots { display: grid; width: 100%; }
+  .hero__shot { grid-area: 1 / 1; opacity: 0; }
+  .hero__shot img { display: block; width: 100%; height: auto; border-radius: var(--studio-radius-window); box-shadow: 0 2rem 3rem -1.5rem rgb(0 0 0 / 0.6); }
+
+  /* Controls sit on solid paper, so they never depend on the photo for contrast. */
+  .hero__controls { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.25rem; border-radius: var(--studio-radius-pill); padding: 0.25rem; background: var(--studio-background); box-shadow: 0 0.75rem 1.5rem -1rem rgb(0 0 0 / 0.5); }
+  .hero__controls[hidden] { display: none; }
+  .hero__picker { display: flex; gap: 0.25rem; }
+
+  .hero__pick, .hero__pause {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: var(--studio-radius-pill);
+    padding-inline: 1rem;
+    color: var(--studio-text);
+    font-size: var(--text-studio-small);
+    font-weight: 600;
+  }
+
+  .hero__pick:hover, .hero__pause:hover { background: var(--studio-surface-tint); }
+  .hero__pick[aria-pressed='true'] { background: var(--studio-accent); color: var(--studio-on-accent); }
+  .hero__pick:focus-visible, .hero__pause:focus-visible { outline: 3px solid var(--studio-accent); outline-offset: 2px; }
+  .hero__pause { border-left: 1px solid var(--studio-border); border-radius: 0 var(--studio-radius-pill) var(--studio-radius-pill) 0; padding-inline: 0.875rem 1rem; color: var(--studio-text-muted); }
+  .hero__pause[hidden] { display: none; }
+  .hero__pause svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; }
+  .hero__pause .i-play { display: none; fill: currentColor; stroke: none; }
+  .hero__pause[aria-pressed='true'] .i-play { display: block; }
+  .hero__pause[aria-pressed='true'] .i-pause { display: none; }
+
+  /* Phones: Pause is icon-only (the label stays for screen readers), so the bar fits on one row. */
+  .hero__pause-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hero__pause { padding-inline: 0.75rem 0.875rem; }
+
+  .hero__site { display: none; }
+
+  /* The copy card: solid paper, full-bleed on phones. */
+  .hero__card { margin-inline: -1.25rem; padding: 1.75rem 1.25rem 2.25rem; background: var(--studio-background); }
+
+  .hero__title {
+    margin-top: 0.75rem;
+    font-family: var(--font-studio-serif);
+    font-size: 2.625rem;
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  /* The three words share one grid cell, so the headline never reflows when the word changes. */
+  .hero__words { display: inline-grid; vertical-align: bottom; }
+  .hero__word { grid-area: 1 / 1; opacity: 0; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+  .hero__word--noir { text-decoration-color: var(--studio-sample-noir); }
+  .hero__word--tide { text-decoration-color: var(--studio-sample-tide); }
+  .hero__word--weekend { text-decoration-color: var(--studio-sample-weekend); }
+
+  .hero__lead { margin-top: 1rem; font-family: var(--font-studio-serif); font-size: 1.125rem; line-height: 1.5; }
+  .hero__more { display: none; color: var(--studio-text-muted); font-size: var(--text-studio-small); }
+  .hero__signature { display: block; margin-top: 0.375rem; font-family: var(--font-studio-serif); font-size: var(--text-studio-body); font-style: italic; }
+  .hero__actions { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+  .hero__actions a { padding-inline: 1.125rem; white-space: nowrap; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__backdrop { transition: opacity 1.2s ease; }
+    .hero__word { transition: opacity 0.6s ease; }
+    .hero__shot { translate: 0 1rem; transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .hero[data-active='0'] .hero__shot[data-index='0'], .hero[data-active='1'] .hero__shot[data-index='1'], .hero[data-active='2'] .hero__shot[data-index='2'] { translate: 0 0; }
+    .hero__pick, .hero__pause { transition: background-color var(--studio-motion), color var(--studio-motion); }
+  }
+
+  @media (min-width: 48rem) {
+    .hero__inner { padding-block: 2.5rem; }
+    .hero__card { margin-inline: 0; border-radius: var(--studio-radius-stage); padding: 2rem 2.25rem 2.25rem; box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.5); }
+    .hero__title { font-size: clamp(2.75rem, 4.4vw, 4.25rem); }
+    .hero__lead { font-size: var(--text-studio-lead); line-height: var(--text-studio-lead--line-height); }
+    .hero__more { display: block; margin-top: 1rem; }
+    .hero__pause-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+    .hero__pause { padding-inline: 0.875rem 1rem; }
+    .hero__actions { margin-top: 1.75rem; }
+    .hero__actions a { padding-inline: 1.75rem; }
+
+    .hero__site {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: var(--studio-radius-pill);
+      padding: 0 0.875rem;
+      background: var(--studio-background);
+      font-size: var(--text-studio-small);
+      font-weight: 600;
+    }
+
+    .hero__site a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--studio-accent); text-decoration: underline; text-underline-offset: 0.25em; }
+    .hero__site a:focus-visible { outline: 3px solid var(--studio-accent); outline-offset: 2px; }
+  }
+
+  /* Desktop: a slim card on the left, the screenshot large on the right with the controls under it. */
+  @media (min-width: 64rem) {
+    .hero__inner { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); align-content: center; align-items: center; gap: 4.5rem; padding-block: 3rem; }
+    .hero__card { order: -1; max-width: 32rem; padding: 2.25rem 2.5rem 2.5rem; }
+    /* Controls start under the screenshot's left edge; the site pill ends on its right edge. */
+    .hero__show { grid-template-columns: minmax(0, 1fr) auto; }
+    .hero__site { justify-self: end; }
+    .hero__shots { grid-column: 1 / -1; rotate: 1.5deg; }
+  }
+</style>

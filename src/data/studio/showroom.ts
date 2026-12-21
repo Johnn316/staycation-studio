@@ -1,7 +1,8 @@
 /**
  * Homepage showroom content: the three sample sites as shown in the gallery, the
  * "What every site includes" grid, the developer portrait and the developer-band placeholder.
- * Screenshots are full-page captures of this project's own fictional sample sites (SS-SC-009 to SS-SC-011).
+ * Screenshots are captures of this project's own fictional sample sites: full pages for the gallery
+ * (SS-SC-009 to SS-SC-011) and first screens for the hero (SS-SC-012 to SS-SC-014).
  * Copy marked `draft` awaits owner approval.
  */
 import type { ImageMetadata } from 'astro';
@@ -10,6 +11,12 @@ import noirFull from '../../assets/studio/showroom/noir-full.webp';
 import tideFull from '../../assets/studio/showroom/tide-full.webp';
 import weekendFull from '../../assets/studio/showroom/weekend-full.webp';
 import developerPhoto from '../../assets/studio/developer-john-316.webp';
+import noirHeroShot from '../../assets/studio/showroom/noir-hero.webp';
+import tideHeroShot from '../../assets/studio/showroom/tide-hero.webp';
+import weekendHeroShot from '../../assets/studio/showroom/weekend-hero.webp';
+import noirHeroPhoto from '../../assets/demo/noir/noir-bedroom.jpg';
+import tideHeroPhoto from '../../assets/demo/tide-house/tide-pool-cabana.webp';
+import weekendHeroPhoto from '../../assets/demo/weekend-home/weekend-exterior.webp';
 
 export type ShowroomContentStatus = 'approved' | 'draft';
 
@@ -90,4 +97,34 @@ export const studioDeveloperPhoto = {
 export const studioDeveloperSlots = {
   proofNote: 'Proof line: one short, true sentence, e.g. what you have built or for whom.',
   tag: 'To fill in',
+} as const;
+
+/**
+ * Hero "word swap": "Your <word> deserves its own website." Each property type brings its sample's hero
+ * photo (decorative backdrop, already registered with the sample) and a first-screen capture of its Home.
+ * Order is the rotation order. The accessible headline stays studioHome.hero.headline.
+ */
+export interface ShowroomHeroSample {
+  key: ShowroomSample['key'];
+  /** The word in the headline, and the selector label (capitalised). */
+  word: 'condo' | 'resort' | 'house';
+  label: string;
+  siteName: string;
+  href: ShowroomSample['href'];
+  shot: ImageMetadata;
+  photo: ImageMetadata;
+}
+
+export const showroomHeroSamples: readonly ShowroomHeroSample[] = [
+  { key: 'noir', word: 'condo', label: 'Condo', siteName: 'NOIR Residence', href: '/designs/condo-apartment/', shot: noirHeroShot, photo: noirHeroPhoto },
+  { key: 'tide', word: 'resort', label: 'Resort', siteName: 'Tide House', href: '/designs/resort-villa/', shot: tideHeroShot, photo: tideHeroPhoto },
+  { key: 'weekend', word: 'house', label: 'House', siteName: 'Weekend Home', href: '/designs/staycation-house/', shot: weekendHeroShot, photo: weekendHeroPhoto },
+];
+
+export const showroomHeroLabels = {
+  status: 'draft',
+  selector: 'Show a sample for your property type',
+  pause: 'Pause',
+  play: 'Play',
+  shown: 'Shown:',
 } as const;

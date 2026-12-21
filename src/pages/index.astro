@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import HomeHero from '../components/studio/HomeHero.astro';
 import ShowroomGallery from '../components/studio/ShowroomGallery.astro';
 import StudioFooter from '../components/studio/StudioFooter.astro';
 import StudioHeader from '../components/studio/StudioHeader.astro';
@@ -10,28 +11,13 @@ import { studioHome as content } from '../data/studio/home';
 import StudioLayout from '../layouts/StudioLayout.astro';
 import resortImage from '../assets/demo/tide-house/tide-pool-cabana.webp';
 
-const hero = content.hero;
 ---
 
 <StudioLayout title={content.pageTitle} description={content.description}>
   <StudioHeader name={content.name} navigation={content.navigation} />
 
   <main id="main-content">
-    <section class="home-hero studio-container" aria-labelledby="hero-title">
-      <p class="studio-label">{hero.eyebrow}</p>
-      <h1 id="hero-title" class="home-hero__title">{hero.headline}</h1>
-      <div class="home-hero__row">
-        <p class="home-hero__lead">{hero.description}</p>
-        <div class="home-hero__more">
-          <p class="font-semibold">{hero.supporting}</p>
-          <p class="home-signature mt-4">{hero.signature}</p>
-        </div>
-        <div class="home-hero__actions">
-          <a class="studio-button-primary" href={hero.primaryAction.href}>{hero.primaryAction.label}</a>
-          <a class="studio-button-secondary" href={hero.secondaryAction.href}>{hero.secondaryAction.label}</a>
-        </div>
-      </div>
-    </section>
+    <HomeHero />
 
     <ShowroomGallery />
 
@@ -148,61 +134,6 @@ const hero = content.hero;
 </StudioLayout>
 
 <style>
-  /*
-   * Hero: typographic. The headline runs the full width; one row underneath holds the intro, the
-   * supporting line and the two actions, so there is no gap under the headline. The gallery below is
-   * the showcase.
-   */
-  .home-hero { padding-block: 3rem 4rem; }
-
-  .home-hero__title {
-    margin-top: 1.25rem;
-    font-family: var(--font-studio-serif);
-    font-size: clamp(3rem, 11.5vw, 7.5rem);
-    font-weight: 450;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
-  .home-hero__row {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: 2.25rem;
-    border-top: 1px solid var(--studio-border);
-    padding-top: 1.75rem;
-  }
-
-  .home-hero__lead {
-    max-width: 34rem;
-    font-family: var(--font-studio-serif);
-    font-size: var(--text-studio-lead);
-    line-height: var(--text-studio-lead--line-height);
-  }
-
-  .home-hero__more { max-width: 30rem; }
-
-  .home-signature {
-    color: var(--studio-text-muted);
-    font-family: var(--font-studio-serif);
-    font-size: var(--text-studio-body);
-    font-style: italic;
-  }
-
-  .home-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-  @media (min-width: 48rem) {
-    .home-hero__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; }
-    .home-hero__actions { grid-column: 1 / -1; }
-  }
-
-  @media (min-width: 64rem) {
-    .home-hero { padding-block: 4.5rem 5.5rem; }
-    .home-hero__title { margin-top: 1.5rem; }
-    .home-hero__row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; align-items: start; column-gap: 3.5rem; margin-top: 3rem; padding-top: 2rem; }
-    .home-hero__actions { grid-column: auto; justify-content: end; }
-  }
-
   /* Developer: pine band with marked slots for a photo and a proof line (owner fills in later). */
   .home-developer {
     background: var(--studio-band);

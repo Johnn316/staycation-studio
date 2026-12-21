@@ -109,6 +109,10 @@
   --studio-mat-noir: #171816;
   --studio-mat-tide: #1d6a70;
   --studio-mat-weekend: #ffe9a8;
+  /* Each sample's own accent (from its site's tokens), used only as the hero word's underline: decorative. */
+  --studio-sample-noir: #c9b48a;
+  --studio-sample-tide: #1d6a70;
+  --studio-sample-weekend: #2447b8;
   --studio-radius-stage: 12px;
   --studio-radius-window: 10px;
   --studio-radius-pill: 999px;
