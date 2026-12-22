@@ -1,0 +1,4 @@
+# Keep GitHub's languages bar to the site itself. These folders hold skills for
+# AI coding assistants (Python and Node scripts), not part of the build.
+.agents/** linguist-vendored
+.claude/** linguist-vendored
