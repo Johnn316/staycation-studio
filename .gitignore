@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+# Cloudflare Wrangler local secrets
+.dev.vars
+.dev.vars.*
 
 # macOS-specific files
 .DS_Store
