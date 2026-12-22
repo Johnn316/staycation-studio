@@ -12,8 +12,9 @@ export default defineConfig({
   // Content Security Policy, emitted as a <meta> tag on every page. Astro hashes
   // the inline scripts and styles it renders at build time, so the policy never
   // goes stale. frame-ancestors can't live in a meta tag; it is in public/_headers.
-  // Not covered: <script is:inline> tags are never hashed. The Tide and Weekend
-  // layouts' head scripts run only because they sit before the meta tag.
+  // <script is:inline> tags are never hashed. The Tide and Weekend motion scripts
+  // (public/js/) load as the first element in <body>, after the meta tag, and are
+  // covered by script-src 'self'.
   security: {
     csp: {
       directives: [
